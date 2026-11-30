@@ -1,0 +1,8 @@
+copy,what the changed line does,line changed,must fail,failed,result
+original,the loader as it is (control: everything must pass),,nothing,nothing,as expected
+frozen_window,"draws a start position, then always returns the first frames",window = names[start:start + self.num_frame]  ->  window = names[:self.num_frame],requirement:window,requirement:window,as expected
+made_input,ignores the stored input and blurs the ground truth instead,"lq = [cv2.imread(str(self.lq_root / clip / n)) for n in window]  ->  lq = [cv2.GaussianBlur(f, (5, 5), 2) for f in gt]",requirement:input,requirement:input,as expected
+reshape,resizes the whole picture to the patch instead of cropping it,"gt, lq = ([f[top:top + p, left:left + p] for f in s] for s in (gt, lq))  ->  gt, lq = ([cv2.resize(f, (p, p)) for f in s] for s in (gt, lq))",requirement:content,requirement:content,as expected
+no_rescale,"forgets to divide by 255: values in [0, 255]","return torch.from_numpy(a.copy()).permute(0, 3, 1, 2).float() / 255.0  ->  return torch.from_numpy(a.copy()).permute(0, 3, 1, 2).float()",requirement:value_range,requirement:value_range,as expected
+fixed_frames,ignores the configured number of frames,"self.num_frame = opt[""num_frame""]  ->  self.num_frame = 3",requirement:frames,requirement:frames,as expected
+grey,turns every frame grey and copies it to three channels,"a = np.stack(frames)[..., ::-1]  ->  a = np.stack(frames).mean(axis=-1, keepdims=True).repeat(3, axis=-1)",channel_content,channel_content,as expected

@@ -1,0 +1,8 @@
+check,status,declared,observed,source,message
+requirement:frames,FAIL,5,3,contract.yml,frames: declared 5 (contract.yml); 3 frame(s) per item
+requirement:window,PASS,moves,moves,contract.yml,window: declared 'moves' (contract.yml); 3 frame(s) per item; 8 distinct windows over 8 draws
+requirement:input,PASS,stored,stored,contract.yml,input: declared 'stored' (contract.yml); the stored checkerboard was delivered in all 8 draws
+requirement:content,PASS,crop,crop,contract.yml,content: declared 'crop' (contract.yml); the content arrives at its original scale: the loader crops it or passes it through whole
+requirement:value_range,PASS,"[0, 1]","{""lq"": [0.0, 1.0], ""gt"": [0.0, 1.0]}",contract.yml,"value_range: declared [0, 1] (contract.yml); delivered {'lq': [0.0, 1.0], 'gt': [0.0, 1.0]}"
+requirement:channels,PASS,3,3,contract.yml,channels: declared 3 (contract.yml); 3 channel(s)
+channel_content,PASS,"{""lq"": {""channels"": 3, ""distinct"": true}, ""gt"": {""channels"": 3, ""distinct"": true}}","{""lq"": {""channels"": [3], ""smallest difference between channels"": 0.18823529407382011}, ""gt"": {""channels"": [3], ""smallest difference between channels"": 0.18823529407382011}}",not recorded: declared in the code that called the check,2 delivered stream(s) retain the declared channel content

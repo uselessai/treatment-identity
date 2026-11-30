@@ -1,0 +1,5 @@
+check,status,declared,observed,source,message
+requirement:scale,N/A,2,,command line: scale,scale: declared 2 (command line: scale); no stored input and target pair is delivered
+requirement:patch,SKIP,96,,command line: patch_size,patch: declared 96 (command line: patch_size); no delivered size was read
+follows:scale,SKIP,,,,command line: scale changed to 4: the run failed: FileNotFoundError: No such file: '/home/DATA/laura/02ImproveData/ddc_wizard_heldout/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic/X4/00000002x4.png'
+follows:patch,FAIL,,,,command line: patch_size changed to 48: the delivery does not follow (observed None)

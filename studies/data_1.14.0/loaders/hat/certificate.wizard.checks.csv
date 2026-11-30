@@ -1,0 +1,6 @@
+check,status,declared,observed,source,message
+requirement:scale,PASS,2,2.0,options/train/train_HAT_SRx2_from_scratch.yml: scale,"scale: declared 2 (options/train/train_HAT_SRx2_from_scratch.yml: scale); target [128, 128], input [64, 64]"
+requirement:input,PASS,stored,stored,options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.dataroot_lq,input: declared 'stored' (options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+requirement:rotation,PASS,allowed,3 of 5 probes rotated,options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot,rotation: declared 'allowed' (options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot); 3 of 5 probes rotated
+follows:scale,PASS,,4.0,,options/train/train_HAT_SRx2_from_scratch.yml: scale changed to 4: the delivery follows
+follows:rotation,PASS,,0 of 5 probes rotated,,options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot changed to False: the delivery follows

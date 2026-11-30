@@ -1,0 +1,10 @@
+check,status,declared,observed,source,message
+requirement:input,PASS,stored,stored,options.yml: datasets.train.dataroot_lq,input: declared 'stored' (options.yml: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+requirement:frames,PASS,5,5,options.yml: datasets.train.num_frame,frames: declared 5 (options.yml: datasets.train.num_frame); 5 frame(s) per item
+requirement:patch,PASS,128,"[{""stored"": ""stream fixture"", ""delivered"": [128, 128]}, {""stored"": [480, 854], ""delivered"": [128, 128]}, {""stored"": [480, 640], ""delivered"": [128, 128]}, {""stored"": [480, 480], ""delivered"": [128, 128]}, {""stored"": [640, 480], ""delivered"": [128, 128]}, {""stored"": [854, 480], ""delivered"": [128, 128]}]",options.yml: datasets.train.gt_size,"patch: declared 128 (options.yml: datasets.train.gt_size); all 6 stored sizes delivered as [128, 128]"
+requirement:window,PASS,moves,moves,contract_wizard.yml,window: declared 'moves' (contract_wizard.yml); 5 frame(s) per item; 7 distinct windows over 8 draws
+requirement:content,PASS,crop,crop,contract_wizard.yml,content: declared 'crop' (contract_wizard.yml); the content arrives at its original scale: the loader crops it or passes it through whole
+requirement:value_range,PASS,"[0, 1]","{""lq"": [0.0, 1.0], ""gt"": [0.0, 1.0]}",contract_wizard.yml,"value_range: declared [0, 1] (contract_wizard.yml); delivered {'lq': [0.0, 1.0], 'gt': [0.0, 1.0]}"
+requirement:channels,PASS,3,3,contract_wizard.yml,channels: declared 3 (contract_wizard.yml); 3 channel(s)
+follows:frames,PASS,,2,,options.yml: datasets.train.num_frame changed to 2: the delivery follows
+follows:patch,PASS,,"[{""stored"": ""stream fixture"", ""delivered"": [64, 64]}, {""stored"": [480, 854], ""delivered"": [64, 64]}, {""stored"": [480, 640], ""delivered"": [64, 64]}, {""stored"": [480, 480], ""delivered"": [64, 64]}, {""stored"": [640, 480], ""delivered"": [64, 64]}, {""stored"": [854, 480], ""delivered"": [64, 64]}]",,options.yml: datasets.train.gt_size changed to 64: the delivery follows

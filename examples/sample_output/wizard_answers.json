@@ -1,0 +1,10 @@
+{
+  "data_roots": {
+    "<treatment-identity>/examples/out/wizard_project/data/gt": "gt",
+    "<treatment-identity>/examples/out/wizard_project/data/lq": "lq"
+  },
+  "lq_scale": 1,
+  "min_frame_size": 128,
+  "target_key": "gt",
+  "input_key": "lq"
+}
