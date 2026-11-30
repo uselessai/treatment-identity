@@ -1,0 +1,8 @@
+# Requirements the toy project's configuration does not state. The wizard
+# reads the others from toy_project/options.yml (frames, patch, stored input)
+# and every verdict names the file and key it comes from.
+requirements:
+  window: moves         # the code draws a random start: the window must move
+  content: crop         # never resize or deform the picture
+  value_range: [0, 1]
+  channels: 3

@@ -24,6 +24,18 @@ that checks them against the certificates. `figures/` holds the scripts that
 draw the article's figures from the released loaders. `history/` keeps the
 results of earlier releases; the article does not use them.
 
+## Readable reports
+
+`make_reports.py` writes a Markdown report next to every JSON of a data
+folder, a page per loader (`data_1.14.0/loaders/<loader>/README.md`, with its
+files and its rows of every study CSV), the index
+[`data_1.14.0/README.md`](data_1.14.0/README.md), and a report next to each
+certificate of Study 4. `run_all.sh` runs it last.
+
+```bash
+python studies/make_reports.py --data studies/data_1.14.0
+```
+
 ## Commands
 
 ```bash

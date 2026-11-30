@@ -28,4 +28,6 @@ if [ -n "$DAVIS" ] && [ -n "$PROJECTS" ]; then
   $PY studies/compare_tools.py --repos "$CLONES" --bank "$BANK" --natural "$DAVIS/camel" --out "$D/comparison" > "$D/C.log" 2>&1
   $PY studies/compare_tools_external.py --projects "$PROJECTS" --natural "$DAVIS" --out "$D/comparison" >> "$D/C.log" 2>&1
 fi
-echo "done: $D"
+# readable reports: one per JSON, one page per loader, and the index $D/README.md
+$PY studies/make_reports.py --data "$D" --certificates "$C/released" >> "$D/W.log" 2>&1
+echo "done: $D (start with $D/README.md)"

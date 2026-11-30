@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -148,6 +149,36 @@ class PreloadTests(unittest.TestCase):
         adapter._reads_at_build = len(data.trace)
         with self.assertRaises(AdapterError):
             adapter.sample(loaded, 0)
+
+
+class RelativePathTests(unittest.TestCase):
+    def test_relative_paths_are_read_from_the_project_folder(self):
+        # A dataset that keeps the relative paths of its configuration and
+        # opens them only when an item is drawn must be served the fixture,
+        # whatever folder the wizard itself runs in.
+        project = Path(tempfile.mkdtemp())
+        (project / "data" / "gt").mkdir(parents=True)
+        data = wizard.VirtualData({str(project / "data" / "gt"): "gt"})
+        data.frames = {"gt": [np.full((8, 8, 3), 77, np.uint8)]}
+
+        class Lazy:
+            def __len__(self):
+                return 1
+
+            def __getitem__(self, i):
+                img = cv2.imread("data/gt/clip_000/00000000.png")
+                return {"gt": img.transpose(2, 0, 1), "lq": img.transpose(2, 0, 1)}
+
+        adapter = wizard.WizardAdapter(Lazy(), data, _answers(target_key="gt", input_key="lq"), cwd=project)
+        adapter._reads_at_build = len(data.trace)
+        elsewhere = Path(tempfile.mkdtemp())
+        here = Path.cwd()
+        os.chdir(elsewhere)
+        try:
+            sample = adapter.sample(Lazy(), 0)
+        finally:
+            os.chdir(here)
+        self.assertEqual(int(np.asarray(sample.gt).max()), 77)
 
 
 class KeyTests(unittest.TestCase):

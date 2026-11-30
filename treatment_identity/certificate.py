@@ -118,11 +118,33 @@ def environment_fingerprint(packages: tuple[str, ...] = (
                 versions[key] = __import__(mod).__version__
             except Exception:
                 pass
+    versions["treatment-identity"] = ddc_version()
     return {
         "python": sys.version.split()[0],
         "platform": platform.platform(),
         "packages": versions,
     }
+
+
+def ddc_version() -> str:
+    """The version of DDC that is running, with its git commit when it runs from a clone."""
+    from ._version import __version__
+    root = Path(__file__).resolve().parents[1]
+    if not (root / ".git").exists():
+        return __version__
+    commit = _git_commit(root)
+    if not commit:
+        return __version__
+    # modified = DDC's own code differs from the commit; reports and other
+    # files written into the clone do not count
+    try:
+        out = subprocess.run(["git", "-C", str(root), "status", "--porcelain", "--untracked-files=no",
+                              "--", "treatment_identity", "selftest.py"],
+                             capture_output=True, text=True, timeout=10).stdout
+        dirty = any(line[3:].strip() and "__pycache__" not in line for line in out.splitlines())
+    except Exception:
+        dirty = None
+    return f"{__version__} (git {commit[:12]}{', modified' if dirty else ''})"
 
 
 @dataclass
@@ -237,14 +259,25 @@ class Certificate:
         validate_certificate(self.to_dict())
         return self
 
-    def write(self, path: str | Path, *, validate: bool = True) -> Path:
-        """Serialise the certificate, validating it by default."""
+    def write(self, path: str | Path, *, validate: bool = True, report: bool = True) -> Path:
+        """Serialise the certificate, validating it by default.
+
+        With ``report`` (the default), a readable Markdown report and a CSV
+        with one row per check are written next to it (``<stem>.md`` and
+        ``<stem>.checks.csv``; see :mod:`treatment_identity.report`).
+        """
         path = Path(path)
+        command = "written by: " + " ".join([Path(sys.argv[0]).name] + sys.argv[1:]) if sys.argv and sys.argv[0] else None
+        if command and command not in self.notes:
+            self.notes.append(command)
         document = self.to_dict()
         if validate:
             validate_certificate(document)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(document, indent=2, sort_keys=False) + "\n")
+        if report:
+            from .report import write_report
+            write_report(path, document)
         return path
 
     def summary(self) -> str:

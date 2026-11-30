@@ -1,3 +1,29 @@
+# treatment-identity: the data-delivery checker (DDC)
+
+**Start here.**
+
+| I want to… | Read |
+|---|---|
+| see DDC work end to end, in two minutes, on a small project | [`examples/`](examples/README.md) (`bash examples/run_all.sh`), and the outputs of one run in [`examples/sample_output/`](examples/sample_output/) |
+| put DDC into my own project | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) |
+| understand what the outputs say | [`docs/READING_THE_RESULTS.md`](docs/READING_THE_RESULTS.md) |
+| know whether the checks themselves can be trusted | [`docs/VALIDATING_DDC.md`](docs/VALIDATING_DDC.md) |
+| understand the fixtures, the adapter and how the output is collected | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) |
+| see every result of the article, with readable reports | [`studies/data_1.14.0/README.md`](studies/data_1.14.0/README.md) |
+
+> **Unreleased (main, 1.15.0.dev0).** Every certificate is written with a
+> readable Markdown report next to it (`certificate.md`) and a CSV with one row
+> per check (`certificate.checks.csv`); the wizard writes one for its profile
+> too, and `python -m treatment_identity.report <file.json>` writes one for any
+> earlier record. Each report shows the self-test of DDC run in the environment
+> where it was written, and traces every verdict to its requirement, source,
+> rule and evidence. Records now name the DDC version and commit that wrote
+> them, and the command. The wizard draws items from the project's folder, so
+> datasets that open relative paths when an item is drawn are reached. New:
+> `examples/` (a small project, its adapter, checks, a mutation test of the
+> checks, an inspector of what was delivered, the wizard) and `docs/`. The
+> article's results are those of release 1.14.1, cited below.
+>
 > **Release 1.14.1 (2026-11-10).** The studies add a comparison with other
 > tools (Study 6 of the accompanying article): what ruff, pylint, Deepchecks,
 > Evidently and hand-written tests report on five defects that DDC detects, in
@@ -36,7 +62,7 @@
 > validate). `content_scale` probes five source shapes (16:9, 4:3, 1:1, 3:4,
 > 9:16) and tells the two axes apart by waveform after any colour conversion.
 
-# treatment-identity
+## What it is
 
 Verify that the treatment an experiment declares is the treatment its data
 path delivers.
@@ -56,7 +82,8 @@ runs on a CPU and trains nothing. Install it in the environment where the
 project you want to check already runs, since DDC builds that project's loader:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git@v1.14.1"
+pip install "git+https://github.com/uselessai/treatment-identity.git"          # main: with the reports
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.14.1"  # or the release the article cites
 treatment-identity-selftest        # should end with "SELF-TEST PASSED"
 ```
 
@@ -95,12 +122,14 @@ adapter = MyAdapter()
 cert = Certificate("my_project", "windows of 5 frames sampled over the clip")
 cert.add(check_temporal_window(adapter, Path("ddc_work")))   # a check against a requirement
 cert.describe(adapter)                             # the profile: what the loader delivered
-cert.write("certificate.json")
+cert.write("certificate.json")                    # also writes certificate.md and certificate.checks.csv
 print(cert.summary())
 ```
 
 The profile alone, with no requirement, is
-`treatment_identity.profile.describe_loader(adapter)`. The adapters of the
+`treatment_identity.profile.describe_loader(adapter)`;
+`treatment_identity.report.write_profile(profile, "profile.json")` writes it
+with its report. The adapters of the
 article's sixteen loaders, in `studies/adapters/`, are worked examples.
 
 ## Ways to use DDC

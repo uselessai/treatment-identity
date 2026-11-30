@@ -315,6 +315,25 @@ class VirtualData:
 
 # ------------------------------------------------------------- capturing
 @contextlib.contextmanager
+def _working_dir(cwd: Path | None):
+    """Run in the project's folder, as its training does.
+
+    A dataset may keep the relative paths of its configuration and open them
+    only when an item is drawn; outside the project's folder those paths
+    point nowhere, and neither the fixtures nor the project's files are found.
+    """
+    if cwd is None:
+        yield
+        return
+    old = Path.cwd()
+    os.chdir(cwd)
+    try:
+        yield
+    finally:
+        os.chdir(old)
+
+
+@contextlib.contextmanager
 def _in_project(cwd: Path, argv: list[str]):
     old_cwd, old_argv, old_path = Path.cwd(), sys.argv[:], sys.path[:]
     os.chdir(cwd)
@@ -512,14 +531,14 @@ class WizardAdapter:
         # loader crops makes it fail; from then on fixtures are repeated to
         # that size, which keeps the scale of their content.
         try:
-            with self.data.active(), self.recorder.traced():
+            with self.data.active(), _working_dir(self.cwd), self.recorder.traced():
                 item = loader[index % len(loader)]
         except Exception:                                   # noqa: BLE001
             if self.data.pad or not self.data.min_size or getattr(self, "_spec", None) is None:
                 raise
             self.data.pad = True
             self.build(self._spec)
-            with self.data.active(), self.recorder.traced():
+            with self.data.active(), _working_dir(self.cwd), self.recorder.traced():
                 item = loader[index % len(loader)]
         if len(self.data.trace) == getattr(self, "_reads_at_build", -1):
             # The fixtures reach a dataset only through what it reads; one that
@@ -1120,7 +1139,7 @@ def connect(cwd: Path, command: list[str], answers: Answers) -> WizardAdapter:
                             cwd=cwd)
     # Ask now which entries are the input and the target, not halfway
     # through a probe.
-    with data.active():
+    with data.active(), _working_dir(cwd):
         adapter.keys(dataset[0])
     return adapter
 
@@ -1240,6 +1259,8 @@ def main(argv=None) -> int:
     text = json.dumps(profile, indent=2, default=str)
     if args.profile:
         args.profile.write_text(text + "\n")
+        from .report import write_report
+        write_report(args.profile, profile)
     print(text)
     for r in results:
         print(f"{r.status:5s} {r.message}", file=sys.stderr)

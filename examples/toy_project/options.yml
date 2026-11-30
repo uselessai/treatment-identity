@@ -1,0 +1,12 @@
+# Configuration of the toy project, in the style of BasicSR / KAIR options.
+datasets:
+  train:
+    dataroot_gt: data/gt        # ground truth (clean) clips
+    dataroot_lq: data/lq        # degraded input clips, stored on disk
+    num_frame: 5                # frames per item
+    gt_size: 128                # side of the random patch
+    use_hflip: true             # random horizontal flips
+train:
+  batch_size: 2
+  lr: 0.001
+  steps: 3

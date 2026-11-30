@@ -1,0 +1,10 @@
+# What the toy project's experiment requires of its loader.
+# Every name below is a requirement DDC can judge against the profile
+# (treatment_identity.requirements.VOCABULARY lists them all).
+requirements:
+  frames: 5             # five frames per item
+  window: moves         # the window starts at a random position: it must move
+  input: stored         # the degraded input is read from data/lq, not made
+  content: crop         # pictures are cropped, never resized or deformed
+  value_range: [0, 1]   # values in [0, 1]
+  channels: 3           # colour
