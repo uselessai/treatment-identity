@@ -25,7 +25,7 @@ first: they show every step on a small project in about two minutes.
 In the environment where your project runs:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git"
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.15.0"
 treatment-identity-selftest          # must end with "SELF-TEST PASSED"
 ```
 
