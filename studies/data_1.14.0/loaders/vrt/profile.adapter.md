@@ -6,14 +6,14 @@
 |---|---|
 | subject_commit | ed9498a9de21 |
 | seconds | 16.4 |
-| report written by | treatment_identity 1.15.0.dev0 |
+| report written by | treatment_identity 1.15.0 |
 
 ## Can these checks be trusted?
 
 How DDC itself is validated, and what was run with this report.
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with, from the name of the data folder; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.15.0.dev0 (git cc4370877c05)
+- **DDC that wrote this report:** 1.15.0 (git fe08fa19ec87)
 - **Self-test, run in this environment when this report was written:** ✅ PASSED (17 expected outcomes, 0 wrong, 0.9 s). A reference loader passes every delivery check, six loaders with one introduced defect each fail exactly their own check, and separability and geometry tell equal from different. Run it again with `treatment-identity-selftest`.
 - **Controlled validation (Studies 1 and 2 of the article):** eleven introduced defects, each detected by its own check and by no other; no false alarm in 140 runs of the defect-free loader; 34 pairs of defects, both detected in all 170 runs. Data: `studies/data_1.14.0/M_summary.json` in https://github.com/uselessai/treatment-identity.
 - **On your own loader:** change one line of a copy of it so that it breaks one property, and check that the matching check fails and no other (`examples/03_mutants.py`).
