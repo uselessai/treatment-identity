@@ -2,7 +2,7 @@
   "pipeline": "toy_project.ClipDataset",
   "expected_treatment": "the requirements of examples/contract_wrong.yml",
   "schema": "treatment-certificate/1.3",
-  "created_utc": "2026-12-01T13:21:33.488674+00:00",
+  "created_utc": "2026-12-01T16:42:48.994255+00:00",
   "repository": null,
   "commit": null,
   "working_tree_dirty": null,
@@ -35,7 +35,7 @@
       "scipy": "1.14.1",
       "Pillow": "9.5.0",
       "scikit-image": "0.24.0",
-      "treatment-identity": "1.17.0 (git 471d4cf1522d)"
+      "treatment-identity": "1.17.0 (git bce58e162ed5)"
     }
   },
   "gates": [

@@ -8,51 +8,10 @@
 | seconds | 5.8 |
 | report written by | treatment_identity 1.17.0 |
 
-## Can these checks be trusted?
-
-How DDC itself is validated, and what was run with this report.
+## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.0 (git cbd385b0aeb1)
-- **Self-test, run in this environment when this report was written:** ✅ PASSED (17 expected outcomes, 0 wrong, 0.9 s). A reference loader passes every delivery check, six loaders with one introduced defect each fail exactly their own check, and separability and geometry tell equal from different. Run it again with `treatment-identity-selftest`.
-- **Controlled validation (Studies 1 and 2 of the article):** eleven introduced defects, each detected by its own check and by no other; no false alarm in 140 runs of the defect-free loader; 34 pairs of defects, both detected in all 170 runs. Data: `studies/data_1.14.0/M_summary.json` in https://github.com/uselessai/treatment-identity.
-- **On your own loader:** change one line of a copy of it so that it breaks one property, and check that the matching check fails and no other (`examples/03_mutants.py`).
-- **By hand:** below, every verdict opens to show the requirement, its source, what DDC ran, what it observed and the rule it applied; the raw values are in the JSON.
-- **Step by step:** the `.trace.md` file listed under *Files* records everything DDC did in this run, in order: every fixture, every call to the loader and what it returned (with a thumbnail), what DDC read, every change it made to the execution and every verdict.
-
-<details><summary>Self-test output</summary>
-
-```
-1. reference loader — every exercised delivery gate must PASS
-   OK   [PASS] precomputed_input: loader returns the pre-computed input at the loader-output boundary
-   OK   [PASS] temporal_window: 8 distinct windows; 27/32 frames (84.4% of the clip) reached in 8 probes at seed 0 --- a reproducible lower bound on coverage, not the reachable set
-   OK   [PASS] target_transforms: sharpen applied 1x per frame, as declared
-   OK   [PASS] operator_trace: 9 distinct orders over 12 draws
-   OK   [PASS] value_range: 2 delivered stream(s) satisfy the declared finite range and fixture anchors
-   OK   [PASS] channel_content: 2 delivered stream(s) retain the declared channel content
-
-2. injected defects — each must turn its own gate red
-   OK   ignore_precomputed   -> precomputed_input  FAIL
-   OK   prefix_window        -> temporal_window    FAIL
-   OK   double_sharpen       -> target_transforms  FAIL
-   OK   fixed_order          -> operator_trace     FAIL
-   OK   value_range          -> value_range        FAIL
-   OK   channel_collapse     -> channel_content    FAIL
-
-3. separability — must fail on unexpected equality, pass on real difference
-   OK   separability[inert_factor] FAIL (wanted FAIL)
-   OK   separability[real_factor]  PASS (wanted PASS)
-   OK   separability[declared_same] PASS (wanted PASS)
-
-4. geometry — aspect distortion must fail, faithful upscale must pass
-   OK   FAIL (wanted FAIL) — delivered 368x640 distorts the declared 180x320 aspect ratio by 
-   OK   PASS (wanted PASS) — delivered 360x640 preserves the declared aspect ratio
-
-SELF-TEST PASSED: the suite discriminates.
-```
-
-</details>
-
+- **DDC that wrote this report:** 1.17.0 (git bce58e162ed5)
 
 ## What the loader delivered (profile)
 

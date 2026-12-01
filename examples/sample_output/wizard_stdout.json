@@ -1,0 +1,383 @@
+{
+  "loader": "ClipDataset",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        5,
+        3,
+        128,
+        128
+      ],
+      "shape": [
+        128,
+        128,
+        3
+      ],
+      "frames": 5,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        5,
+        3,
+        128,
+        128
+      ],
+      "shape": [
+        128,
+        128,
+        3
+      ],
+      "frames": 5,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": true,
+    "recorded": "every call of the project's code",
+    "draws": 12,
+    "frames": 60,
+    "operations": {
+      "data.py:<genexpr>": {
+        "per_frame": 0.9,
+        "draws": 12
+      },
+      "data.py:<listcomp>": {
+        "per_frame": 0.6,
+        "draws": 12
+      },
+      "data.py:ClipDataset.<listcomp>": {
+        "per_frame": 0.4,
+        "draws": 12
+      },
+      "data.py:ClipDataset.__getitem__": {
+        "per_frame": 0.2,
+        "draws": 12
+      },
+      "data.py:ClipDataset.__len__": {
+        "per_frame": 0.2,
+        "draws": 12
+      },
+      "data.py:to_tensor": {
+        "per_frame": 0.4,
+        "draws": 12
+      },
+      "numpy.ndarray.copy": {
+        "per_frame": 0.4,
+        "draws": 12
+      },
+      "numpy.stack": {
+        "per_frame": 0.4,
+        "draws": 12
+      },
+      "random.Random.random": {
+        "per_frame": 0.2,
+        "draws": 12
+      },
+      "random.randint": {
+        "per_frame": 0.6,
+        "draws": 12
+      },
+      "torch.Tensor.float": {
+        "per_frame": 0.4,
+        "draws": 12
+      },
+      "torch.Tensor.permute": {
+        "per_frame": 0.4,
+        "draws": 12
+      },
+      "torch.from_numpy": {
+        "per_frame": 0.4,
+        "draws": 12
+      }
+    },
+    "order": "fixed",
+    "callers": 1,
+    "changing": {},
+    "note": "each of 1 functions made its calls in the same order in every draw"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0106,
+          "scale_y": 0.9861,
+          "delivered_aspect": 1.8233,
+          "anisotropy": 0.0242
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0106,
+          "scale_y": 0.9867,
+          "delivered_aspect": 1.3657,
+          "anisotropy": 0.0237
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0113,
+          "scale_y": 0.9861,
+          "delivered_aspect": 1.0255,
+          "anisotropy": 0.0249
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0113,
+          "scale_y": 0.9861,
+          "delivered_aspect": 0.7691,
+          "anisotropy": 0.0249
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0113,
+          "scale_y": 0.9861,
+          "delivered_aspect": 0.5764,
+          "anisotropy": 0.0249
+        }
+      ],
+      "max_anisotropy": 0.0249,
+      "at_source_aspect": 1.0,
+      "mean_scale": 1.011,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 5,
+    "draws": 8,
+    "distinct_windows": 7,
+    "digest": "59a0da321bc89775",
+    "note": "5 frame(s) per item; 7 distinct windows over 8 draws"
+  },
+  "input_source": {
+    "source": "reads a pre-rendered input",
+    "draws": 8,
+    "read_votes": 8,
+    "checkerboard_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "the stored checkerboard was delivered in all 8 draws"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    },
+    {
+      "setting": "options.yml: datasets.train.use_hflip",
+      "from": true,
+      "to": false,
+      "effect": "changes the delivery",
+      "changes": {
+        "operations": {
+          "before": {
+            "data.py:<genexpr>": {
+              "per_frame": 0.9,
+              "draws": 12
+            },
+            "data.py:<listcomp>": {
+              "per_frame": 0.6,
+              "draws": 12
+            },
+            "data.py:ClipDataset.<listcomp>": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "data.py:ClipDataset.__getitem__": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "data.py:ClipDataset.__len__": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "data.py:to_tensor": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "numpy.ndarray.copy": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "numpy.stack": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.6,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "torch.Tensor.permute": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 0.4,
+              "draws": 12
+            }
+          },
+          "after": {
+            "data.py:<genexpr>": {
+              "per_frame": 0.6,
+              "draws": 12
+            },
+            "data.py:<listcomp>": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "data.py:ClipDataset.<listcomp>": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "data.py:ClipDataset.__getitem__": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "data.py:ClipDataset.__len__": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "data.py:to_tensor": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "numpy.ndarray.copy": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "numpy.stack": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.6,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "torch.Tensor.permute": {
+              "per_frame": 0.4,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 0.4,
+              "draws": 12
+            }
+          }
+        },
+        "delivered values": {
+          "before": "59a0da321bc89775",
+          "after": "437a394981a3cc92"
+        }
+      },
+      "error": null
+    }
+  ]
+}
