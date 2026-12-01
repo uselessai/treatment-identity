@@ -2,18 +2,17 @@
 
 **Files:** [certificate.wizard.json (the record)](certificate.wizard.json) · [certificate.wizard.checks.csv (one row per check)](certificate.wizard.checks.csv) · [this loader's page](../README.md)
 
-|  |  |
-|---|---|
-| expected_treatment | the requirements of the project's configuration and of /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml |
-| created_utc | 2026-11-03T15:36:56.997735+00:00 |
-| schema | treatment-certificate/1.3 |
-| report written by | treatment_identity 1.17.1 |
+DDC ran this project's data loader on pictures it made itself, whose content it knows, and compared what the loader delivered with what it should deliver. This page says what was required, where each requirement comes from, what DDC saw, and whether they agree. The last part describes everything the loader delivered.
 
 ## Result: ❌ FAIL
 
 At least one declared requirement was contradicted by the delivery. 9 checks: 2 FAIL, 7 PASS.
 
-Failed: `requirement:window`, `requirement:operator_order`  
+What does not agree:
+
+- **The frame window moves (a different clip each time)** — required by `mambaofr.yml`: 7 frames per item; the same window in all 8 items
+- **Order of the operations** — required by `mambaofr.yml`: each of 28 functions made its calls in the same order in every item
+
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
@@ -21,29 +20,31 @@ Failed: `requirement:window`, `requirement:operator_order`
 
 ## Verdicts
 
-| Status | Check | Declared | Observed | Source of the requirement | What DDC says |
-|---|---|---|---|---|---|
-| ✅ PASS | `requirement:frames` | 7 | 7 | configs/RNN_Swin_4.yaml: datasets.train.num_frame | frames: declared 7 (configs/RNN_Swin_4.yaml: datasets.train.num_frame); 7 frame(s) per item |
-| ✅ PASS | `requirement:scale` | 1 | 1.0 | configs/RNN_Swin_4.yaml: datasets.train.scale | scale: declared 1 (configs/RNN_Swin_4.yaml: datasets.train.scale); target [256, 256], input [256, 256] |
-| ✅ PASS | `requirement:rotation` | allowed | 4 of 5 probes rotated | configs/RNN_Swin_4.yaml: datasets.train.use_rot | rotation: declared 'allowed' (configs/RNN_Swin_4.yaml: datasets.train.use_rot); 4 of 5 probes rotated |
-| ✅ PASS | `requirement:patch` | [256, 256] | [{"stored": "stream fixture", "delivered": [256, 256]}, {"stored": [480, 854], … | configs/RNN_Swin_4.yaml: datasets.train.gt_size | patch: declared [256, 256] (configs/RNN_Swin_4.yaml: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256] |
-| ❌ FAIL | `requirement:window` | moves | fixed | /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wiza… | window: declared 'moves' (/home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml); 7 frame(s) per item; the same window in all 8 draws |
-| ❌ FAIL | `requirement:operator_order` | random | fixed | /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wiza… | operator_order: declared 'random' (/home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml); each of 28 functions made its calls in the same order in every draw |
-| ✅ PASS | `follows:frames` |  | 3 |  | configs/RNN_Swin_4.yaml: datasets.train.num_frame changed to 3: the delivery follows |
-| ✅ PASS | `follows:rotation` |  | 0 of 5 probes rotated |  | configs/RNN_Swin_4.yaml: datasets.train.use_rot changed to False: the delivery follows |
-| ✅ PASS | `follows:patch` |  | [{"stored": "stream fixture", "delivered": [128, 128]}, {"stored": [480, 854], … |  | configs/RNN_Swin_4.yaml: datasets.train.gt_size changed to [128, 128]: the delivery follows |
+One row per check. *Required by* is the file (and the key in it) that states the requirement: the project's configuration or a contract.
 
-### Trace of each verdict
+| Verdict | What is checked | Required | What DDC saw | Required by |
+|---|---|---|---|---|
+| ✅ PASS | Frames per item | 7 | 7 frames per item | configs/RNN_Swin_4.yaml: datasets.train.num_frame |
+| ✅ PASS | Ground truth size ÷ input size | 1 | ground truth [256, 256], input [256, 256] | configs/RNN_Swin_4.yaml: datasets.train.scale |
+| ✅ PASS | Pictures turned | allowed | 4 of 5 pictures rotated | configs/RNN_Swin_4.yaml: datasets.train.use_rot |
+| ✅ PASS | Size of the delivered ground truth | [256, 256] | all 6 stored sizes delivered as [256, 256] | configs/RNN_Swin_4.yaml: datasets.train.gt_size |
+| ❌ FAIL | The frame window moves (a different clip each time) | moves | 7 frames per item; the same window in all 8 items | mambaofr.yml |
+| ❌ FAIL | Order of the operations | random | each of 28 functions made its calls in the same order in every item | mambaofr.yml |
+| ✅ PASS | Follows a change of the configuration: frames per item | the delivery follows the change | configs/RNN_Swin_4.yaml: datasets.train.num_frame changed to 3: the delivery follows | — |
+| ✅ PASS | Follows a change of the configuration: pictures turned | the delivery follows the change | configs/RNN_Swin_4.yaml: datasets.train.use_rot changed to False: the delivery follows | — |
+| ✅ PASS | Follows a change of the configuration: size of the delivered ground truth | the delivery follows the change | configs/RNN_Swin_4.yaml: datasets.train.gt_size changed to [128, 128]: the delivery follows | — |
 
-Open one to follow it from the requirement to the status: where the requirement comes from, what DDC ran, what it observed, the rule, and the raw values.
+### Each verdict, step by step
 
-<details><summary>✅ PASS · <code>requirement:frames</code></summary>
+Open one to follow it from the requirement to the verdict: where the requirement comes from, what DDC did, what it saw, and the values it recorded.
+
+<details><summary>✅ PASS · Frames per item</summary>
 
 1. **Requirement:** `7` — from `configs/RNN_Swin_4.yaml: datasets.train.num_frame`
-2. **What DDC ran and the rule it applied:** Frame-window fixture (a clip whose frame i has every pixel at value i), 8 draws: the number of frames in each delivered item must equal the declared number.
+2. **What DDC did, and how it decided:** DDC stores a clip in which every pixel of frame i has the value i, asks the loader for items and counts the frames in each: PASS if each item has this many.
 3. **What DDC observed:** `7`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. frames: declared 7 (configs/RNN_Swin_4.yaml: datasets.train.num_frame); 7 frame(s) per item
-5. **Raw evidence** (in the JSON, `gates[0].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[0].evidence`):
 
 ```json
 {
@@ -55,13 +56,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>requirement:scale</code></summary>
+<details><summary>✅ PASS · Ground truth size ÷ input size</summary>
 
 1. **Requirement:** `1` — from `configs/RNN_Swin_4.yaml: datasets.train.scale`
-2. **What DDC ran and the rule it applied:** Height of the delivered ground truth divided by the height of the delivered input must equal the declared scale.
+2. **What DDC did, and how it decided:** The height of the delivered ground truth divided by the height of the delivered input.
 3. **What DDC observed:** `1.0`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. scale: declared 1 (configs/RNN_Swin_4.yaml: datasets.train.scale); target [256, 256], input [256, 256]
-5. **Raw evidence** (in the JSON, `gates[1].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[1].evidence`):
 
 ```json
 {
@@ -73,13 +74,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>requirement:rotation</code></summary>
+<details><summary>✅ PASS · Pictures turned</summary>
 
 1. **Requirement:** `allowed` — from `configs/RNN_Swin_4.yaml: datasets.train.use_rot`
-2. **What DDC ran and the rule it applied:** Content fixtures: how many arrive turned. 'none' requires none, 'present' at least one, 'allowed' accepts either.
+2. **What DDC did, and how it decided:** DDC stores pictures of bars, asks for items and looks at whether the bars arrive at an angle: 'none' requires that no item arrives turned, 'present' that at least one does, 'allowed' accepts either.
 3. **What DDC observed:** `4 of 5 probes rotated`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. rotation: declared 'allowed' (configs/RNN_Swin_4.yaml: datasets.train.use_rot); 4 of 5 probes rotated
-5. **Raw evidence** (in the JSON, `gates[2].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[2].evidence`):
 
 ```json
 {
@@ -91,13 +92,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>requirement:patch</code></summary>
+<details><summary>✅ PASS · Size of the delivered ground truth</summary>
 
 1. **Requirement:** `[256, 256]` — from `configs/RNN_Swin_4.yaml: datasets.train.gt_size`
-2. **What DDC ran and the rule it applied:** The size delivered from the 512 x 512 stream fixture and from the five content fixtures (16:9, 4:3, 1:1, 3:4, 9:16) must all equal the declared size.
+2. **What DDC did, and how it decided:** DDC stores pictures of six sizes (a 512 x 512 square and five of other proportions) and measures the ground truth that comes back: PASS if all six have this size.
 3. **What DDC observed:** `[{"stored": "stream fixture", "delivered": [256, 256]}, {"stored": [480, 854], "delivered": [256, 256]}, {"stored": [480, 640], "delivered": [256, 256]}, {"stored": [480, 480], "delivered": [256, 256]}, {"stored": [640, 480], "delivered": [256, 256]}, {"stored": [854, 480], "delivered": [256, 256]}]`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. patch: declared [256, 256] (configs/RNN_Swin_4.yaml: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256]
-5. **Raw evidence** (in the JSON, `gates[3].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[3].evidence`):
 
 ```json
 {
@@ -170,13 +171,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>❌ FAIL · <code>requirement:window</code></summary>
+<details><summary>❌ FAIL · The frame window moves (a different clip each time)</summary>
 
 1. **Requirement:** `moves` — from `/home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml`
-2. **What DDC ran and the rule it applied:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: 'moves' if more than one distinct window appears, 'fixed' if one. N/A for single images.
+2. **What DDC did, and how it decided:** The same clip (frame i painted with the number i): DDC asks for 8 items and reads which frames each one holds. 'moves' if the 8 items do not all hold the same frames, 'fixed' if they all do. Not applicable (N/A) to loaders of single images.
 3. **What DDC observed:** `fixed`
 4. **Verdict:** ❌ FAIL — the delivery contradicts the declared requirement. window: declared 'moves' (/home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml); 7 frame(s) per item; the same window in all 8 draws
-5. **Raw evidence** (in the JSON, `gates[4].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[4].evidence`):
 
 ```json
 {
@@ -188,13 +189,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>❌ FAIL · <code>requirement:operator_order</code></summary>
+<details><summary>❌ FAIL · Order of the operations</summary>
 
 1. **Requirement:** `random` — from `/home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml`
-2. **What DDC ran and the rule it applied:** 12 draws while every call is recorded: 'fixed' if each function made its calls in the same order in every draw, 'random' otherwise.
+2. **What DDC did, and how it decided:** DDC asks for 12 items and notes, for each one, the order in which the operations (blur, noise, compression, ...) ran: 'fixed' if the order was the same in all 12, 'random' if it changed. DDC sees the operations only if they are recorded: through the wizard always, through an adapter only those it wraps with a CallRecorder.
 3. **What DDC observed:** `fixed`
 4. **Verdict:** ❌ FAIL — the delivery contradicts the declared requirement. operator_order: declared 'random' (/home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml); each of 28 functions made its calls in the same order in every draw
-5. **Raw evidence** (in the JSON, `gates[5].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[5].evidence`):
 
 ```json
 {
@@ -206,13 +207,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>follows:frames</code></summary>
+<details><summary>✅ PASS · Follows a change of the configuration: frames per item</summary>
 
 1. **Requirement:** none declared
-2. **What DDC ran and the rule it applied:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
+2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
 3. **What DDC observed:** `3`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. configs/RNN_Swin_4.yaml: datasets.train.num_frame changed to 3: the delivery follows
-5. **Raw evidence** (in the JSON, `gates[6].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[6].evidence`):
 
 ```json
 {
@@ -229,13 +230,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>follows:rotation</code></summary>
+<details><summary>✅ PASS · Follows a change of the configuration: pictures turned</summary>
 
 1. **Requirement:** none declared
-2. **What DDC ran and the rule it applied:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
+2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
 3. **What DDC observed:** `0 of 5 probes rotated`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. configs/RNN_Swin_4.yaml: datasets.train.use_rot changed to False: the delivery follows
-5. **Raw evidence** (in the JSON, `gates[7].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[7].evidence`):
 
 ```json
 {
@@ -252,13 +253,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>follows:patch</code></summary>
+<details><summary>✅ PASS · Follows a change of the configuration: size of the delivered ground truth</summary>
 
 1. **Requirement:** none declared
-2. **What DDC ran and the rule it applied:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
+2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
 3. **What DDC observed:** `[{"stored": "stream fixture", "delivered": [128, 128]}, {"stored": [480, 854], "delivered": [128, 128]}, {"stored": [480, 640], "delivered": [128, 128]}, {"stored": [480, 480], "delivered": [128, 128]}, {"stored": [640, 480], "delivered": [128, 128]}, {"stored": [854, 480], "delivered": [128, 128]}]`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. configs/RNN_Swin_4.yaml: datasets.train.gt_size changed to [128, 128]: the delivery follows
-5. **Raw evidence** (in the JSON, `gates[8].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[8].evidence`):
 
 ```json
 {
@@ -527,22 +528,30 @@ The wizard switched, one at a time, each true/false setting of the loader's part
 
 ### How the profile was taken
 
-| Setting | Value |
+|  |  |
 |---|---|
-| seed | 0 |
-| requested_frames | 5 |
-| window_draws | 8 |
-| operator_draws | 12 |
-| input_source_draws | 8 |
-| stream_fixture | 100 frames, 512x512 signature |
-| content_sources | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+| random seed DDC fixed | 0 |
+| frames per item DDC asked for | 5 |
+| items asked for, to read the frame window | 8 |
+| items asked for, to record the operations | 12 |
+| items asked for, to see where the input comes from | 8 |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
 
-## Environment
+## About this record
 
 |  |  |
 |---|---|
-| python | 3.10.14 |
-| platform | Linux-7.0.0-38-generic-x86_64-with-glibc2.43 |
+| requirements judged | the requirements of the project's configuration and of /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/contracts/mambaofr.yml |
+| written on (UTC) | 2026-11-03T15:36:56.997735+00:00 |
+| record format | treatment-certificate/1.3 |
+
+## The computer it ran on
+
+|  |  |
+|---|---|
+| Python | 3.10.14 |
+| system | Linux-7.0.0-38-generic-x86_64-with-glibc2.43 |
 | numpy | 1.26.4 |
 | torch | 2.1.2 |
 | torchvision | 0.16.2 |

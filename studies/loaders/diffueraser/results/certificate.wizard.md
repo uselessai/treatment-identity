@@ -2,12 +2,7 @@
 
 **Files:** [certificate.wizard.json (the record)](certificate.wizard.json) · [certificate.wizard.checks.csv (one row per check)](certificate.wizard.checks.csv) · [this loader's page](../README.md)
 
-|  |  |
-|---|---|
-| expected_treatment | the requirements of the project's configuration |
-| created_utc | 2026-11-03T15:06:02.679426+00:00 |
-| schema | treatment-certificate/1.3 |
-| report written by | treatment_identity 1.17.1 |
+DDC ran this project's data loader on pictures it made itself, whose content it knows, and compared what the loader delivered with what it should deliver. This page says what was required, where each requirement comes from, what DDC saw, and whether they agree. The last part describes everything the loader delivered.
 
 ## Result: ✅ PASS
 
@@ -20,24 +15,26 @@ Every declared requirement was met. 4 checks: 4 PASS.
 
 ## Verdicts
 
-| Status | Check | Declared | Observed | Source of the requirement | What DDC says |
-|---|---|---|---|---|---|
-| ✅ PASS | `requirement:short_side` | 512 | [{"stored": "stream fixture", "delivered": [512, 512]}, {"stored": [480, 854], … | command line: resolution | short_side: declared 512 (command line: resolution); all 6 stored sizes delivered with shorter side 512 |
-| ✅ PASS | `requirement:frames` | 10 | 10 | command line: nframes | frames: declared 10 (command line: nframes); 10 frame(s) per item |
-| ✅ PASS | `follows:short_side` |  | [{"stored": "stream fixture", "delivered": [256, 256]}, {"stored": [480, 854], … |  | command line: resolution changed to 256: the delivery follows |
-| ✅ PASS | `follows:frames` |  | 5 |  | command line: nframes changed to 5: the delivery follows |
+One row per check. *Required by* is the file (and the key in it) that states the requirement: the project's configuration or a contract.
 
-### Trace of each verdict
+| Verdict | What is checked | Required | What DDC saw | Required by |
+|---|---|---|---|---|
+| ✅ PASS | Shorter side of the delivered ground truth | 512 | all 6 stored sizes delivered with shorter side 512 | command line: resolution |
+| ✅ PASS | Frames per item | 10 | 10 frames per item | command line: nframes |
+| ✅ PASS | Follows a change of the configuration: shorter side of the delivered ground truth | the delivery follows the change | command line: resolution changed to 256: the delivery follows | — |
+| ✅ PASS | Follows a change of the configuration: frames per item | the delivery follows the change | command line: nframes changed to 5: the delivery follows | — |
 
-Open one to follow it from the requirement to the status: where the requirement comes from, what DDC ran, what it observed, the rule, and the raw values.
+### Each verdict, step by step
 
-<details><summary>✅ PASS · <code>requirement:short_side</code></summary>
+Open one to follow it from the requirement to the verdict: where the requirement comes from, what DDC did, what it saw, and the values it recorded.
+
+<details><summary>✅ PASS · Shorter side of the delivered ground truth</summary>
 
 1. **Requirement:** `512` — from `command line: resolution`
-2. **What DDC ran and the rule it applied:** The shorter delivered side, for the stream fixture and the five content fixtures, must equal the declared value.
+2. **What DDC did, and how it decided:** The same six sizes: PASS if the shorter side of every delivered ground truth is this.
 3. **What DDC observed:** `[{"stored": "stream fixture", "delivered": [512, 512]}, {"stored": [480, 854], "delivered": [512, 910]}, {"stored": [480, 640], "delivered": [512, 682]}, {"stored": [480, 480], "delivered": [512, 512]}, {"stored": [640, 480], "delivered": [682, 512]}, {"stored": [854, 480], "delivered": [910, 512]}]`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. short_side: declared 512 (command line: resolution); all 6 stored sizes delivered with shorter side 512
-5. **Raw evidence** (in the JSON, `gates[0].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[0].evidence`):
 
 ```json
 {
@@ -107,13 +104,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>requirement:frames</code></summary>
+<details><summary>✅ PASS · Frames per item</summary>
 
 1. **Requirement:** `10` — from `command line: nframes`
-2. **What DDC ran and the rule it applied:** Frame-window fixture (a clip whose frame i has every pixel at value i), 8 draws: the number of frames in each delivered item must equal the declared number.
+2. **What DDC did, and how it decided:** DDC stores a clip in which every pixel of frame i has the value i, asks the loader for items and counts the frames in each: PASS if each item has this many.
 3. **What DDC observed:** `10`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. frames: declared 10 (command line: nframes); 10 frame(s) per item
-5. **Raw evidence** (in the JSON, `gates[1].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[1].evidence`):
 
 ```json
 {
@@ -125,13 +122,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>follows:short_side</code></summary>
+<details><summary>✅ PASS · Follows a change of the configuration: shorter side of the delivered ground truth</summary>
 
 1. **Requirement:** none declared
-2. **What DDC ran and the rule it applied:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
+2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
 3. **What DDC observed:** `[{"stored": "stream fixture", "delivered": [256, 256]}, {"stored": [480, 854], "delivered": [256, 455]}, {"stored": [480, 640], "delivered": [256, 341]}, {"stored": [480, 480], "delivered": [256, 256]}, {"stored": [640, 480], "delivered": [341, 256]}, {"stored": [854, 480], "delivered": [455, 256]}]`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. command line: resolution changed to 256: the delivery follows
-5. **Raw evidence** (in the JSON, `gates[2].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[2].evidence`):
 
 ```json
 {
@@ -206,13 +203,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>follows:frames</code></summary>
+<details><summary>✅ PASS · Follows a change of the configuration: frames per item</summary>
 
 1. **Requirement:** none declared
-2. **What DDC ran and the rule it applied:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
+2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
 3. **What DDC observed:** `5`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. command line: nframes changed to 5: the delivery follows
-5. **Raw evidence** (in the JSON, `gates[3].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[3].evidence`):
 
 ```json
 {
@@ -354,22 +351,30 @@ Order: **fixed**.
 
 ### How the profile was taken
 
-| Setting | Value |
+|  |  |
 |---|---|
-| seed | 0 |
-| requested_frames | 5 |
-| window_draws | 8 |
-| operator_draws | 12 |
-| input_source_draws | 8 |
-| stream_fixture | 100 frames, 512x512 signature |
-| content_sources | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+| random seed DDC fixed | 0 |
+| frames per item DDC asked for | 5 |
+| items asked for, to read the frame window | 8 |
+| items asked for, to record the operations | 12 |
+| items asked for, to see where the input comes from | 8 |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
 
-## Environment
+## About this record
 
 |  |  |
 |---|---|
-| python | 3.9.19 |
-| platform | Linux-7.0.0-38-generic-x86_64-with-glibc2.43 |
+| requirements judged | the requirements of the project's configuration |
+| written on (UTC) | 2026-11-03T15:06:02.679426+00:00 |
+| record format | treatment-certificate/1.3 |
+
+## The computer it ran on
+
+|  |  |
+|---|---|
+| Python | 3.9.19 |
+| system | Linux-7.0.0-38-generic-x86_64-with-glibc2.43 |
 | numpy | 1.26.4 |
 | torch | 2.3.1 |
 | torchvision | 0.18.1 |

@@ -2,22 +2,17 @@
 
 **Files:** [rtn.json (the record)](rtn.json) · [rtn.checks.csv (one row per check)](rtn.checks.csv)
 
-|  |  |
-|---|---|
-| expected_treatment | RTN native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy |
-| created_utc | 2026-11-03T14:23:49.796037+00:00 |
-| schema | treatment-certificate/1.3 |
-| repository | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/Bringing-Old-Films-Back-to-Life |
-| commit | 54df59417c9c428c59d38327cc8eb424af6b4b0c |
-| working_tree_dirty | false |
-| report written by | treatment_identity 1.17.1 |
+DDC ran this project's data loader on pictures it made itself, whose content it knows, and compared what the loader delivered with what it should deliver. This page says what was required, where each requirement comes from, what DDC saw, and whether they agree. The last part describes everything the loader delivered.
 
 ## Result: ❌ FAIL
 
 At least one declared requirement was contradicted by the delivery. 10 checks: 3 FAIL, 2 PASS, 5 UNDECL.
 
-Failed: `temporal_window`, `operator_trace`, `geometry`  
-No requirement declared: `precomputed_input`, `target_transforms`, `separability[RTN_vs_RRTN]`, `separability[RTN_vs_MambaOFR]`, `separability[RTN_vs_MgfrOFR]`
+What does not agree:
+
+- **The frame window moves (a different clip each time)**: every one of the 8 items returned the first frames of the clip, [0, 1, 2, 3, 4]; no window variation was observed. In all, the items used 5 of the clip's 32 frames (15.6%).
+- **Order of the operations**: required 'random' but all 12 items executed the same order: blur → downsample → noise → jpeg. The order never changed; the cause is in the code.
+- **Shape of the pictures used for scoring**: delivered 368x640 distorts the declared 180x320 aspect ratio by 2.17%; scores computed on these pictures are not on the declared shape
 
 ## This run
 
@@ -26,30 +21,32 @@ No requirement declared: `precomputed_input`, `target_transforms`, `separability
 
 ## Verdicts
 
-| Status | Check | Declared | Observed | Source of the requirement | What DDC says |
-|---|---|---|---|---|---|
-| ⚠️ UNDECL | `precomputed_input` |  |  | no explicit applicability contract supplied | precomputed-input applicability was not declared; documentary silence is not inapplicability |
-| ❌ FAIL | `temporal_window` | consecutive frames, in a window that moves between draws | [[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, … | not recorded: declared in the code that called the check | every one of the 8 entries returned the clip prefix [0, 1, 2, 3, 4]; no window variation was observed. Observed 5/32 frames (15.6%) under this probe; source inspection is required for an exhaustive claim. |
-| ⚠️ UNDECL | `target_transforms` | 0 |  | not recorded: declared in the code that called the check | observed sharpen 1x per target frame; no expected count was declared in the inspected contract |
-| ❌ FAIL | `operator_trace` | random_permutation | ["blur->downsample->noise->jpeg"] | not recorded: declared in the code that called the check | policy declared 'random_permutation' but all 12 draws executed the same order: blur->downsample->noise->jpeg. This establishes no observed order variation; inspect source to determine the cause. |
-| ✅ PASS | `value_range` | {"lq": {"range": [-1.0, 1.0], "extrema required": false}, "… | {"lq": [-0.8666666746139526, 0.6627451181411743], "gt": [-1.0, 1.0]} | not recorded: declared in the code that called the check | 2 delivered stream(s) satisfy the declared finite range |
-| ✅ PASS | `channel_content` | {"lq": {"channels": 3, "distinct": false}, "gt": {"channels… | {"lq": {"channels": [3], "smallest difference between channels": null}, "gt": {… | not recorded: declared in the code that called the check | 2 delivered stream(s) retain the declared channel content |
-| ⚠️ UNDECL | `separability[RTN_vs_RRTN]` |  |  | no cross-project distinction requirement supplied | paired outputs observed; no requirement of identity or distinction was supplied |
-| ⚠️ UNDECL | `separability[RTN_vs_MambaOFR]` |  |  | no cross-project distinction requirement supplied | paired outputs observed; no requirement of identity or distinction was supplied |
-| ⚠️ UNDECL | `separability[RTN_vs_MgfrOFR]` |  |  | no cross-project distinction requirement supplied | paired outputs observed; no requirement of identity or distinction was supplied |
-| ❌ FAIL | `geometry` | [180, 320] |  | not recorded: declared in the code that called the check | delivered 368x640 distorts the declared 180x320 aspect ratio by 2.17%; metrics computed here are not on the declared geometry |
+One row per check. *Required by* is the file (and the key in it) that states the requirement: the project's configuration or a contract.
 
-### Trace of each verdict
+| Verdict | What is checked | Required | What DDC saw | Required by |
+|---|---|---|---|---|
+| ⚠️ UNDECL | Where the degraded input comes from | — | nobody stated whether the input should be read from disk or made from the ground truth, so there is nothing to compare with | — |
+| ❌ FAIL | The frame window moves (a different clip each time) | consecutive frames, in a window that moves between items | every one of the 8 items returned the first frames of the clip, [0, 1, 2, 3, 4]; no window variation was observed. In all, the items used 5 of the clip's 32 frames (15.6%). | the code that called the check |
+| ⚠️ UNDECL | Operations applied to the ground truth | — | observed sharpen 1x per ground truth frame; nobody stated how many times it should run | the code that called the check |
+| ❌ FAIL | Order of the operations | random | required 'random' but all 12 items executed the same order: blur → downsample → noise → jpeg. The order never changed; the cause is in the code. | the code that called the check |
+| ✅ PASS | Range of the delivered values | input from -1 to 1; ground truth from -1 to 1 | 2 delivered streams satisfy the declared finite range | the code that called the check |
+| ✅ PASS | Colour channels keep their content | input 3 channels; ground truth 3 channels | 2 delivered streams retain the declared channel content | the code that called the check |
+| ⚠️ UNDECL | The two conditions deliver different data (RTN and RRTN) | — | DDC compared what the two deliver, but nobody stated whether they should differ | — |
+| ⚠️ UNDECL | The two conditions deliver different data (RTN and MambaOFR) | — | DDC compared what the two deliver, but nobody stated whether they should differ | — |
+| ⚠️ UNDECL | The two conditions deliver different data (RTN and MgfrOFR) | — | DDC compared what the two deliver, but nobody stated whether they should differ | — |
+| ❌ FAIL | Shape of the pictures used for scoring | [180, 320] | delivered 368x640 distorts the declared 180x320 aspect ratio by 2.17%; scores computed on these pictures are not on the declared shape | the code that called the check |
 
-Open one to follow it from the requirement to the status: where the requirement comes from, what DDC ran, what it observed, the rule, and the raw values.
+### Each verdict, step by step
 
-<details><summary>⚠️ UNDECL · <code>precomputed_input</code></summary>
+Open one to follow it from the requirement to the verdict: where the requirement comes from, what DDC did, what it saw, and the values it recorded.
+
+<details><summary>⚠️ UNDECL · Where the degraded input comes from</summary>
 
 1. **Requirement:** none declared — from `no explicit applicability contract supplied`
-2. **What DDC ran and the rule it applied:** Checkerboard input and flat grey ground truth; the generator that would build an input is replaced by one that raises if called. PASS if the checkerboard is delivered and the generator is never reached.
+2. **What DDC did, and how it decided:** Checkerboard input and flat grey ground truth; the generator that would build an input is replaced by one that raises if called. PASS if the checkerboard is delivered and the generator is never reached.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⚠️ UNDECL — no requirement was declared: the observation is reported without a verdict. precomputed-input applicability was not declared; documentary silence is not inapplicability
-5. **Raw evidence** (in the JSON, `gates[0].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[0].evidence`):
 
 ```json
 {
@@ -68,13 +65,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>❌ FAIL · <code>temporal_window</code></summary>
+<details><summary>❌ FAIL · The frame window moves (a different clip each time)</summary>
 
 1. **Requirement:** `consecutive frames, in a window that moves between draws` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: each item must hold the requested number of consecutive frames, and the window must move between draws.
+2. **What DDC did, and how it decided:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: each item must hold the requested number of consecutive frames, and the window must move between draws.
 3. **What DDC observed:** `[[0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4], [0, 1, 2, 3, 4]]`
 4. **Verdict:** ❌ FAIL — the delivery contradicts the declared requirement. every one of the 8 entries returned the clip prefix [0, 1, 2, 3, 4]; no window variation was observed. Observed 5/32 frames (15.6%) under this probe; source inspection is required for an exhaustive claim.
-5. **Raw evidence** (in the JSON, `gates[1].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[1].evidence`):
 
 ```json
 {
@@ -163,13 +160,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>⚠️ UNDECL · <code>target_transforms</code></summary>
+<details><summary>⚠️ UNDECL · Operations applied to the ground truth</summary>
 
 1. **Requirement:** `0` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** The named transformation of the ground truth is recorded while items are drawn: calls per delivered frame must equal the declared count.
+2. **What DDC did, and how it decided:** The named transformation of the ground truth is recorded while items are drawn: calls per delivered frame must equal the declared count.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⚠️ UNDECL — no requirement was declared: the observation is reported without a verdict. observed sharpen 1x per target frame; no expected count was declared in the inspected contract
-5. **Raw evidence** (in the JSON, `gates[2].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[2].evidence`):
 
 ```json
 {
@@ -185,13 +182,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>❌ FAIL · <code>operator_trace</code></summary>
+<details><summary>❌ FAIL · Order of the operations</summary>
 
 1. **Requirement:** `random_permutation` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** 12 draws while the named operations are recorded: the orders seen must agree with the declared policy (a random policy needs at least two distinct orders).
+2. **What DDC did, and how it decided:** 12 draws while the named operations are recorded: the orders seen must agree with the declared policy (a random policy needs at least two distinct orders).
 3. **What DDC observed:** `["blur->downsample->noise->jpeg"]`
 4. **Verdict:** ❌ FAIL — the delivery contradicts the declared requirement. policy declared 'random_permutation' but all 12 draws executed the same order: blur->downsample->noise->jpeg. This establishes no observed order variation; inspect source to determine the cause.
-5. **Raw evidence** (in the JSON, `gates[3].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[3].evidence`):
 
 ```json
 {
@@ -208,13 +205,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>value_range</code></summary>
+<details><summary>✅ PASS · Range of the delivered values</summary>
 
 1. **Requirement:** `{"lq": {"range": [-1.0, 1.0], "extrema required": false}, "gt": {"range": [-1.0, 1.0], "extrema required": false}}` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** Content-signature fixture (every crop holds pure 0 and 255 pixels): delivered values within the declared bounds and, when required, the 0/255 anchors arriving at those bounds.
+2. **What DDC did, and how it decided:** Content-signature fixture (every crop holds pure 0 and 255 pixels): delivered values within the declared bounds and, when required, the 0/255 anchors arriving at those bounds.
 3. **What DDC observed:** `{"lq": [-0.8666666746139526, 0.6627451181411743], "gt": [-1.0, 1.0]}`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. 2 delivered stream(s) satisfy the declared finite range
-5. **Raw evidence** (in the JSON, `gates[4].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[4].evidence`):
 
 ```json
 {
@@ -256,13 +253,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>channel_content</code></summary>
+<details><summary>✅ PASS · Colour channels keep their content</summary>
 
 1. **Requirement:** `{"lq": {"channels": 3, "distinct": false}, "gt": {"channels": 3, "distinct": false}}` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** Content-signature fixture (a different pattern in each channel): channel count as declared and, when required, every pair of channels still different.
+2. **What DDC did, and how it decided:** Content-signature fixture (a different pattern in each channel): channel count as declared and, when required, every pair of channels still different.
 3. **What DDC observed:** `{"lq": {"channels": [3], "smallest difference between channels": null}, "gt": {"channels": [3], "smallest difference between channels": null}}`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. 2 delivered stream(s) retain the declared channel content
-5. **Raw evidence** (in the JSON, `gates[5].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[5].evidence`):
 
 ```json
 {
@@ -298,13 +295,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>⚠️ UNDECL · <code>separability[RTN_vs_RRTN]</code></summary>
+<details><summary>⚠️ UNDECL · The two conditions deliver different data (RTN and RRTN)</summary>
 
 1. **Requirement:** none declared — from `no cross-project distinction requirement supplied`
-2. **What DDC ran and the rule it applied:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
+2. **What DDC did, and how it decided:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⚠️ UNDECL — no requirement was declared: the observation is reported without a verdict. paired outputs observed; no requirement of identity or distinction was supplied
-5. **Raw evidence** (in the JSON, `gates[6].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[6].evidence`):
 
 ```json
 {
@@ -438,13 +435,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>⚠️ UNDECL · <code>separability[RTN_vs_MambaOFR]</code></summary>
+<details><summary>⚠️ UNDECL · The two conditions deliver different data (RTN and MambaOFR)</summary>
 
 1. **Requirement:** none declared — from `no cross-project distinction requirement supplied`
-2. **What DDC ran and the rule it applied:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
+2. **What DDC did, and how it decided:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⚠️ UNDECL — no requirement was declared: the observation is reported without a verdict. paired outputs observed; no requirement of identity or distinction was supplied
-5. **Raw evidence** (in the JSON, `gates[7].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[7].evidence`):
 
 ```json
 {
@@ -578,13 +575,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>⚠️ UNDECL · <code>separability[RTN_vs_MgfrOFR]</code></summary>
+<details><summary>⚠️ UNDECL · The two conditions deliver different data (RTN and MgfrOFR)</summary>
 
 1. **Requirement:** none declared — from `no cross-project distinction requirement supplied`
-2. **What DDC ran and the rule it applied:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
+2. **What DDC did, and how it decided:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⚠️ UNDECL — no requirement was declared: the observation is reported without a verdict. paired outputs observed; no requirement of identity or distinction was supplied
-5. **Raw evidence** (in the JSON, `gates[8].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[8].evidence`):
 
 ```json
 {
@@ -718,13 +715,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>❌ FAIL · <code>geometry</code></summary>
+<details><summary>❌ FAIL · Shape of the pictures used for scoring</summary>
 
 1. **Requirement:** `[180, 320]` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** Shape of the predictions against the shape of the references used for scoring: the aspect ratio must agree within 0.5 %.
+2. **What DDC did, and how it decided:** Shape of the predictions against the shape of the references used for scoring: the aspect ratio must agree within 0.5 %.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ❌ FAIL — the delivery contradicts the declared requirement. delivered 368x640 distorts the declared 180x320 aspect ratio by 2.17%; metrics computed here are not on the declared geometry
-5. **Raw evidence** (in the JSON, `gates[9].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[9].evidence`):
 
 ```json
 {
@@ -833,22 +830,33 @@ Order seen: `sharpen → blur → downsample → noise → jpeg → color_jitter
 
 ### How the profile was taken
 
-| Setting | Value |
+|  |  |
 |---|---|
-| seed | 0 |
-| requested_frames | 5 |
-| window_draws | 8 |
-| operator_draws | 12 |
-| input_source_draws | 8 |
-| stream_fixture | 100 frames, 512x512 signature |
-| content_sources | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+| random seed DDC fixed | 0 |
+| frames per item DDC asked for | 5 |
+| items asked for, to read the frame window | 8 |
+| items asked for, to record the operations | 12 |
+| items asked for, to see where the input comes from | 8 |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
 
-## Environment
+## About this record
 
 |  |  |
 |---|---|
-| python | 3.10.14 |
-| platform | Linux-7.0.0-38-generic-x86_64-desconocido-with-glibc2.43 |
+| requirements judged | RTN native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy |
+| written on (UTC) | 2026-11-03T14:23:49.796037+00:00 |
+| project | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/Bringing-Old-Films-Back-to-Life |
+| project version (git commit) | 54df59417c9c428c59d38327cc8eb424af6b4b0c |
+| project had uncommitted changes | false |
+| record format | treatment-certificate/1.3 |
+
+## The computer it ran on
+
+|  |  |
+|---|---|
+| Python | 3.10.14 |
+| system | Linux-7.0.0-38-generic-x86_64-desconocido-with-glibc2.43 |
 | numpy | 1.26.4 |
 | torch | 2.1.2 |
 | torchvision | 0.16.2 |

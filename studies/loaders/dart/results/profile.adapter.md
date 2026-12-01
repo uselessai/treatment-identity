@@ -2,11 +2,7 @@
 
 **Files:** [profile.adapter.json (the record)](profile.adapter.json) · [this loader's page](../README.md)
 
-|  |  |
-|---|---|
-| subject_commit | e17b95cee2c2 |
-| seconds | 77.1 |
-| report written by | treatment_identity 1.17.1 |
+DDC ran this project's data loader on pictures it made itself, whose content it knows, and describes what the loader delivered. It judges nothing: there is no requirement here.
 
 ## This run
 
@@ -107,15 +103,22 @@ Order seen: `CropStep → ArtifactsDistortStep → XAxisMotionStep → YAxisMoti
 
 ### How the profile was taken
 
-| Setting | Value |
+|  |  |
 |---|---|
-| seed | 0 |
-| requested_frames | 5 |
-| window_draws | 8 |
-| operator_draws | 12 |
-| input_source_draws | 8 |
-| stream_fixture | 100 frames, 512x512 signature |
-| content_sources | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+| random seed DDC fixed | 0 |
+| frames per item DDC asked for | 5 |
+| items asked for, to read the frame window | 8 |
+| items asked for, to record the operations | 12 |
+| items asked for, to see where the input comes from | 8 |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+
+## About this record
+
+|  |  |
+|---|---|
+| project version (git commit) | e17b95cee2c2 |
+| seconds | 77.1 |
 
 ## How to run this again
 

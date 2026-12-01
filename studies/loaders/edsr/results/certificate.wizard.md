@@ -2,18 +2,16 @@
 
 **Files:** [certificate.wizard.json (the record)](certificate.wizard.json) · [certificate.wizard.checks.csv (one row per check)](certificate.wizard.checks.csv) · [this loader's page](../README.md)
 
-|  |  |
-|---|---|
-| expected_treatment | the requirements of the project's configuration |
-| created_utc | 2026-11-03T15:44:40.994877+00:00 |
-| schema | treatment-certificate/1.3 |
-| report written by | treatment_identity 1.17.1 |
+DDC ran this project's data loader on pictures it made itself, whose content it knows, and compared what the loader delivered with what it should deliver. This page says what was required, where each requirement comes from, what DDC saw, and whether they agree. The last part describes everything the loader delivered.
 
 ## Result: ❌ FAIL
 
 At least one declared requirement was contradicted by the delivery. 4 checks: 1 FAIL, 1 N/A, 2 SKIP.
 
-Failed: `follows:patch`  
+What does not agree:
+
+- **Follows a change of the configuration: size of the delivered ground truth**: command line: patch_size changed to 48: the delivery does not follow (observed None)
+
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
@@ -21,24 +19,26 @@ Failed: `follows:patch`
 
 ## Verdicts
 
-| Status | Check | Declared | Observed | Source of the requirement | What DDC says |
-|---|---|---|---|---|---|
-| ➖ N/A | `requirement:scale` | 2 |  | command line: scale | scale: declared 2 (command line: scale); no stored input and target pair is delivered |
-| ⏭️ SKIP | `requirement:patch` | 96 |  | command line: patch_size | patch: declared 96 (command line: patch_size); no delivered size was read |
-| ⏭️ SKIP | `follows:scale` |  |  |  | command line: scale changed to 4: the run failed: FileNotFoundError: No such file: '/home/DATA/laura/02ImproveData/ddc_wizard_heldout/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic/X4/00000002x4.png' |
-| ❌ FAIL | `follows:patch` |  |  |  | command line: patch_size changed to 48: the delivery does not follow (observed None) |
+One row per check. *Required by* is the file (and the key in it) that states the requirement: the project's configuration or a contract.
 
-### Trace of each verdict
+| Verdict | What is checked | Required | What DDC saw | Required by |
+|---|---|---|---|---|
+| ➖ N/A | Ground truth size ÷ input size | 2 | no stored input and ground truth pair is delivered | command line: scale |
+| ⏭️ SKIP | Size of the delivered ground truth | 96 | no delivered size was read | command line: patch_size |
+| ⏭️ SKIP | Follows a change of the configuration: ground truth size ÷ input size | the delivery follows the change | command line: scale changed to 4: the run failed: FileNotFoundError: No such file: '/home/DATA/laura/02ImproveData/ddc_wizard_heldout/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic/X4/00000002x4.png' | — |
+| ❌ FAIL | Follows a change of the configuration: size of the delivered ground truth | the delivery follows the change | command line: patch_size changed to 48: the delivery does not follow (observed None) | — |
 
-Open one to follow it from the requirement to the status: where the requirement comes from, what DDC ran, what it observed, the rule, and the raw values.
+### Each verdict, step by step
 
-<details><summary>➖ N/A · <code>requirement:scale</code></summary>
+Open one to follow it from the requirement to the verdict: where the requirement comes from, what DDC did, what it saw, and the values it recorded.
+
+<details><summary>➖ N/A · Ground truth size ÷ input size</summary>
 
 1. **Requirement:** `2` — from `command line: scale`
-2. **What DDC ran and the rule it applied:** Height of the delivered ground truth divided by the height of the delivered input must equal the declared scale.
+2. **What DDC did, and how it decided:** The height of the delivered ground truth divided by the height of the delivered input.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ➖ N/A — the contract states that this check does not apply to this loader. scale: declared 2 (command line: scale); no stored input and target pair is delivered
-5. **Raw evidence** (in the JSON, `gates[0].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[0].evidence`):
 
 ```json
 {
@@ -50,13 +50,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>⏭️ SKIP · <code>requirement:patch</code></summary>
+<details><summary>⏭️ SKIP · Size of the delivered ground truth</summary>
 
 1. **Requirement:** `96` — from `command line: patch_size`
-2. **What DDC ran and the rule it applied:** The size delivered from the 512 x 512 stream fixture and from the five content fixtures (16:9, 4:3, 1:1, 3:4, 9:16) must all equal the declared size.
+2. **What DDC did, and how it decided:** DDC stores pictures of six sizes (a 512 x 512 square and five of other proportions) and measures the ground truth that comes back: PASS if all six have this size.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⏭️ SKIP — a requirement was declared, but DDC could not obtain the observation it needs. patch: declared 96 (command line: patch_size); no delivered size was read
-5. **Raw evidence** (in the JSON, `gates[1].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[1].evidence`):
 
 ```json
 {
@@ -68,13 +68,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>⏭️ SKIP · <code>follows:scale</code></summary>
+<details><summary>⏭️ SKIP · Follows a change of the configuration: ground truth size ÷ input size</summary>
 
 1. **Requirement:** none declared
-2. **What DDC ran and the rule it applied:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
+2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⏭️ SKIP — a requirement was declared, but DDC could not obtain the observation it needs. command line: scale changed to 4: the run failed: FileNotFoundError: No such file: '/home/DATA/laura/02ImproveData/ddc_wizard_heldout/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic/X4/00000002x4.png'
-5. **Raw evidence** (in the JSON, `gates[2].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[2].evidence`):
 
 ```json
 {
@@ -91,13 +91,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>❌ FAIL · <code>follows:patch</code></summary>
+<details><summary>❌ FAIL · Follows a change of the configuration: size of the delivered ground truth</summary>
 
 1. **Requirement:** none declared
-2. **What DDC ran and the rule it applied:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
+2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ❌ FAIL — the delivery contradicts the declared requirement. command line: patch_size changed to 48: the delivery does not follow (observed None)
-5. **Raw evidence** (in the JSON, `gates[3].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[3].evidence`):
 
 ```json
 {
@@ -158,22 +158,30 @@ DDC asked for 12 items and noted, in each one, which functions ran and in what o
 
 ### How the profile was taken
 
-| Setting | Value |
+|  |  |
 |---|---|
-| seed | 0 |
-| requested_frames | 5 |
-| window_draws | 8 |
-| operator_draws | 12 |
-| input_source_draws | 8 |
-| stream_fixture | 100 frames, 512x512 signature |
-| content_sources | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+| random seed DDC fixed | 0 |
+| frames per item DDC asked for | 5 |
+| items asked for, to read the frame window | 8 |
+| items asked for, to record the operations | 12 |
+| items asked for, to see where the input comes from | 8 |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
 
-## Environment
+## About this record
 
 |  |  |
 |---|---|
-| python | 3.10.14 |
-| platform | Linux-7.0.0-38-generic-x86_64-with-glibc2.43 |
+| requirements judged | the requirements of the project's configuration |
+| written on (UTC) | 2026-11-03T15:44:40.994877+00:00 |
+| record format | treatment-certificate/1.3 |
+
+## The computer it ran on
+
+|  |  |
+|---|---|
+| Python | 3.10.14 |
+| system | Linux-7.0.0-38-generic-x86_64-with-glibc2.43 |
 | numpy | 1.26.4 |
 | torch | 2.1.2 |
 | torchvision | 0.16.2 |

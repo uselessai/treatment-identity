@@ -2,21 +2,11 @@
 
 **Files:** [certificate.adapter.json (the record)](certificate.adapter.json) · [certificate.adapter.checks.csv (one row per check)](certificate.adapter.checks.csv) · [this loader's page](../README.md)
 
-|  |  |
-|---|---|
-| expected_treatment | DART training loader under configs/train.yaml: windows of frames sampled over the clip, values in [-1, 1], grey content in three channels; target transformation unspecified in the inspected documents |
-| created_utc | 2026-11-03T14:32:36.758740+00:00 |
-| schema | treatment-certificate/1.3 |
-| repository | /home/laura/02ImproveData/zDART/repo |
-| commit | e17b95cee2c27ded7642f8f158baaab0e8a00e8c |
-| working_tree_dirty | false |
-| report written by | treatment_identity 1.17.1 |
+DDC ran this project's data loader on pictures it made itself, whose content it knows, and compared what the loader delivered with what it should deliver. This page says what was required, where each requirement comes from, what DDC saw, and whether they agree. The last part describes everything the loader delivered.
 
 ## Result: ⚠️ UNDECLARED
 
 Nothing was contradicted, but at least one check had no requirement to compare with. 4 checks: 3 PASS, 1 UNDECL.
-
-No requirement declared: `target_transforms`
 
 ## This run
 
@@ -25,24 +15,26 @@ No requirement declared: `target_transforms`
 
 ## Verdicts
 
-| Status | Check | Declared | Observed | Source of the requirement | What DDC says |
-|---|---|---|---|---|---|
-| ✅ PASS | `temporal_window` | consecutive frames, in a window that moves between draws | [[0, 0, 1, 2, 3], [0, 1, 2, 3, 4], [1, 2, 3, 4, 5], [2, 3, 4, 5, 6], [3, 4, 5, … | not recorded: declared in the code that called the check | 8 distinct windows; 11/32 frames (34.4% of the clip) reached in 8 probes at seed 0 --- a reproducible lower bound on coverage, not the reachable set |
-| ⚠️ UNDECL | `target_transforms` | 0 |  | not recorded: declared in the code that called the check | observed GroundTruthSharpenStep 1x per target frame; no expected count was declared in the inspected contract |
-| ✅ PASS | `value_range` | {"lq": {"range": [-1.0, 1.0], "extrema required": false}, "… | {"lq": [-1.0, 1.0], "gt": [-1.0, 1.0]} | not recorded: declared in the code that called the check | 2 delivered stream(s) satisfy the declared finite range |
-| ✅ PASS | `channel_content` | {"lq": {"channels": 3, "distinct": false}, "gt": {"channels… | {"lq": {"channels": [3], "smallest difference between channels": null}, "gt": {… | not recorded: declared in the code that called the check | 2 delivered stream(s) retain the declared channel content |
+One row per check. *Required by* is the file (and the key in it) that states the requirement: the project's configuration or a contract.
 
-### Trace of each verdict
+| Verdict | What is checked | Required | What DDC saw | Required by |
+|---|---|---|---|---|
+| ✅ PASS | The frame window moves (a different clip each time) | consecutive frames, in a window that moves between items | 8 distinct windows; 11/32 frames (34.4% of the clip) reached in 8 pictures at seed 0 --- a reproducible lower bound on coverage, not the reachable set | the code that called the check |
+| ⚠️ UNDECL | Operations applied to the ground truth | — | observed GroundTruthSharpenStep 1x per ground truth frame; nobody stated how many times it should run | the code that called the check |
+| ✅ PASS | Range of the delivered values | input from -1 to 1; ground truth from -1 to 1 | 2 delivered streams satisfy the declared finite range | the code that called the check |
+| ✅ PASS | Colour channels keep their content | input 3 channels; ground truth 3 channels | 2 delivered streams retain the declared channel content | the code that called the check |
 
-Open one to follow it from the requirement to the status: where the requirement comes from, what DDC ran, what it observed, the rule, and the raw values.
+### Each verdict, step by step
 
-<details><summary>✅ PASS · <code>temporal_window</code></summary>
+Open one to follow it from the requirement to the verdict: where the requirement comes from, what DDC did, what it saw, and the values it recorded.
+
+<details><summary>✅ PASS · The frame window moves (a different clip each time)</summary>
 
 1. **Requirement:** `consecutive frames, in a window that moves between draws` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: each item must hold the requested number of consecutive frames, and the window must move between draws.
+2. **What DDC did, and how it decided:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: each item must hold the requested number of consecutive frames, and the window must move between draws.
 3. **What DDC observed:** `[[0, 0, 1, 2, 3], [0, 1, 2, 3, 4], [1, 2, 3, 4, 5], [2, 3, 4, 5, 6], [3, 4, 5, 6, 7], [4, 5, 6, 7, 8], [5, 6, 7, 8, 9], [6, 7, 8, 9, 10]]`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. 8 distinct windows; 11/32 frames (34.4% of the clip) reached in 8 probes at seed 0 --- a reproducible lower bound on coverage, not the reachable set
-5. **Raw evidence** (in the JSON, `gates[0].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[0].evidence`):
 
 ```json
 {
@@ -137,13 +129,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>⚠️ UNDECL · <code>target_transforms</code></summary>
+<details><summary>⚠️ UNDECL · Operations applied to the ground truth</summary>
 
 1. **Requirement:** `0` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** The named transformation of the ground truth is recorded while items are drawn: calls per delivered frame must equal the declared count.
+2. **What DDC did, and how it decided:** The named transformation of the ground truth is recorded while items are drawn: calls per delivered frame must equal the declared count.
 3. **What DDC observed:** see the evidence
 4. **Verdict:** ⚠️ UNDECL — no requirement was declared: the observation is reported without a verdict. observed GroundTruthSharpenStep 1x per target frame; no expected count was declared in the inspected contract
-5. **Raw evidence** (in the JSON, `gates[1].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[1].evidence`):
 
 ```json
 {
@@ -159,13 +151,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>value_range</code></summary>
+<details><summary>✅ PASS · Range of the delivered values</summary>
 
 1. **Requirement:** `{"lq": {"range": [-1.0, 1.0], "extrema required": false}, "gt": {"range": [-1.0, 1.0], "extrema required": false}}` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** Content-signature fixture (every crop holds pure 0 and 255 pixels): delivered values within the declared bounds and, when required, the 0/255 anchors arriving at those bounds.
+2. **What DDC did, and how it decided:** Content-signature fixture (every crop holds pure 0 and 255 pixels): delivered values within the declared bounds and, when required, the 0/255 anchors arriving at those bounds.
 3. **What DDC observed:** `{"lq": [-1.0, 1.0], "gt": [-1.0, 1.0]}`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. 2 delivered stream(s) satisfy the declared finite range
-5. **Raw evidence** (in the JSON, `gates[2].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[2].evidence`):
 
 ```json
 {
@@ -207,13 +199,13 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 </details>
 
-<details><summary>✅ PASS · <code>channel_content</code></summary>
+<details><summary>✅ PASS · Colour channels keep their content</summary>
 
 1. **Requirement:** `{"lq": {"channels": 3, "distinct": false}, "gt": {"channels": 3, "distinct": false}}` — from `not recorded: declared in the code that called the check`
-2. **What DDC ran and the rule it applied:** Content-signature fixture (a different pattern in each channel): channel count as declared and, when required, every pair of channels still different.
+2. **What DDC did, and how it decided:** Content-signature fixture (a different pattern in each channel): channel count as declared and, when required, every pair of channels still different.
 3. **What DDC observed:** `{"lq": {"channels": [3], "smallest difference between channels": null}, "gt": {"channels": [3], "smallest difference between channels": null}}`
 4. **Verdict:** ✅ PASS — the delivery met the declared requirement. 2 delivered stream(s) retain the declared channel content
-5. **Raw evidence** (in the JSON, `gates[3].evidence`):
+5. **The values DDC recorded** (in the JSON, `gates[3].evidence`):
 
 ```json
 {
@@ -343,22 +335,33 @@ Order seen: `CropStep → ArtifactsDistortStep → XAxisMotionStep → YAxisMoti
 
 ### How the profile was taken
 
-| Setting | Value |
+|  |  |
 |---|---|
-| seed | 0 |
-| requested_frames | 5 |
-| window_draws | 8 |
-| operator_draws | 12 |
-| input_source_draws | 8 |
-| stream_fixture | 100 frames, 512x512 signature |
-| content_sources | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+| random seed DDC fixed | 0 |
+| frames per item DDC asked for | 5 |
+| items asked for, to read the frame window | 8 |
+| items asked for, to record the operations | 12 |
+| items asked for, to see where the input comes from | 8 |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
 
-## Environment
+## About this record
 
 |  |  |
 |---|---|
-| python | 3.12.5 |
-| platform | Linux-7.0.0-38-generic-x86_64-desconocido-with-glibc2.43 |
+| requirements judged | DART training loader under configs/train.yaml: windows of frames sampled over the clip, values in [-1, 1], grey content in three channels; target transformation unspecified in the inspected documents |
+| written on (UTC) | 2026-11-03T14:32:36.758740+00:00 |
+| project | /home/laura/02ImproveData/zDART/repo |
+| project version (git commit) | e17b95cee2c27ded7642f8f158baaab0e8a00e8c |
+| project had uncommitted changes | false |
+| record format | treatment-certificate/1.3 |
+
+## The computer it ran on
+
+|  |  |
+|---|---|
+| Python | 3.12.5 |
+| system | Linux-7.0.0-38-generic-x86_64-desconocido-with-glibc2.43 |
 | numpy | 2.3.4 |
 | torch | 2.9.0+cu126 |
 | torchvision | 0.24.0+cu126 |
