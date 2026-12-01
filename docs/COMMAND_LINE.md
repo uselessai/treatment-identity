@@ -108,7 +108,6 @@ python -m treatment_identity check --adapter my_adapter.py --contract contract.y
 |---|---|
 | `DDC_TRACE=0` | record no steps (no `.trace.md`) |
 | `DDC_TRACE_IMAGES=0` | record the steps without thumbnails |
-| `DDC_REPORT_SELFTEST=0` | write reports without running the self-test |
 
 ## The help of every command
 

@@ -49,7 +49,10 @@ class ReportTests(unittest.TestCase):
         self.cert.write(self.tmp / "certificate.json")
         doc = json.loads((self.tmp / "certificate.json").read_text())
         self.assertIn("treatment-identity", doc["environment"]["packages"])
-        self.assertIn("Can these checks be trusted?", (self.tmp / "certificate.md").read_text())
+        md = (self.tmp / "certificate.md").read_text()
+        self.assertIn("**DDC that wrote this report:**", md)
+        self.assertIn("[certificate.trace.md](certificate.trace.md)", md)   # the run, step by step
+        self.assertNotIn("Self-test", md)                                   # about this run only
 
     def test_no_report_when_asked_not_to(self):
         self.cert.write(self.tmp / "c.json", report=False)

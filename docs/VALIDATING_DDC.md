@@ -2,13 +2,13 @@
 
 A checker is only useful if its verdicts can be trusted: a check must fail when
 the property it checks is broken, pass when it is not, and say on what
-evidence it decided. This page lists the ways DDC is validated, from the one
-that runs with every report to the ones you can run on your own loader, and
-what each establishes.
+evidence it decided. This page lists the ways DDC is validated, and what each
+establishes. The reports themselves speak only of the loader and the run they
+describe; this validation is kept here.
 
 | # | How | What it establishes | Where you see it | Time |
 |---|---|---|---|---|
-| 1 | Self-test, run with every report | in **this environment**, every delivery check fails on a loader with its defect and passes on one without | "Can these checks be trusted?" in every `.md` report | < 1 s |
+| 1 | Self-test | in **this environment**, every delivery check fails on a loader with its defect and passes on one without | `treatment-identity-selftest` | < 1 s |
 | 2 | Unit tests | the parts of DDC behave as specified (107 tests) | `python -m unittest discover -s tests` | 10 s |
 | 3 | Controlled campaign (Studies 1 and 2 of the article) | 11 introduced defects all detected by their own check, none by another; no false alarm in 140 runs; 34 pairs of defects all detected | `studies/data_1.14.0/README.md` | 2 min |
 | 4 | Mutation of **your** loader | the same, on the code you actually use | `examples/03_mutants.py` → `mutants.md` | 1 min |
@@ -17,7 +17,7 @@ what each establishes.
 | 7 | Two independent ways of connecting | the adapter and the training command (wizard) describe the same loader alike | Study 5: `studies/data_1.14.0/comparison_adapter_wizard.csv` | — |
 | 8 | Comparison with other tools | on five defects, what DDC reports that linters, data validators and hand-written tests do not | Study 6: `studies/data_1.14.0/comparison/` | — |
 
-## 1. The self-test, in every report
+## 1. The self-test
 
 `treatment-identity-selftest` (or `python selftest.py` in a clone) builds a
 reference loader that honours its contract and six copies of it with one
@@ -30,11 +30,9 @@ geometry. It requires:
   the data to pass it;
 * a squeezed evaluation shape to fail geometry, and a faithful one to pass.
 
-Every Markdown report runs it once, in the environment where the report is
-written, and shows the result and the full output under **"Can these checks
-be trusted?"**. A report whose self-test failed should not be trusted: some
-library in that environment changes what DDC reads. (Set
-`DDC_REPORT_SELFTEST=0` to skip it.)
+Run it in the environment where you run DDC. If it fails, the reports written
+there should not be trusted: some library in that environment changes what DDC
+reads.
 
 ## 2. Unit tests
 

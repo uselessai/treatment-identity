@@ -80,10 +80,10 @@ loader: it shows a requirement nobody wrote down.
 
 1. **Files**: links to the JSON and the CSV it was written from.
 2. **Result**: the overall status and the count of each status.
-3. **Can these checks be trusted?** The version of DDC that wrote the record
-   and the report, the schema, and **the self-test of DDC run in this
-   environment when the report was written**, with its full output. See
-   [VALIDATING_DDC.md](VALIDATING_DDC.md).
+3. **This run**: the version of DDC that wrote the record and the one that
+   wrote the report, and a link to the step-by-step record of the run
+   (`.trace.md`). How DDC itself is validated is in
+   [VALIDATING_DDC.md](VALIDATING_DDC.md), not in the reports.
 4. **Verdicts**: one row per check, with what was declared, what was
    observed and where the requirement comes from (a contract file, or a file
    and key of your configuration such as `options.yml: datasets.train.num_frame`).
