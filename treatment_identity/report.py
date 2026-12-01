@@ -102,6 +102,11 @@ RULES = {
 
 
 def _rule(gate: str) -> str:
+    kind, _, name = gate.partition(":")
+    if kind == "requirement":
+        from .requirements import SPEC
+        if name in SPEC:
+            return SPEC[name][2][0].upper() + SPEC[name][2][1:] + "."
     if gate in RULES:
         return RULES[gate]
     for key, text in RULES.items():
@@ -456,7 +461,7 @@ def _profile_md(p: dict) -> str:
     if p.get("variations"):
         out.append("### Variations requested by the contract\n\n```json\n" + json.dumps(p["variations"], indent=2, default=str) + "\n```\n")
     if p.get("probe"):
-        out.append("### How the profile was taken\n\n" + _table(["Setting", "Value"], [[k, _cell(v)] for k, v in p["probe"].items()]))
+        out.append("### How the profile was taken\n\n" + _table(["", ""], [[PROBE_TEXT.get(k, k), _cell(v)] for k, v in p["probe"].items()]))
     return "\n".join(out)
 
 
@@ -490,6 +495,114 @@ def _again(doc: dict, fresh: bool, written_by: str | None = None) -> str:
     return "\n".join(out)
 
 
+#: What each check is about, in words, for the verdict table.
+TITLES = {
+    "frames": "Frames per item", "window": "The frame window moves (a different clip each time)",
+    "patch": "Size of the delivered ground truth", "short_side": "Shorter side of the delivered ground truth",
+    "scale": "Ground truth size ÷ input size", "input": "Where the degraded input comes from",
+    "rotation": "Pictures turned", "content": "The picture is cut, resized or stretched",
+    "value_range": "Range of the delivered values", "channels": "Colour channels",
+    "operator_order": "Order of the operations", "operations": "Times each operation runs per frame",
+    "temporal_window": "The frame window moves (a different clip each time)",
+    "precomputed_input": "Where the degraded input comes from",
+    "target_transforms": "Operations applied to the ground truth",
+    "operator_trace": "Order of the operations", "channel_content": "Colour channels keep their content",
+    "geometry": "Shape of the pictures used for scoring", "content_scale": "The picture is cut, resized or stretched",
+    "separability": "The two conditions deliver different data",
+}
+
+
+def _title(gate: str) -> str:
+    """A check's name, in words."""
+    kind, _, rest = gate.partition(":")
+    if kind == "requirement":
+        return TITLES.get(rest, rest)
+    if kind == "follows":
+        return f"Follows a change of the configuration: {TITLES.get(rest, rest).lower()}"
+    base = gate.split("[")[0]
+    title = TITLES.get(base, gate)
+    if "[" in gate:
+        title += f" ({gate.split('[', 1)[1].rstrip(']').replace('_vs_', ' and ')})"
+    return title
+
+
+def _source_text(src) -> str:
+    """Where a requirement comes from, short: a file and key, or a file name."""
+    if not src or src == NO_SOURCE:
+        return "the code that called the check"
+    text = str(src)
+    if text.startswith("/"):
+        return Path(text).name
+    return text
+
+
+#: Sentences of the checks' messages, as a reader without the code says them.
+PLAIN_SENTENCES = [
+    ("precomputed-input applicability was not declared; documentary silence is not inapplicability",
+     "nobody stated whether the input should be read from disk or made from the ground truth, so there is "
+     "nothing to compare with"),
+    ("paired outputs observed; no requirement of identity or distinction was supplied",
+     "DDC compared what the two deliver, but nobody stated whether they should differ"),
+    ("no expected count was declared in the inspected contract", "nobody stated how many times it should run"),
+    ("This establishes no observed order variation; inspect source to determine the cause.",
+     "The order never changed; the cause is in the code."),
+    ("; source inspection is required for an exhaustive claim", ""),
+    (" source inspection is required for an exhaustive claim.", ""),
+    ("metrics computed here are not on the declared geometry",
+     "scores computed on these pictures are not on the declared shape"),
+    ("random_permutation", "random"), ("policy declared", "required"),
+]
+PLAIN_WORDS = [(r"Observed (\d+)/(\d+) frames \(([\d.]+%)\) under this probe",
+                r"In all, the items used \1 of the clip's \2 frames (\3)"),
+               (r"returned the clip prefix", "returned the first frames of the clip,"),
+               (r"\bdraws\b", "items"), (r"\bdraw\b", "item"), (r"\bprobes\b", "pictures"),
+               (r"\bprobe\b", "picture"), (r"\bentries\b", "items"), (r"\bframe\(s\)", "frames"),
+               (r"\btarget\b", "ground truth"), (r"\bstream\(s\)", "streams"), (r"->", " → ")]
+
+
+def _plain(text) -> str:
+    """A message of a check in plain words; the record keeps the original."""
+    import re
+    t = str(text)
+    for a, b in PLAIN_SENTENCES:
+        t = t.replace(a, b)
+    for a, b in PLAIN_WORDS:
+        t = re.sub(a, b, t)
+    return t
+
+
+def _required_text(d) -> str:
+    """What was required, in words: ranges and channels of each stream rather than JSON."""
+    names = {"lq": "input", "gt": "ground truth"}
+    if isinstance(d, dict) and d and all(isinstance(v, dict) for v in d.values()):
+        parts = []
+        for k, v in d.items():
+            if "range" in v and v["range"]:
+                parts.append(f"{names.get(k, k)} from {v['range'][0]:g} to {v['range'][1]:g}")
+            elif "channels" in v:
+                parts.append(f"{names.get(k, k)} {v['channels']} channels"
+                             + (", each different" if v.get("distinct") else ""))
+        if parts:
+            return "; ".join(parts)
+    return _plain(_cell(d, 60))
+
+
+def _seen(gate: dict) -> str:
+    """What DDC saw, from the check's message, without repeating the requirement."""
+    msg = str(gate.get("message", ""))
+    if gate["gate"].startswith("requirement:") and "; " in msg:
+        msg = msg.split("; ", 1)[1]
+    return _plain(msg)
+
+
+PROBE_TEXT = {"seed": "random seed DDC fixed", "requested_frames": "frames per item DDC asked for",
+              "window_draws": "items asked for, to read the frame window",
+              "operator_draws": "items asked for, to record the operations",
+              "input_source_draws": "items asked for, to see where the input comes from",
+              "stream_fixture": "picture used to read sizes, values and colour",
+              "content_sources": "proportions of the pictures used to see crop, resize or stretch"}
+
+
 def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
              links: dict[str, Path] | None = None, title: str | None = None,
              selftest: bool = False, written_by: str | None = None, fresh: bool = False) -> str:
@@ -505,12 +618,21 @@ def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
     for text, target in (links or {}).items():
         files.append(_link(target, base, text))
     out.append("**Files:** " + " · ".join(files) + "\n")
-    meta = {k: doc.get(k) for k in ("expected_treatment", "created_utc", "schema", "repository", "commit",
-                                     "working_tree_dirty", "subject_commit", "seconds") if doc.get(k) not in (None, "", [])}
+    if is_cert:
+        out.append("DDC ran this project's data loader on pictures it made itself, whose content it knows, and "
+                   "compared what the loader delivered with what it should deliver. This page says what was "
+                   "required, where each requirement comes from, what DDC saw, and whether they agree. The last "
+                   "part describes everything the loader delivered.\n")
+    else:
+        out.append("DDC ran this project's data loader on pictures it made itself, whose content it knows, and "
+                   "describes what the loader delivered. It judges nothing: there is no requirement here.\n")
+    meta = {label: doc.get(k) for k, label in (
+        ("expected_treatment", "requirements judged"), ("created_utc", "written on (UTC)"),
+        ("repository", "project"), ("commit", "project version (git commit)"),
+        ("working_tree_dirty", "project had uncommitted changes"), ("subject_commit", "project version (git commit)"),
+        ("seconds", "seconds"), ("schema", "record format")) if doc.get(k) not in (None, "", [])}
     for k, note in enumerate(doc.get("notes") or []):
         meta[f"note {k + 1}"] = note
-    meta["report written by"] = f"treatment_identity {__version__}"
-    out.append(_table(["", ""], [[k, _cell(v, 200)] for k, v in meta.items()]))
 
     if is_cert:
         gates = doc.get("gates") or []
@@ -518,45 +640,54 @@ def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
         counts: dict[str, int] = {}
         for g in gates:
             counts[g["status"]] = counts.get(g["status"], 0) + 1
+        failed = [g for g in gates if g["status"] == "FAIL"]
         out.append(f"## Result: {_mark(status)}\n\n{OVERALL_TEXT.get(status, '').capitalize()}. "
-                   f"{len(gates)} checks: " + ", ".join(f"{n} {s}" for s, n in sorted(counts.items())) + ".\n")
-        if doc.get("failed_gates"):
-            out.append("Failed: " + ", ".join(f"`{x}`" for x in doc["failed_gates"]) + "  ")
-        if doc.get("undeclared_gates"):
-            out.append("No requirement declared: " + ", ".join(f"`{x}`" for x in doc["undeclared_gates"]) + "\n")
+                   f"{len(gates)} checks: " + ", ".join(f"{n} {s_}" for s_, n in sorted(counts.items())) + ".\n")
+        if failed:
+            out.append("What does not agree:\n\n" + "\n".join(
+                f"- **{_title(g['gate'])}**"
+                + (f" — required by `{_source_text(_declared_observed_source(g.get('evidence') or {})[2])}`"
+                   if g["gate"].startswith("requirement:") else "")
+                + f": {_cell(_seen(g), 400)}" for g in failed) + "\n")
         out.append(_trust(doc, json_path, written_by))
         rows = []
         for g in gates:
-            d, o, s = _declared_observed_source(g.get("evidence") or {})
-            rows.append([_mark(g["status"]), f"`{g['gate']}`", _cell(d, 60), _cell(o, 80), _cell(s, 70), _cell(g.get("message", ""), 260)])
-        out.append("## Verdicts\n\n" + _table(["Status", "Check", "Declared", "Observed", "Source of the requirement",
-                                              "What DDC says"], rows))
+            d, o, src = _declared_observed_source(g.get("evidence") or {})
+            required = _required_text(d) if d is not None and g["status"] != "UNDECL" else ("the delivery follows the change"
+                                                           if g["gate"].startswith("follows:") else "—")
+            rows.append([_mark(g["status"]), _title(g["gate"]), required,
+                         _cell(_seen(g), 260), _cell(_source_text(src), 70) if d is not None else "—"])
+        out.append("## Verdicts\n\nOne row per check. *Required by* is the file (and the key in it) that states "
+                   "the requirement: the project's configuration or a contract.\n\n"
+                   + _table(["Verdict", "What is checked", "Required", "What DDC saw", "Required by"], rows))
         traces = []
         for g in gates:
             e = g.get("evidence") or {}
             d, o, s = _declared_observed_source(e)
-            lines = [f"<details><summary>{_mark(g['status'])} · <code>{g['gate']}</code></summary>\n"]
+            lines = [f"<details><summary>{_mark(g['status'])} · {_title(g['gate'])}</summary>\n"]
             lines.append(f"1. **Requirement:** {'`' + _cell(d, 300) + '`' if d is not None else 'none declared'}"
                          + (f" — from `{_cell(s, 300)}`" if s else ""))
             if e.get("replaces"):
                 lines.append(f"   (replaces `{_cell(e['replaces'], 200)}`)")
             rule = _rule(g["gate"])
-            lines.append(f"2. **What DDC ran and the rule it applied:** {rule or 'see the message and the evidence'}")
+            lines.append(f"2. **What DDC did, and how it decided:** {rule or 'see what DDC saw and the values below'}")
             lines.append(f"3. **What DDC observed:** {'`' + _cell(o, 400) + '`' if o is not None else 'see the evidence'}")
             lines.append(f"4. **Verdict:** {_mark(g['status'])} — {STATUS_TEXT.get(g['status'], '')}. {g.get('message', '')}")
-            lines.append(f"5. **Raw evidence** (in the JSON, `gates[{gates.index(g)}].evidence`):\n\n```json\n"
+            lines.append(f"5. **The values DDC recorded** (in the JSON, `gates[{gates.index(g)}].evidence`):\n\n```json\n"
                          f"{json.dumps(e, indent=2, default=str)}\n```\n\n</details>\n")
             traces.append("\n".join(lines))
-        out.append("### Trace of each verdict\n\nOpen one to follow it from the requirement to the status: where the "
-                   "requirement comes from, what DDC ran, what it observed, the rule, and the raw values.\n\n"
+        out.append("### Each verdict, step by step\n\nOpen one to follow it from the requirement to the verdict: "
+                   "where the requirement comes from, what DDC did, what it saw, and the values it recorded.\n\n"
                    + "\n".join(traces))
     if not is_cert:
         out.append(_trust(doc, json_path, written_by))
     if profile:
         out.append("## What the loader delivered (profile)\n\n" + _profile_md(profile))
+    if meta:
+        out.append("## About this record\n\n" + _table(["", ""], [[k, _cell(v, 200)] for k, v in meta.items()]))
     if doc.get("environment"):
         env = doc["environment"]
-        out.append("## Environment\n\n" + _table(["", ""], [["python", env.get("python", "")], ["platform", env.get("platform", "")]]
+        out.append("## The computer it ran on\n\n" + _table(["", ""], [["Python", env.get("python", "")], ["system", env.get("platform", "")]]
                                                + [[k, v] for k, v in (env.get("packages") or {}).items()]))
     out.append(_again(doc, fresh, written_by))
     out.append("## How to read the statuses\n\n" + _table(["Status", "Meaning"], [[_mark(k), v] for k, v in STATUS_TEXT.items()]))
