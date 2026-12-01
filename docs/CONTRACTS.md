@@ -37,20 +37,22 @@ the results they produced.
 
 ## Every requirement
 
+An **item** is what the training code receives from the loader in one step (`dataset[i]`): the frames of the input and of the ground truth. "DDC asks for 12 items" means that DDC calls the loader 12 times, on pictures it wrote itself, whose content it knows.
+
 | Requirement | Values | Example | How DDC judges it | Judged through |
 |---|---|---|---|---|
-| `frames` | a whole number ≥ 1 | `frames: 5` | frames in each delivered item, read on the frame-window fixture | adapter, wizard |
-| `window` | moves \| fixed | `window: moves` | frame window fixture, 8 draws, every delivered frame read back to its number: 'moves' if more than one distinct window appears; not applicable (N/A) to single images | adapter, wizard |
-| `patch` | a whole number, or [height, width] | `patch: 256` | the size of the delivered ground truth, for the 512 x 512 stream fixture and the five content fixtures of different proportions: all must have this size | adapter, wizard |
-| `short_side` | a whole number | `short_side: 256` | the shorter side of the delivered ground truth, for the same six stored sizes | adapter, wizard |
-| `scale` | a whole number ≥ 1 | `scale: 4` | height of the delivered ground truth / height of the delivered input | adapter, wizard |
-| `input` | stored \| made | `input: stored` | a checkerboard stored as the input, a flat grey as the ground truth, 8 draws: 'stored' if the checkerboard comes back in all 8, 'made' if in none | adapter, wizard |
-| `rotation` | none \| present \| allowed | `rotation: none` | content fixtures that arrive turned: 'none' requires none, 'present' at least one, 'allowed' accepts either | adapter, wizard |
-| `content` | crop \| rescale \| reshape | `content: crop` | measured period / drawn period on each axis of the content fixtures at five proportions: both 1 is a crop, equal a rescale, different a reshape | adapter, wizard |
-| `value_range` | [low, high] | `value_range: [0, 1]` | smallest and largest delivered value of every stream, on the stream fixture | adapter, wizard |
-| `channels` | a whole number ≥ 1 | `channels: 3` | channels of the delivered ground truth (or of the input, when there is no ground truth) | adapter, wizard |
-| `operator_order` | fixed \| random | `operator_order: random` | 12 draws while the operations are recorded: 'fixed' if they ran in the same order in every draw. Needs recorded operations: an adapter with a CallRecorder, or the wizard | adapter with a CallRecorder, wizard |
-| `operations` | {function: times per delivered frame} | `operations: {sharpen: 1}` | how many times each named recorded function ran per delivered frame | adapter with a CallRecorder, wizard |
+| `frames` | a whole number ≥ 1 | `frames: 5` | DDC stores a clip in which every pixel of frame i has the value i, asks the loader for items and counts the frames in each: PASS if each item has this many | adapter, wizard |
+| `window` | moves \| fixed | `window: moves` | the same clip (frame i painted with the number i): DDC asks for 8 items and reads which frames each one holds. 'moves' if the 8 items do not all hold the same frames, 'fixed' if they all do. Not applicable (N/A) to loaders of single images | adapter, wizard |
+| `patch` | a whole number, or [height, width] | `patch: 256` | DDC stores pictures of six sizes (a 512 x 512 square and five of other proportions) and measures the ground truth that comes back: PASS if all six have this size | adapter, wizard |
+| `short_side` | a whole number | `short_side: 256` | the same six sizes: PASS if the shorter side of every delivered ground truth is this | adapter, wizard |
+| `scale` | a whole number ≥ 1 | `scale: 4` | the height of the delivered ground truth divided by the height of the delivered input | adapter, wizard |
+| `input` | stored \| made | `input: stored` | DDC stores a checkerboard as the degraded input and a flat grey as the ground truth, and asks for 8 items: 'stored' if the checkerboard arrives in all 8 (the input is read from disk), 'made' if in none (the input is made from the ground truth) | adapter, wizard |
+| `rotation` | none \| present \| allowed | `rotation: none` | DDC stores pictures of bars, asks for items and looks at whether the bars arrive at an angle: 'none' requires that no item arrives turned, 'present' that at least one does, 'allowed' accepts either | adapter, wizard |
+| `content` | crop \| rescale \| reshape | `content: crop` | DDC stores bars of known width in pictures of five proportions, asks for items and measures the width of the bars in what comes back, across and down: unchanged both ways is 'crop' (a piece is cut out), changed equally is 'rescale' (resized, shape kept), changed unequally is 'reshape' (stretched) | adapter, wizard |
+| `value_range` | [low, high] | `value_range: [0, 1]` | DDC stores an image with pure black (0) and pure white (255) pixels, asks the loader for one item and reads the smallest and the largest number in what it delivers (input and ground truth): PASS if both lie between low and high | adapter, wizard |
+| `channels` | a whole number ≥ 1 | `channels: 3` | the number of channels of the delivered ground truth (of the input, when there is no ground truth): 3 for colour, 1 for grey | adapter, wizard |
+| `operator_order` | fixed \| random | `operator_order: random` | DDC asks for 12 items and notes, for each one, the order in which the operations (blur, noise, compression, ...) ran: 'fixed' if the order was the same in all 12, 'random' if it changed. DDC sees the operations only if they are recorded: through the wizard always, through an adapter only those it wraps with a CallRecorder | adapter with a CallRecorder, wizard |
+| `operations` | {function: times per delivered frame} | `operations: {sharpen: 1}` | in the same 12 items, how many times each named operation ran, divided by the frames delivered: PASS if it matches the number written ({sharpen: 1} is one sharpening per frame) | adapter with a CallRecorder, wizard |
 
 Notes:
 
@@ -62,8 +64,32 @@ Notes:
 * `patch` and `short_side` are compared on six stored sizes (one square, five
   proportions): a loader that delivers the stored size, rather than cropping
   or resizing to the configured one, fails.
-* `value_range` is read on the raw delivered values: a loader that returns
-  [0, 255] where [0, 1] is required fails, even though the pictures look the same.
+* `value_range` is about **which numbers the model receives**. The same
+  picture can reach the model as numbers from 0 to 255, from 0 to 1 or from
+  −1 to 1, depending on whether and how the loader divides. The picture looks
+  the same, but a model made for one of these conventions misreads the others.
+  DDC stores an image that holds pure black (0) and pure white (255), asks the
+  loader for one item, and reads the smallest and the largest number in what
+  comes back, in the input and in the ground truth (first frame). With
+  `value_range: [0, 1]`:
+
+  | The loader | Delivers | Verdict |
+  |---|---|---|
+  | divides by 255 | from 0 to 1 | `PASS` |
+  | does not divide | from 0 to 255 | `FAIL` |
+  | maps to −1…1 | from −1 to 1 | `FAIL` |
+  | divides by 255 twice | from 0 to 0.004 | `PASS`, see below |
+
+  What the loaders of the studies deliver (their `profile.adapter.md`): MPRNet
+  and Uformer from 0 to 1; ProPainter and E2FGVI from −1 to 1; MMagic and
+  Restormer from 0 to 255; DDColor gives its ground truth in Lab colour, from
+  −100.6 to 90.6.
+
+  The requirement asks that the numbers stay **inside** the range, not that
+  they reach its two ends, so a loader that divides twice still passes. The
+  numbers it delivered are in the report; from Python, `check_value_range`
+  with `require_range_extrema=True` also requires the black and the white to
+  arrive exactly at the two ends (table at the end of this page).
 
 ## The file
 
