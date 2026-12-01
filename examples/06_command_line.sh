@@ -17,6 +17,8 @@ PY="${PYTHON:-python}"
 cd "$HERE/.."
 export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"     # the DDC of this clone, if it is not installed
 OUT=examples/out/cli
+# the traces of this step are kept without thumbnails; steps 1, 2 and 5 have them
+export DDC_TRACE_IMAGES=0
 run() { echo; echo "\$ $*"; "$@"; echo "(exit status $?)"; }
 
 run "$PY" -m treatment_identity --version

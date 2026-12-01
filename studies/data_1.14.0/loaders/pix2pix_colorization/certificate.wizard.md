@@ -7,7 +7,7 @@
 | expected_treatment | the requirements of the project's configuration |
 | created_utc | 2026-11-03T14:56:42.942328+00:00 |
 | schema | treatment-certificate/1.3 |
-| report written by | treatment_identity 1.16.0 |
+| report written by | treatment_identity 1.17.0 |
 
 ## Result: ➖ INCONCLUSIVE
 
@@ -18,7 +18,7 @@ No check passed. 0 checks: .
 How DDC itself is validated, and what was run with this report.
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with, from the name of the data folder; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.16.0 (git 16e0d4e05fe7)
+- **DDC that wrote this report:** 1.17.0 (git 471d4cf1522d)
 - **Record format:** validated against the JSON schema `treatment-certificate/1.3` when it was written.
 - **Self-test, run in this environment when this report was written:** ✅ PASSED (17 expected outcomes, 0 wrong, 0.9 s). A reference loader passes every delivery check, six loaders with one introduced defect each fail exactly their own check, and separability and geometry tell equal from different. Run it again with `treatment-identity-selftest`.
 - **Controlled validation (Studies 1 and 2 of the article):** eleven introduced defects, each detected by its own check and by no other; no false alarm in 140 runs of the defect-free loader; 34 pairs of defects, both detected in all 170 runs. Data: `studies/data_1.14.0/M_summary.json` in https://github.com/uselessai/treatment-identity.
@@ -151,6 +151,13 @@ Order: **fixed**.
 | scipy | 1.14.1 |
 | Pillow | 9.5.0 |
 | scikit-image | 0.24.0 |
+
+## How to run this again
+
+The record does not say which command wrote it (records written before version 1.17 do not). The command line of DDC is described in [docs/COMMAND_LINE.md](https://github.com/uselessai/treatment-identity/blob/main/docs/COMMAND_LINE.md).
+
+With the same version of DDC: `pip install "git+https://github.com/uselessai/treatment-identity.git@v1.14.0"`.
+Every command has `--help` with examples (`python -m treatment_identity --help`).
 
 ## How to read the statuses
 

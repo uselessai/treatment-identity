@@ -1,0 +1,5 @@
+check,status,declared,observed,source,message
+requirement:frames,PASS,5,5,examples/contract_wrong.yml,frames: declared 5 (examples/contract_wrong.yml); 5 frame(s) per item
+requirement:window,FAIL,fixed,moves,examples/contract_wrong.yml,window: declared 'fixed' (examples/contract_wrong.yml); 5 frame(s) per item; 8 distinct windows over 8 draws
+requirement:content,FAIL,reshape,crop,examples/contract_wrong.yml,content: declared 'reshape' (examples/contract_wrong.yml); the content arrives at its original scale: the loader crops it or passes it through whole
+requirement:value_range,PASS,"[0, 1]","{""lq"": [0.0, 1.0], ""gt"": [0.0, 1.0]}",examples/contract_wrong.yml,"value_range: declared [0, 1] (examples/contract_wrong.yml); delivered {'lq': [0.0, 1.0], 'gt': [0.0, 1.0]}"

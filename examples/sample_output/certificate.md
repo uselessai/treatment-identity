@@ -4,11 +4,12 @@
 
 |  |  |
 |---|---|
-| expected_treatment | the requirements of examples/contract.yml |
-| created_utc | 2026-12-01T00:22:52.527332+00:00 |
+| expected_treatment | the requirements of contract.yml |
+| created_utc | 2026-12-01T13:18:08.152046+00:00 |
 | schema | treatment-certificate/1.3 |
-| note 1 | written by: 02_check.py |
-| report written by | treatment_identity 1.16.0 |
+| note 1 | command: python 02_check.py |
+| note 2 | run from: <treatment-identity>/examples |
+| report written by | treatment_identity 1.17.0 |
 
 ## Result: ✅ PASS
 
@@ -18,8 +19,8 @@ Every declared requirement was met. 9 checks: 9 PASS.
 
 How DDC itself is validated, and what was run with this report.
 
-- **DDC that wrote the record:** 1.16.0 (git 16e0d4e05fe7)
-- **DDC that wrote this report:** 1.16.0 (git 16e0d4e05fe7)
+- **DDC that wrote the record:** 1.17.0 (git 471d4cf1522d)
+- **DDC that wrote this report:** 1.17.0 (git 471d4cf1522d)
 - **Record format:** validated against the JSON schema `treatment-certificate/1.3` when it was written.
 - **Self-test, run in this environment when this report was written:** ✅ PASSED (17 expected outcomes, 0 wrong, 0.3 s). A reference loader passes every delivery check, six loaders with one introduced defect each fail exactly their own check, and separability and geometry tell equal from different. Run it again with `treatment-identity-selftest`.
 - **Controlled validation (Studies 1 and 2 of the article):** eleven introduced defects, each detected by its own check and by no other; no false alarm in 140 runs of the defect-free loader; 34 pairs of defects, both detected in all 170 runs. Data: `studies/data_1.14.0/M_summary.json` in https://github.com/uselessai/treatment-identity.
@@ -472,7 +473,18 @@ the adapter exposes no operator instrumentation.
 | scipy | 1.14.1 |
 | Pillow | 9.5.0 |
 | scikit-image | 0.24.0 |
-| treatment-identity | 1.16.0 (git 16e0d4e05fe7) |
+| treatment-identity | 1.17.0 (git 471d4cf1522d) |
+
+## How to run this again
+
+From the folder `<treatment-identity>/examples`:
+
+```bash
+python 02_check.py
+```
+
+With the same version of DDC: `pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.0"`.
+Every command has `--help` with examples (`python -m treatment_identity --help`).
 
 ## How to read the statuses
 
