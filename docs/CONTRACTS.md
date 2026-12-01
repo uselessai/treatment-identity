@@ -54,42 +54,198 @@ An **item** is what the training code receives from the loader in one step (`dat
 | `operator_order` | fixed \| random | `operator_order: random` | DDC asks for 12 items and notes, for each one, the order in which the operations (blur, noise, compression, ...) ran: 'fixed' if the order was the same in all 12, 'random' if it changed. DDC sees the operations only if they are recorded: through the wizard always, through an adapter only those it wraps with a CallRecorder | adapter with a CallRecorder, wizard |
 | `operations` | {function: times per delivered frame} | `operations: {sharpen: 1}` | in the same 12 items, how many times each named operation ran, divided by the frames delivered: PASS if it matches the number written ({sharpen: 1} is one sharpening per frame) | adapter with a CallRecorder, wizard |
 
-Notes:
+## Each requirement, explained
 
-* `window` is not applicable (`N/A`) to a loader that delivers single images.
-* `operator_order` and `operations` need the operations to be recorded: through
-  the wizard always; through an adapter, only for the functions it wraps with a
-  `CallRecorder` (see [HOW_IT_WORKS.md](HOW_IT_WORKS.md)). Otherwise the
-  status is `SKIP`: required, but not observable.
-* `patch` and `short_side` are compared on six stored sizes (one square, five
-  proportions): a loader that delivers the stored size, rather than cropping
-  or resizing to the configured one, fails.
-* `value_range` is about **which numbers the model receives**. The same
-  picture can reach the model as numbers from 0 to 255, from 0 to 1 or from
-  −1 to 1, depending on whether and how the loader divides. The picture looks
-  the same, but a model made for one of these conventions misreads the others.
-  DDC stores an image that holds pure black (0) and pure white (255), asks the
-  loader for one item, and reads the smallest and the largest number in what
-  comes back, in the input and in the ground truth (first frame). With
-  `value_range: [0, 1]`:
+DDC never looks at your data. It writes pictures of its own, whose content it
+knows, calls your loader on them as training does, and compares what comes back
+with what it wrote. Each requirement below says what it means, what DDC writes
+and reads, what each outcome means, and what the loaders of the article's
+studies delivered (their pages are in [`studies/loaders/`](../studies/loaders/README.md)).
 
-  | The loader | Delivers | Verdict |
-  |---|---|---|
-  | divides by 255 | from 0 to 1 | `PASS` |
-  | does not divide | from 0 to 255 | `FAIL` |
-  | maps to −1…1 | from −1 to 1 | `FAIL` |
-  | divides by 255 twice | from 0 to 0.004 | `PASS`, see below |
+### `frames`: how many frames each item holds
 
-  What the loaders of the studies deliver (their `profile.adapter.md`): MPRNet
-  and Uformer from 0 to 1; ProPainter and E2FGVI from −1 to 1; MMagic and
-  Restormer from 0 to 255; DDColor gives its ground truth in Lab colour, from
-  −100.6 to 90.6.
+Video models train on short clips: RTN, RRTN and MambaOFR on 7 frames, BasicSR
+on 5, ProPainter on 16; image models on 1. DDC writes a clip in which every
+pixel of frame *i* has the value *i*, asks for items and counts their frames.
 
-  The requirement asks that the numbers stay **inside** the range, not that
-  they reach its two ends, so a loader that divides twice still passes. The
-  numbers it delivered are in the report; from Python, `check_value_range`
-  with `require_range_extrema=True` also requires the black and the white to
-  arrive exactly at the two ends (table at the end of this page).
+| The loader delivers | `frames: 7` |
+|---|---|
+| 7 frames per item | `PASS` |
+| 5 frames per item | `FAIL` |
+
+### `window`: does each item start at a different frame?
+
+A loader that cuts clips out of longer videos should start at a different
+frame each time; otherwise the model sees the same few frames of every video,
+over and over. Since frame *i* is painted with the number *i*, DDC reads which
+frames each item holds. It asks for 8 items.
+
+| The 8 items hold | Reading | `window: moves` |
+|---|---|---|
+| frames 3–9, 40–46, 12–18, ... | `moves` | `PASS` |
+| frames 0–6, every time | `fixed` | `FAIL` |
+
+In the studies, RRTN delivers 7 different windows in 8 items; RTN and MambaOFR
+deliver the same 7 frames in all 8, although their code draws a random start.
+For loaders of single images the requirement does not apply (`N/A`).
+
+### `input`: is the degraded input read from disk, or made from the ground truth?
+
+Some projects read pairs of pictures from disk, the degraded one and the clean
+one (MPRNet, Uformer, Restormer: a noisy photo and the same photo clean).
+Others degrade the clean picture while training (RTN, GFPGAN, KAIR BlindSR).
+DDC stores a checkerboard as the degraded input and a flat grey as the ground
+truth, and asks for 8 items.
+
+| What comes back as the input | Reading | Meaning |
+|---|---|---|
+| the checkerboard, in all 8 items | `stored` | the input is read from disk |
+| no checkerboard, in any item | `made` | the input is made from the ground truth (a degraded grey) |
+| the checkerboard in some items only | not settled | reported as such, with the 8 readings |
+
+### `patch` and `short_side`: the size of what is delivered
+
+Most loaders cut a square of fixed size out of each picture (MPRNet 128,
+BasicSR 256, GFPGAN 512). DDC stores pictures of six sizes, a 512 × 512 square
+and five of other proportions (480 × 854, 480 × 640, ...), and measures the
+ground truth that comes back.
+
+| The six pictures arrive as | `patch: 256` |
+|---|---|
+| 256 × 256, all six | `PASS` |
+| one of them at its stored size | `FAIL`: the loader did not cut it |
+
+`short_side` is for loaders that resize the shorter side to a value and keep
+the proportion: `short_side: 256` requires that the shorter side of all six is 256.
+
+### `scale`: how much bigger the ground truth is than the input
+
+For super-resolution. DDC divides the height of the delivered ground truth by
+that of the delivered input: VRT delivers 256 and 64, so 4; KAIR BlindSR 288
+and 72, also 4. For restoration at the same size, `scale: 1`.
+
+### `content`: is the picture cut, resized or stretched?
+
+DDC draws bars of known width (for example 12 pixels across and 20 down) in
+pictures of five proportions, and measures their width in what comes back.
+
+| Bars across | Bars down | Reading | What the loader did |
+|---|---|---|---|
+| 12 → 12 | 20 → 20 | `crop` | cut out a piece; the picture keeps its scale |
+| 12 → 6 | 20 → 10 | `rescale` | resized, keeping its proportion |
+| 12 → 6 | 20 → 14 | `reshape` | stretched: a circle arrives as an ellipse |
+
+In the studies most loaders crop; DiffuEraser rescales; E2FGVI, ProPainter,
+DDColor, pix2pix and Zero-DCE reshape, since they resize every picture to one
+fixed size whatever its proportion.
+
+### `rotation`: do pictures arrive turned?
+
+Augmentation can turn pictures. DDC looks at whether its bars arrive at an
+angle. `none` requires that no item arrives turned, `present` that at least one
+does, `allowed` accepts both. RTN's configuration turns pictures
+(`use_rot: true`) and DDC saw 4 of 5 pictures turned: `rotation: allowed`
+passes, `rotation: none` fails.
+
+### `value_range`: which numbers the model receives
+
+The same picture can reach the model as numbers from 0 to 255, from 0 to 1 or
+from −1 to 1, depending on whether and how the loader divides. The picture
+looks the same, but a model made for one of these conventions misreads the
+others. DDC stores an image that holds pure black (0) and pure white (255),
+asks the loader for one item, and reads the smallest and the largest number in
+what comes back, in the input and in the ground truth. With
+`value_range: [0, 1]`:
+
+| The loader | Delivers | Verdict |
+|---|---|---|
+| divides by 255 | from 0 to 1 | `PASS` |
+| does not divide | from 0 to 255 | `FAIL` |
+| maps to −1…1 | from −1 to 1 | `FAIL` |
+| divides by 255 twice | from 0 to 0.004 | `PASS`, see below |
+
+In the studies: MPRNet and Uformer deliver from 0 to 1; ProPainter and E2FGVI
+from −1 to 1; MMagic and Restormer from 0 to 255; DDColor gives its ground
+truth in Lab colour, from −100.6 to 90.6.
+
+The requirement asks that the numbers stay **inside** the range, not that they
+reach its two ends, so a loader that divides twice still passes. The numbers it
+delivered are in the report; from Python, `check_value_range` with
+`require_range_extrema=True` also requires the black and the white to arrive
+exactly at the two ends (table at the end of this page).
+
+### `channels`
+
+3 for colour, 1 for grey, 2 for the colour channels (ab) of a colourisation in
+Lab. RRTN delivers 1 channel (grey film); DDColor and pix2pix deliver a ground
+truth of 2 channels and an input of 1.
+
+### `operator_order`: do the degradations run in a different order each time?
+
+Projects that degrade the clean picture while training (blur, noise, JPEG,
+downscaling) often shuffle the order of the degradations, so that the model
+sees varied damage. DDC asks for 12 items and notes, in each one, the order in
+which these functions ran.
+
+| Orders seen in the 12 items | Reading |
+|---|---|
+| blur → noise → jpeg, jpeg → blur → noise, ... | `random` |
+| blur → downsample → noise → jpeg, in all 12 | `fixed` |
+
+RTN declares a random order, and its code draws one: `np.random.permutation`
+in `VP_code/data/Data_Degradation/util.py`, line 786 (commit `54df594`). But
+the function that applies the degradations, `degradation_v3` (line 572), takes
+`distortion_types[i]`, the position in the loop, instead of
+`distortion_types[distortion_index]`, the drawn one: the permutation is drawn
+and never used. DDC saw blur → downsample → noise → jpeg in all 12 items, so
+`operator_order: random` fails. The orders seen are in the certificate
+(`orders_observed`) and, item by item, in the step-by-step record
+(`.trace.md`).
+
+DDC needs to see these functions: see [Which functions DDC watches](#which-functions-ddc-watches).
+
+### `operations`: how many times an operation runs per frame
+
+For example, sharpening the ground truth should happen once per frame:
+`operations: {sharpen: 1}`. DDC counts the calls in the same 12 items and
+divides by the frames delivered. In RTN each of the six watched operations
+(sharpen, blur, downsample, noise, jpeg, color_jitter) ran once per frame.
+
+## Which functions DDC watches
+
+The contract says **what must happen** (the order changes; sharpening runs once
+per frame). It does not say **where to look**: which functions are the
+degradations is part of connecting the loader, so it goes where the loader is
+connected.
+
+**Through the wizard, nothing has to be named.** The wizard records every call
+of the project's own code, and every call that code makes to other libraries
+(OpenCV, NumPy, PIL). In RTN it recorded 91 functions, 39 of them RTN's own. Their names are the file
+and the function, `VP_code/data/Data_Degradation/util.py:jpeg_artifact_v2`, or
+the library function, `PIL.Image.resize`; a contract read through the wizard
+names them that way (`operations: {"VP_code/data/Data_Degradation/util.py:add_sharpening": 1}`).
+To also watch a function of an installed package, add it to the answers file:
+`"observe": ["package.module:function"]`.
+
+**Through an adapter, the adapter names them**, with a `CallRecorder`, in
+`build`, once the project's module is imported:
+
+```python
+from treatment_identity.adapter import CallRecorder
+
+self.recorder = CallRecorder()
+#                   the module,  its function,     the name the contract uses
+self.recorder.wrap(util,        "add_blur_fixed", "blur")
+self.recorder.wrap(util,        "jpeg_artifact_v2", "jpeg")
+```
+
+Each call still runs unchanged; DDC only notes its name. The contract then uses
+those names: `operations: {blur: 1}`. The adapter of Study 4
+([`studies/old_film/vp_code.py`](../studies/old_film/vp_code.py)) watches seven
+functions of the old-film systems this way.
+
+**If nothing is recorded**, `operator_order` and `operations` are `SKIP`:
+required, but not observable through this connection.
 
 ## The file
 
