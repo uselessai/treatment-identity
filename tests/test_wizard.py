@@ -101,7 +101,10 @@ class PaddingTests(unittest.TestCase):
 
 class DiscoveryTests(unittest.TestCase):
     def setUp(self):
-        self.cwd = Path(tempfile.mkdtemp())
+        # a fixed name: the wizard reads folder names, and a random one such as
+        # "tmpflrix0l3" holds "lr", a word for a stored input
+        self.cwd = Path(tempfile.mkdtemp()) / "project"
+        self.cwd.mkdir()
 
     def test_stand_ins_are_not_taken_for_data(self):
         d = self.cwd / "frames"

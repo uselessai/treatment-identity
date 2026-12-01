@@ -57,7 +57,7 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(document["profile"]["content"]["behaviour"], "crop")
 
     def test_older_certificates_validate_against_their_own_schema(self):
-        old = ROOT / "studies/history/certificates_1.6.0/released/rtn.json"
+        old = ROOT / "tests/data/certificate_schema_1.2.json"
         document = json.loads(old.read_text())
         self.assertEqual(document["schema"], "treatment-certificate/1.2")
         validate_certificate(document)

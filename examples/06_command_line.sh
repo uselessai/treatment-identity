@@ -29,7 +29,7 @@ run "$PY" -m treatment_identity check --adapter examples/toy_adapter.py --contra
 # 3. against a contract it does not meet: exit status 1, as a CI job would see it
 run "$PY" -m treatment_identity check --adapter examples/toy_adapter.py --contract examples/contract_wrong.yml --out "$OUT/fail"
 # 4. a readable report for a JSON written earlier (a certificate of the article's Study 4)
-mkdir -p "$OUT/report" && cp studies/old_film/certificates/released/rtn.json "$OUT/report/"
+mkdir -p "$OUT/report" && cp studies/loaders/rtn/results/certificate.adapter.json "$OUT/report/rtn.json"
 run "$PY" -m treatment_identity report "$OUT/report/rtn.json"
 # 5. the self-test of DDC in this environment
 run "$PY" -m treatment_identity selftest

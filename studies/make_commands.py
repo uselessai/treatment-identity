@@ -19,6 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data_1.14.0"
+LOADERS = HERE / "loaders"
 OUT = HERE / "COMMANDS.md"
 
 # clone folder on the study machine -> the name of the repository a reader clones
@@ -157,20 +158,75 @@ def fmt(cmd: str, width: int = 88) -> str:
     return "\n".join(lines + [cur])
 
 
+def adapter_of(key: str):
+    """(adapter file, class, JSON arguments) of a loader, or None."""
+    if key in ADAPTERS:
+        file, cls, kw, folder = ADAPTERS[key]
+        return file, cls, json.dumps({kw: f"/path/to/{folder}"})
+    if key in OLD_FILM:
+        return "studies/old_film/vp_code.py", "VPCodeAdapter", json.dumps({**OLD_FILM[key], "texture_bank": BANK})
+    return None
+
+
+def commands_section(key: str, runs: dict, base: Path) -> list[str]:
+    """The command lines of one loader, with links relative to ``base``."""
+    def link(target: Path) -> str:
+        import os
+        return os.path.relpath(target, base).replace(os.sep, "/")
+    md = []
+    folder = LOADERS / key
+    contract = folder / "contract.yml"
+    ad = adapter_of(key)
+    if ad:
+        file, cls, args = ad
+        md.append("**Through its adapter.** From the root of a clone of this repository:\n")
+        md.append("```bash\n" + fmt(f"python -m treatment_identity profile --adapter {file}:{cls} "
+                                    f"--adapter-args '{args}' --out ddc_out/{key}") + "\n```\n")
+        if contract.exists() and key in STUDY4_CONTRACT:
+            md.append(f"With its contract ([contract.yml]({link(contract)})):\n")
+            md.append("```bash\n" + fmt(f"python -m treatment_identity check --adapter {file}:{cls} "
+                                        f"--adapter-args '{args}' --contract studies/loaders/{key}/contract.yml "
+                                        f"--out ddc_out/{key}") + "\n```\n")
+    if key in runs:
+        r = runs[key]
+        env = f"{r['env']} " if r["env"] else ""
+        k = (f" --contract /path/to/treatment-identity/studies/loaders/{key}/contract.yml"
+             if contract.exists() else "")
+        wiz = (f"python -m treatment_identity wizard --cwd . --answers ddc_{key}.json{k} --follow-config "
+               f"--profile ddc_out/{key}/profile.json --certificate ddc_out/{key}/certificate.json -- {r['command']}")
+        notes = [f"environment: `{r['python']}`"]
+        if r["extra"]:
+            notes.append("plus packages that environment lacked (see `studies/wizard/run_trials.sh`)")
+        md.append("**Through its training command (wizard).** In the folder the project trains from, "
+                  + ", ".join(notes) + ":\n")
+        md.append("```bash\ncd " + r["cwd"] + "\n" + env + fmt(wiz) + "\n```\n")
+        answers = folder / "answers.wizard.json"
+        if answers.exists():
+            md.append(f"The answers of the study: [answers.wizard.json]({link(answers)}).")
+        if key in NOT_RUN:
+            md.append(f" {NOT_RUN[key]}")
+        md.append("\n")
+    elif key in NOT_RUN:
+        md.append(f"**Through its training command.** {NOT_RUN[key]}\n")
+    return md
+
+
 def main() -> int:
     runs = trials()
     effort = {r["subject"]: r for r in csv.DictReader(open(DATA / "P_effort.csv"))}
     md = ["# Every call of DDC on the article's projects\n",
           "The command lines that check each loader of the article, through its adapter (Studies 3 and 4) and "
-          "through the project's own training command (Study 5), with what the study obtained. Written by "
-          "`studies/make_commands.py` from the scripts that ran the studies.\n",
+          "through the project's own training command (Study 5). Each loader also has its own folder, "
+          "`studies/loaders/<loader>/`, with its contract, its answers, its results and these commands. "
+          "Written by `studies/make_commands.py` from the scripts that ran the studies.\n",
           "**Before you start.**\n",
           "- Clone each project at the commit given and replace `/path/to/<Project>` by where you cloned it.",
           "- Run DDC in the environment where the project runs, with DDC installed in it "
           "(`pip install \"git+https://github.com/uselessai/treatment-identity.git\"`). The adapter commands are "
           "run from a clone of this repository, which holds the adapters and the contracts.",
           "- Every command writes `<out>/<name>.json`, its report `<name>.md` and `<name>.trace.md`; every "
-          "command has `--help`. See [docs/COMMAND_LINE.md](../docs/COMMAND_LINE.md).",
+          "command has `--help`. See [docs/COMMAND_LINE.md](../docs/COMMAND_LINE.md); how to write a contract: "
+          "[docs/CONTRACTS.md](../docs/CONTRACTS.md).",
           "- The `--answers` files of the study hold the absolute paths of the study machine. Copy one and change "
           "its paths, or start with a new file name: the wizard then asks what it needs and keeps your answers.",
           "- The study ran each command on one CPU core with no GPU (`taskset -c 4`, `OMP_NUM_THREADS=1`, "
@@ -181,73 +237,19 @@ def main() -> int:
           "(sample size not delivered for KAIR BlindSR, GFPGAN and LaMa; a window that never moves for RTN, "
           "MambaOFR and MgfrOFR and one that moves for RRTN; one order of operations for all four).\n",
           "## The loaders\n",
-          "| Loader | Study | Task | Adapter | Training command | Results of the study |", "|---|---|---|---|---|---|"]
+          "| Loader | Study | Task | Contract | Adapter | Training command | Its folder |", "|---|---|---|---|---|---|---|"]
     for key, (study, task, project, url, commit) in SUBJECTS.items():
-        has_adapter = "✅" if key in ADAPTERS or key in OLD_FILM else "—"
-        has_wizard = "—" if key in NOT_RUN else "✅"
-        md.append(f"| [{key}](#{key.replace('_', '-')}) | {study} | {task} | {has_adapter} | {has_wizard} | "
-                  f"[page](data_1.14.0/loaders/{key}/README.md) |")
-
+        md.append(f"| [{key}](#{key.replace('_', '-')}) | {study} | {task} | "
+                  f"{'✅' if (LOADERS / key / 'contract.yml').exists() else '—'} | "
+                  f"{'✅' if adapter_of(key) else '—'} | {'—' if key in NOT_RUN and key not in runs else '✅'} | "
+                  f"[loaders/{key}](loaders/{key}/README.md) |")
     for key, (study, task, project, url, commit) in SUBJECTS.items():
         md.append(f"\n## {key}\n")
         md.append(f"**{project}** · {task} · Study {study} · [{url.split('github.com/')[1]}]({url}) at commit "
-                  f"`{commit}` · results: [data_1.14.0/loaders/{key}](data_1.14.0/loaders/{key}/README.md)\n")
-        prof = read_json(DATA / "loaders" / key / "profile.adapter.json")
-        cert = read_json(DATA / "loaders" / key / "certificate.wizard.json")
-
-        if key in ADAPTERS or key in OLD_FILM:
-            md.append("**Through its adapter.** From the root of a clone of this repository:\n")
-            if key in ADAPTERS:
-                file, cls, kw, folder = ADAPTERS[key]
-                args = json.dumps({kw: f"/path/to/{folder}"})
-            else:
-                file, cls = "studies/old_film/vp_code.py", "VPCodeAdapter"
-                args = json.dumps({**OLD_FILM[key], "texture_bank": BANK})
-            md.append("```bash\n" + fmt(f"python -m treatment_identity profile --adapter {file}:{cls} "
-                                        f"--adapter-args '{args}' --out ddc_out/{key}") + "\n```\n")
-            if key in STUDY4_CONTRACT:
-                contract = HERE / "contracts" / f"{key}.yml"
-                reqs = [l.strip() for l in contract.read_text().splitlines() if l.startswith("  ")]
-                md.append(f"With the requirements of Study 4 ([contracts/{key}.yml](contracts/{key}.yml): "
-                          + ", ".join(f"`{r}`" for r in reqs) + "):\n")
-                md.append("```bash\n" + fmt(f"python -m treatment_identity check --adapter {file}:{cls} "
-                                            f"--adapter-args '{args}' --contract studies/contracts/{key}.yml "
-                                            f"--out ddc_out/{key}") + "\n```\n")
-            if prof:
-                md.append("What the study obtained through the adapter: "
-                          f"window — {(prof.get('window') or {}).get('note', '?')}; "
-                          f"input — {(prof.get('input_source') or {}).get('note', '?')}; "
-                          f"content — {(prof.get('content') or {}).get('behaviour') or 'not measurable'}"
-                          + (f"; {effort[key]['adapter_loc']} lines of adapter" if key in effort else "") + ".\n")
-            elif key in OLD_FILM:
-                md.append(f"What the study obtained: the certificate "
-                          f"[old_film/certificates/released/{key}.md](old_film/certificates/released/{key}.md).\n")
-
-        if key in NOT_RUN and key not in runs:
-            md.append(f"**Through its training command.** {NOT_RUN[key]}\n")
-        elif key in runs:
-            r = runs[key]
-            env = f"{r['env']} " if r["env"] else ""
-            contract = (f" --contract /path/to/treatment-identity/studies/contracts/{key}.yml"
-                        if (HERE / "wizard" / "contracts" / f"{key}.yml").exists() else "")
-            wiz = (f"python -m treatment_identity wizard --cwd . --answers ddc_{key}.json{contract} --follow-config "
-                   f"--profile ddc_out/{key}/profile.json --certificate ddc_out/{key}/certificate.json -- {r['command']}")
-            notes = [f"environment: `{r['python']}`"]
-            if r["extra"]:
-                notes.append("plus packages that environment lacked (see `studies/wizard/run_trials.sh`)")
-            md.append("**Through its training command (wizard).** In the folder the project trains from, "
-                      + ", ".join(notes) + ":\n")
-            md.append("```bash\ncd " + r["cwd"] + "\n" + env + fmt(wiz) + "\n```\n")
-            line = (f"The answers of the study: [data_1.14.0/loaders/{key}/answers.wizard.json]"
-                    f"(data_1.14.0/loaders/{key}/answers.wizard.json).")
-            if key in NOT_RUN:
-                line += f" {NOT_RUN[key]}"
-            if cert:
-                gates = cert.get("gates") or []
-                line += (f" What the study obtained: **{cert.get('status')}** — "
-                         + (", ".join(f"`{g['gate']}` {g['status']}" for g in gates) if gates
-                            else "no requirement judged") + ".")
-            md.append(line + "\n")
+                  f"`{commit}` · its folder: [loaders/{key}](loaders/{key}/README.md)\n")
+        md += commands_section(key, runs, HERE)
+        if key in effort:
+            md.append(f"Adapter: {effort[key]['adapter_loc']} lines.\n")
     OUT.write_text("\n".join(md) + "\n")
     print(f"wrote {OUT}: {len(SUBJECTS)} loaders")
     return 0

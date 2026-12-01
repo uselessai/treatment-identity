@@ -14,7 +14,7 @@ what each establishes.
 | 4 | Mutation of **your** loader | the same, on the code you actually use | `examples/03_mutants.py` → `mutants.md` | 1 min |
 | 5 | Looking for yourself | what DDC reads from each delivered image is what a person sees | `examples/04_inspect.py` → `inspect.md` | 15 s |
 | 6 | Trace of each verdict | every status can be followed back to its requirement, source, rule and raw values | every certificate's `.md` | — |
-| 7 | Two independent ways of connecting | the adapter and the training command (wizard) describe the same loader alike | Study 5: `studies/data_1.14.0/loaders/comparison.csv` | — |
+| 7 | Two independent ways of connecting | the adapter and the training command (wizard) describe the same loader alike | Study 5: `studies/data_1.14.0/comparison_adapter_wizard.csv` | — |
 | 8 | Comparison with other tools | on five defects, what DDC reports that linters, data validators and hand-written tests do not | Study 6: `studies/data_1.14.0/comparison/` | — |
 
 ## 1. The self-test, in every report
@@ -140,7 +140,7 @@ adapters and through their own training commands. The two profiles agree in 4
 loaders, in 4 more in everything but the operations (which the wizard records
 and those adapters did not), and the other 8 differ exactly where the adapter
 and the training configuration set different values (number of frames, scale,
-patch). Field by field: `studies/data_1.14.0/loaders/comparison.csv`.
+patch). Field by field: `studies/data_1.14.0/comparison_adapter_wizard.csv`.
 
 ## 8. Other tools on the same defects
 

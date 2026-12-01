@@ -4,7 +4,7 @@ proposes, and answer the others. Every question and how it was answered is
 logged next to the answers file.
 
 Every run judges the requirements the project's configuration states, and
-those of ``contracts/<key>.yml`` when it exists, and changes each configured
+those of ``studies/loaders/<key>/contract.yml`` when it exists, and changes each configured
 value to check that the delivery follows it (``--follow-config``).
 
 The answers a person gives are taken from ``oracle/<key>.json``. The run starts
@@ -41,7 +41,7 @@ def main() -> int:
     answers = HERE / f"{key}.json"
     log = HERE / f"{key}.log.json"
     history = json.loads(log.read_text()) if log.exists() else []
-    contract = HERE / "contracts" / f"{key}.yml"
+    contract = HERE.parent / "loaders" / key / "contract.yml"
     oracle_file = HERE / "oracle" / f"{key}.json"
     oracle = json.loads(oracle_file.read_text()) if oracle_file.exists() else None
     if oracle is not None:

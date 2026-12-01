@@ -10,12 +10,12 @@ profile taken through its adapter. Then, for every loader:
   where the data are present), the proposals accepted and the values used
   without asking;
 * the profile fields that differ between the adapter and the wizard
-  (``loaders/comparison.csv``);
+  (``comparison_adapter_wizard.csv``);
 * from the certificate: the requirements read from the configuration and their
   verdicts, the configured values changed and whether the delivery followed
   them, and the true/false settings switched.
 
-    python studies/wizard/summarize.py --data studies/data_1.13.0 \
+    python studies/wizard/summarize.py --data studies/data_1.14.0 \
         [--cost-tex cost.tex] [--tex wizard.tex]
 """
 from __future__ import annotations
@@ -215,7 +215,7 @@ def main() -> int:
     rows = [r for r in rows if r["subject"] in KIND]
     comparison = [c for c in comparison if c["loader"] in KIND]
     out = args.out or args.data / "W_wizard.csv"
-    for path, table in ((out, rows), (args.data / "loaders" / "comparison.csv", comparison),
+    for path, table in ((out, rows), (args.data / "comparison_adapter_wizard.csv", comparison),
                         (args.data / "W_heldout.csv", heldout)):
         with open(path, "w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=list(table[0]))

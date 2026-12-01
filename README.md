@@ -7,11 +7,12 @@
 | try it from the terminal, with `--help` and examples for every command | [`docs/COMMAND_LINE.md`](docs/COMMAND_LINE.md) (`python -m treatment_identity --help`) |
 | see DDC work end to end, in three minutes, on a small project | [`examples/`](examples/README.md) (`bash examples/run_all.sh`), and the outputs of one run in [`examples/sample_output/`](examples/sample_output/) |
 | put DDC into my own project | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) |
+| write a contract: every requirement I can declare, and how DDC judges it | [`docs/CONTRACTS.md`](docs/CONTRACTS.md) (`python -m treatment_identity requirements`) |
 | understand what the outputs say, and follow what DDC did step by step | [`docs/READING_THE_RESULTS.md`](docs/READING_THE_RESULTS.md) |
 | know whether the checks themselves can be trusted | [`docs/VALIDATING_DDC.md`](docs/VALIDATING_DDC.md) |
 | understand the fixtures, the adapter and how the output is collected | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) |
 | see the command lines of every project of the article (adapter and training command) | [`studies/COMMANDS.md`](studies/COMMANDS.md) |
-| see every result of the article, with readable reports | [`studies/data_1.14.0/README.md`](studies/data_1.14.0/README.md) |
+| see each architecture of the article: its contract, its results and reports, its commands | [`studies/loaders/`](studies/loaders/README.md), and the tables of the studies in [`studies/data_1.14.0/`](studies/data_1.14.0/README.md) |
 
 > **Release 1.17.0 (2026-12-01).** A command line: `python -m treatment_identity
 > <command>` (or `treatment-identity <command>` once installed) with `profile`,

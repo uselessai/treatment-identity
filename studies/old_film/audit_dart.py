@@ -38,7 +38,7 @@ GREY = StreamContract(value_range=(-1.0, 1.0), channels=3,
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--out", type=Path, default=HERE / "certificates" / "released")
+    ap.add_argument("--out", type=Path, default=HERE.parent / "loaders")
     args = ap.parse_args()
     ad = DartAdapter()
     cert = Certificate(
@@ -59,7 +59,7 @@ def main() -> int:
     cert.describe(ad)
     # DART's environment has no jsonschema; the document is validated where
     # DDC's own environment is used.
-    path = cert.write(args.out / "dart.json", validate=False)
+    path = cert.write(args.out / "dart" / "results" / "certificate.adapter.json", validate=False)
     print(cert.summary())
     print("certificate:", path)
     return 0

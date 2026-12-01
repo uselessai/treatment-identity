@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Run seven treatment-delivery gates and one evaluation check over the old-film restoration systems that share code.
 
-    python studies/old_film/audit_old_film.py --repos <dir> --bank <noise_data> --out certificates/
+    python studies/old_film/audit_old_film.py --repos <dir> --bank <noise_data> [--out studies/loaders]
 
 ``--repos`` may point either at pristine clones (auditing the released code) or
 at the working copies a study actually trained with (auditing the harness); the
@@ -221,7 +221,8 @@ def main() -> int:
     ap.add_argument("--repos", required=True, type=Path, action="append",
                     help="directory containing the repository clones; repeatable")
     ap.add_argument("--bank", required=True, help="path to the noise_data template bank")
-    ap.add_argument("--out", type=Path, default=Path("certificates"))
+    ap.add_argument("--out", type=Path, default=Path(__file__).resolve().parents[1] / "loaders",
+                    help="folder of the loaders; each certificate goes to <out>/<system>/results/")
     ap.add_argument("--working", action="store_true",
                     help="audit the z-prefixed working copies instead of pristine clones")
     ap.add_argument("--only", action="append", metavar="NAME",
@@ -266,7 +267,8 @@ def main() -> int:
                         meta["channels"], workdir, adapters,
                         declares_precomputed=args.working,
                         **_adapter_kwargs(meta))
-        path = cert.write(args.out / f"{name.lower()}.json")
+        # one folder per system: studies/loaders/<system>/results/
+        path = cert.write(args.out / name.lower() / "results" / "certificate.adapter.json")
         print(cert.summary())
         print(f"  certificate        : {path}\n")
         failures += int(cert.status != "PASS")

@@ -85,7 +85,8 @@ proposal) and run again. The usual ones:
 | `setup` | Python lines to run first, for what the environment lacks |
 
 **A contract** adds what no configuration states, for example that the frame
-window must move:
+window must move (every requirement and its values: [CONTRACTS.md](CONTRACTS.md),
+or `python -m treatment_identity requirements`):
 
 ```yaml
 # contract.yml, passed with --contract contract.yml

@@ -135,8 +135,8 @@ for g in cert["gates"]:
 
 ## The results of the article
 
-Every result of the article's studies has a report next to its JSON, and every
-loader a page with its files and its rows of the study CSV files:
-[`studies/data_1.14.0/README.md`](../studies/data_1.14.0/README.md). The
-certificates of the old-film systems (Study 4) are in
-[`studies/old_film/certificates/released/`](../studies/old_film/certificates/released/).
+Every loader of the article's studies has its own folder,
+[`studies/loaders/<loader>/`](../studies/loaders/README.md): its contract, the
+answers the wizard used, its results with a report next to each JSON, the
+commands to run it again, and its rows of the study tables. The tables of the
+studies are indexed in [`studies/data_1.14.0/README.md`](../studies/data_1.14.0/README.md).

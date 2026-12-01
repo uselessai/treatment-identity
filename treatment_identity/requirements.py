@@ -46,6 +46,103 @@ VOCABULARY = {
     "operations": "{function: times per delivered frame}",
 }
 
+#: Every requirement a contract can declare: the values it takes, an example,
+#: how DDC judges it, and the ways of connecting that can judge it. Printed by
+#: ``python -m treatment_identity requirements``; docs/CONTRACTS.md explains it.
+SPEC = {
+    "frames": ("a whole number ≥ 1", "5",
+               "frames in each delivered item, read on the frame-window fixture",
+               "adapter, wizard"),
+    "window": ("moves | fixed", "moves",
+               "frame window fixture, 8 draws, every delivered frame read back to its number: 'moves' if more "
+               "than one distinct window appears; not applicable (N/A) to single images",
+               "adapter, wizard"),
+    "patch": ("a whole number, or [height, width]", "256",
+              "the size of the delivered ground truth, for the 512 x 512 stream fixture and the five content "
+              "fixtures of different proportions: all must have this size",
+              "adapter, wizard"),
+    "short_side": ("a whole number", "256",
+                   "the shorter side of the delivered ground truth, for the same six stored sizes",
+                   "adapter, wizard"),
+    "scale": ("a whole number ≥ 1", "4",
+              "height of the delivered ground truth / height of the delivered input",
+              "adapter, wizard"),
+    "input": ("stored | made", "stored",
+              "a checkerboard stored as the input, a flat grey as the ground truth, 8 draws: 'stored' if the "
+              "checkerboard comes back in all 8, 'made' if in none",
+              "adapter, wizard"),
+    "rotation": ("none | present | allowed", "none",
+                 "content fixtures that arrive turned: 'none' requires none, 'present' at least one, "
+                 "'allowed' accepts either",
+                 "adapter, wizard"),
+    "content": ("crop | rescale | reshape", "crop",
+                "measured period / drawn period on each axis of the content fixtures at five proportions: "
+                "both 1 is a crop, equal a rescale, different a reshape",
+                "adapter, wizard"),
+    "value_range": ("[low, high]", "[0, 1]",
+                    "smallest and largest delivered value of every stream, on the stream fixture",
+                    "adapter, wizard"),
+    "channels": ("a whole number ≥ 1", "3",
+                 "channels of the delivered ground truth (or of the input, when there is no ground truth)",
+                 "adapter, wizard"),
+    "operator_order": ("fixed | random", "random",
+                       "12 draws while the operations are recorded: 'fixed' if they ran in the same order in "
+                       "every draw. Needs recorded operations: an adapter with a CallRecorder, or the wizard",
+                       "adapter with a CallRecorder, wizard"),
+    "operations": ("{function: times per delivered frame}", "{sharpen: 1}",
+                   "how many times each named recorded function ran per delivered frame",
+                   "adapter with a CallRecorder, wizard"),
+}
+#: The keys a contract file can have at its top level.
+CONTRACT_KEYS = {
+    "requirements": "the requirements, by name (SPEC)",
+    "from_config": "true (default) or false: also judge what the project's configuration states (wizard)",
+    "ignore": "names of requirements the configuration states that should not be judged (wizard)",
+    "vary": "{setting: [value, value, ...]}: run again with each value and report what changes (wizard)",
+}
+_CHOICES = {"window": {"moves", "fixed"}, "input": {"stored", "made"}, "rotation": {"none", "present", "allowed"},
+            "content": {"crop", "rescale", "reshape"}, "operator_order": {"fixed", "random"}}
+
+
+def check_contract(contract: dict) -> list[str]:
+    """What is wrong in a contract, as sentences a person can act on; empty when nothing is."""
+    problems = []
+    if not isinstance(contract, dict):
+        return ["the contract must be a mapping, with a 'requirements:' section"]
+    for key in contract:
+        if key not in CONTRACT_KEYS:
+            problems.append(f"unknown key '{key}' at the top level; known: {', '.join(CONTRACT_KEYS)}")
+    reqs = contract.get("requirements") or {}
+    if not isinstance(reqs, dict):
+        return problems + ["'requirements:' must be a list of 'name: value' lines"]
+    for name, value in reqs.items():
+        if name not in SPEC:
+            problems.append(f"unknown requirement '{name}'; known: {', '.join(SPEC)}")
+            continue
+        whole = lambda v: isinstance(v, int) and not isinstance(v, bool) and v >= 1   # noqa: E731
+        ok = True
+        if name in _CHOICES:
+            ok = value in _CHOICES[name]
+        elif name in ("frames", "scale", "channels", "short_side"):
+            ok = whole(value)
+        elif name == "patch":
+            ok = whole(value) or (isinstance(value, list) and len(value) == 2 and all(whole(v) for v in value))
+        elif name == "value_range":
+            ok = (isinstance(value, list) and len(value) == 2
+                  and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value)
+                  and value[0] < value[1])
+        elif name == "operations":
+            ok = isinstance(value, dict) and all(isinstance(v, (int, float)) for v in value.values())
+        if not ok:
+            problems.append(f"'{name}: {value}' is not valid; {name} takes {SPEC[name][0]}, "
+                            f"for example '{name}: {SPEC[name][1]}'")
+    for key in ("ignore",):
+        for name in contract.get(key) or []:
+            if name not in SPEC:
+                problems.append(f"'{key}' names an unknown requirement '{name}'")
+    return problems
+
+
 # Configuration keys that state a requirement, and how their value reads as one.
 CONFIG_KEYS = {
     "frames": (r"num_frames?|nframes", lambda v: int(v)),
@@ -164,9 +261,11 @@ def combine(configured: dict, contract: dict, contract_name: str = "contract") -
     """The requirements of a run: those of the configuration unless the
     contract sets them aside, then the contract's, which replace any of the
     configuration with the same name."""
-    unknown = sorted(set(contract.get("requirements") or {}) - set(VOCABULARY))
-    if unknown:
-        raise ValueError(f"unknown requirement(s) {unknown}; known: {sorted(VOCABULARY)}")
+    problems = check_contract(contract) if contract else []
+    if problems:
+        raise ValueError("the contract has " + ("a problem" if len(problems) == 1 else f"{len(problems)} problems")
+                         + ":\n  - " + "\n  - ".join(problems)
+                         + "\n(python -m treatment_identity requirements lists every requirement and its values)")
     out = {}
     if contract.get("from_config", True):
         ignore = set(contract.get("ignore") or [])

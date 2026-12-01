@@ -26,6 +26,7 @@ commands:
   wizard     connect through the project's own training command, no adapter
   report     write the readable report of a JSON written earlier
   selftest   check that DDC's checks discriminate in this environment
+  requirements  every requirement a contract can declare, with its values (--template: a contract to fill in)
 
 Every run writes JSON (the record), a Markdown report next to it (<name>.md)
 and what DDC did, step by step (<name>.trace.md).
@@ -36,6 +37,7 @@ examples:
   python -m treatment_identity wizard --cwd /path/to/project -- python train.py -opt options.yml
   python -m treatment_identity report out/certificate.json
   python -m treatment_identity selftest
+  python -m treatment_identity requirements --template > contract.yml
 
   python -m treatment_identity <command> --help     help and examples of one command
 """
@@ -55,7 +57,8 @@ writes <out>/<name>.json, <name>.md (the report) and <name>.trace.md (step by st
 """
 
 CHECK_HELP = """\
-the contract is a YAML (or JSON) file of requirements, for example:
+the contract is a YAML (or JSON) file of requirements (every one, with its values:
+python -m treatment_identity requirements; guide: docs/CONTRACTS.md), for example:
 
   requirements:
     frames: 5             # frames per item
@@ -78,7 +81,7 @@ examples:
   # in a CI job: exit status 1 if any requirement is contradicted
   python -m treatment_identity check --adapter my_adapter.py --contract contract.yml --out ci/ddc || exit 1
 
-exit status: 0 no requirement contradicted, 1 at least one FAIL, 2 the loader could not be run
+exit status: 0 no requirement contradicted, 1 at least one FAIL, 2 the contract has a problem or the loader could not be run
 writes <out>/<name>.json, <name>.md, <name>.checks.csv and <name>.trace.md
 """
 
@@ -151,7 +154,11 @@ def cmd_check(args) -> int:
     from .requirements import combine, judge, load_contract
     adapter = load_adapter(args.adapter, args.adapter_args)
     contract = load_contract(args.contract)
-    requirements = combine({}, contract, str(args.contract))
+    try:
+        requirements = combine({}, contract, str(args.contract))
+    except ValueError as exc:
+        print(f"{args.contract}: {exc}", file=sys.stderr)
+        return 2
     if not requirements:
         raise SystemExit(f"{args.contract} declares no requirement (expected a 'requirements:' section)")
     cert = Certificate(getattr(adapter, "name", type(adapter).__name__), f"the requirements of {args.contract}")
@@ -191,6 +198,44 @@ def cmd_check(args) -> int:
 def cmd_report(args) -> int:
     from .report import main as report_main
     return report_main([str(f) for f in args.files])
+
+
+TEMPLATE = """\
+# What the loader must deliver. Keep the lines you need, delete the others.
+# Every requirement: python -m treatment_identity requirements
+# Guide: https://github.com/uselessai/treatment-identity/blob/main/docs/CONTRACTS.md
+requirements:
+  frames: 5               # frames per item
+  window: moves           # moves | fixed: does the frame window change between items?
+  input: stored           # stored | made: is the degraded input read from disk, or made from the GT?
+  content: crop           # crop | rescale | reshape: what happens to the picture
+  patch: 256              # side of the delivered GT, or [height, width]
+  scale: 1                # GT size / input size (super-resolution: 2, 4, ...)
+  rotation: allowed       # none | present | allowed
+  value_range: [0, 1]     # smallest and largest value allowed
+  channels: 3             # channels of the GT
+  # operator_order: random    # fixed | random   (needs recorded operations)
+  # operations: {sharpen: 1}  # times per delivered frame (needs recorded operations)
+"""
+
+
+def cmd_requirements(args) -> int:
+    from .requirements import CONTRACT_KEYS, SPEC
+    if args.template:
+        print(TEMPLATE, end="")
+        return 0
+    print("A contract is a YAML (or JSON) file. At its top level:\n")
+    for k, v in CONTRACT_KEYS.items():
+        print(f"  {k:13s} {v}")
+    print("\nThe requirements, under 'requirements:':\n")
+    for name, (values, example, rule, ways) in SPEC.items():
+        print(f"  {name}: {example}")
+        print(f"      values: {values}")
+        print(f"      judged: {rule}")
+        print(f"      by:     {ways}\n")
+    print("A requirement the contract does not declare is not judged (its observation is in the profile).")
+    print("Write a contract to start from:  python -m treatment_identity requirements --template > contract.yml")
+    return 0
 
 
 def cmd_selftest(args) -> int:
@@ -239,10 +284,19 @@ def build_parser() -> argparse.ArgumentParser:
                        description="Write <name>.md (and <name>.checks.csv for a certificate) next to "
                                    "profile or certificate JSON files written earlier.",
                        epilog="examples:\n  python -m treatment_identity report out/certificate.json\n"
-                              "  python -m treatment_identity report studies/old_film/certificates/released/*.json\n",
+                              "  python -m treatment_identity report studies/loaders/*/results/*.json\n",
                        formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("files", nargs="+", type=Path, help="profile or certificate JSON files")
     p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("requirements", help="every requirement a contract can declare, with its values",
+                       description="List every requirement a contract can declare: its values, how DDC "
+                                   "judges it and the ways of connecting that can judge it.",
+                       epilog="examples:\n  python -m treatment_identity requirements\n"
+                              "  python -m treatment_identity requirements --template > contract.yml\n",
+                       formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--template", action="store_true", help="print a commented contract to fill in")
+    p.set_defaults(func=cmd_requirements)
 
     p = sub.add_parser("selftest", help="check that DDC's checks discriminate in this environment",
                        description="A reference loader must pass every delivery check, six loaders with "

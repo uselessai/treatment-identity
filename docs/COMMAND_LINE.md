@@ -14,6 +14,7 @@ treatment-identity <command> [options]                # the same, once installed
 | `wizard` | the same through the project's own training command, with no adapter | the training command |
 | `report` | writes the readable report of a JSON written earlier | JSON files |
 | `selftest` | checks that DDC's checks discriminate in this environment | nothing |
+| `requirements` | lists every requirement a contract can declare; `--template` writes a contract to fill in | nothing |
 
 Every run writes the record (`<name>.json`), its report (`<name>.md`) and what
 DDC did, step by step (`<name>.trace.md`); a check also writes
@@ -70,7 +71,8 @@ cp examples/TEMPLATE_adapter.py my_adapter.py
 # what your loader delivers
 python -m treatment_identity profile --adapter my_adapter.py:MyAdapter --out ddc_out
 
-# your requirements (see "check --help" for every one)
+# your requirements (every one, with its values: docs/CONTRACTS.md;
+# "python -m treatment_identity requirements --template" prints one to fill in), e.g.
 cat > contract.yml <<'EOF'
 requirements:
   frames: 5
@@ -98,7 +100,7 @@ python -m treatment_identity check --adapter my_adapter.py --contract contract.y
 
 | Command | 0 | 1 | 2 |
 |---|---|---|---|
-| `check` | no requirement contradicted | at least one `FAIL` | the loader could not be run |
+| `check` | no requirement contradicted | at least one `FAIL` | the contract has a problem, or the loader could not be run |
 | `wizard` | done | — | a question needs an answer (it is printed; add it to the answers file and run again) |
 | `selftest` | the checks discriminate | at least one check did not | — |
 
@@ -128,6 +130,7 @@ commands:
   wizard     connect through the project's own training command, no adapter
   report     write the readable report of a JSON written earlier
   selftest   check that DDC's checks discriminate in this environment
+  requirements  every requirement a contract can declare, with its values (--template: a contract to fill in)
 
 Every run writes JSON (the record), a Markdown report next to it (<name>.md)
 and what DDC did, step by step (<name>.trace.md).
@@ -138,20 +141,23 @@ examples:
   python -m treatment_identity wizard --cwd /path/to/project -- python train.py -opt options.yml
   python -m treatment_identity report out/certificate.json
   python -m treatment_identity selftest
+  python -m treatment_identity requirements --template > contract.yml
 
   python -m treatment_identity <command> --help     help and examples of one command
 
 positional arguments:
   <command>
-    profile   describe what a loader delivers (no requirement, no verdict)
-    check     judge a loader against the requirements of a contract file
-    wizard    connect through the project's own training command, no adapter
-    report    write the readable report of a JSON written earlier
-    selftest  check that DDC's checks discriminate in this environment
+    profile     describe what a loader delivers (no requirement, no verdict)
+    check       judge a loader against the requirements of a contract file
+    wizard      connect through the project's own training command, no adapter
+    report      write the readable report of a JSON written earlier
+    requirements
+                every requirement a contract can declare, with its values
+    selftest    check that DDC's checks discriminate in this environment
 
 options:
-  -h, --help  show this help message and exit
-  --version   show program's version number and exit
+  -h, --help    show this help message and exit
+  --version     show program's version number and exit
 ```
 
 ### `profile --help`
@@ -208,7 +214,8 @@ options:
                         declared
   --name NAME           file name of the results, without extension (default: certificate)
 
-the contract is a YAML (or JSON) file of requirements, for example:
+the contract is a YAML (or JSON) file of requirements (every one, with its values:
+python -m treatment_identity requirements; guide: docs/CONTRACTS.md), for example:
 
   requirements:
     frames: 5             # frames per item
@@ -231,7 +238,7 @@ examples:
   # in a CI job: exit status 1 if any requirement is contradicted
   python -m treatment_identity check --adapter my_adapter.py --contract contract.yml --out ci/ddc || exit 1
 
-exit status: 0 no requirement contradicted, 1 at least one FAIL, 2 the loader could not be run
+exit status: 0 no requirement contradicted, 1 at least one FAIL, 2 the contract has a problem or the loader could not be run
 writes <out>/<name>.json, <name>.md, <name>.checks.csv and <name>.trace.md
 ```
 
@@ -299,6 +306,22 @@ without a terminal it stops with exit status 2 and prints the question: add the 
 the answers file ("detected" accepts the proposal) and run again.
 ```
 
+### `requirements --help`
+
+```
+usage: python -m treatment_identity requirements [-h] [--template]
+
+List every requirement a contract can declare: its values, how DDC judges it and the ways of connecting that can judge it.
+
+options:
+  -h, --help  show this help message and exit
+  --template  print a commented contract to fill in
+
+examples:
+  python -m treatment_identity requirements
+  python -m treatment_identity requirements --template > contract.yml
+```
+
 ### `report --help`
 
 ```
@@ -314,7 +337,7 @@ options:
 
 examples:
   python -m treatment_identity report out/certificate.json
-  python -m treatment_identity report studies/old_film/certificates/released/*.json
+  python -m treatment_identity report studies/loaders/*/results/*.json
 ```
 
 ### `selftest --help`

@@ -1,0 +1,135 @@
+# diffueraser: DiffuEraser
+
+Video inpainting · Study 3 · [lixiaowen-xw/DiffuEraser](https://github.com/lixiaowen-xw/DiffuEraser) at commit `8e6f279ac753`
+
+Everything DDC used and wrote for this loader: what it must deliver, how DDC was connected, the commands to run it again, and the results. The results are those of DDC 1.14.0, the release the article's studies were run with.
+
+## 1. What it must deliver
+
+No contract was written for this loader: DDC described what it delivers (the profile, with no verdict) and, through the wizard, judged the requirements its own configuration states. How to write one: [docs/CONTRACTS.md](../../../docs/CONTRACTS.md).
+
+**Requirements its own configuration states**, read by the wizard:
+
+| Requirement | Value | From |
+|---|---|---|
+| `short_side` | 512 | `command line: resolution` |
+| `frames` | 10 | `command line: nframes` |
+
+
+## 2. How DDC was connected, and the commands to run it again
+
+Its adapter: [studies/adapters/adapters_diffueraser.py](../../../studies/adapters/adapters_diffueraser.py) (class `DiffuEraserAdapter`).
+
+**Through its adapter.** From the root of a clone of this repository:
+
+```bash
+python -m treatment_identity profile \
+    --adapter studies/adapters/adapters_diffueraser.py:DiffuEraserAdapter \
+    --adapter-args '{"root": "/path/to/DiffuEraser"}' --out ddc_out/diffueraser
+```
+
+**Through its training command (wizard).** In the folder the project trains from, environment: `diffueraser`, plus packages that environment lacked (see `studies/wizard/run_trials.sh`):
+
+```bash
+cd /path/to/DiffuEraser
+python -m treatment_identity wizard --cwd . --answers ddc_diffueraser.json \
+    --follow-config --profile ddc_out/diffueraser/profile.json \
+    --certificate ddc_out/diffueraser/certificate.json -- python \
+    train_DiffuEraser_stage1.py \
+    --base_model_name_or_path=../weights/stable-diffusion-v1-5 \
+    --brushnet_model_name_or_path=../weights/diffuEraser/brushnet \
+    --vae_path=../weights/sd-vae-ft-mse --train_data_dir=data/train \
+    "--csv_file=['data/train/dataset1/metadata.csv']" --resolution=512 --nframes=10 \
+    --mixed_precision=no --train_batch_size=1 --dataloader_num_workers=2 \
+    --learning_rate=1e-05 --resume_from_checkpoint=latest --validation_steps=2000 \
+    --output_dir=diffuEraser-model-stage1 --logging_dir=logs-stage1
+```
+
+The answers of the study: [answers.wizard.json](answers.wizard.json).
+
+
+
+## 3. Results
+
+| Result | What it holds | Readable report |
+|---|---|---|
+| [profile.adapter.json](results/profile.adapter.json) | profile through the adapter (Studies 3 and 4) | [profile.adapter.md](results/profile.adapter.md) |
+| [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
+| [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
+| [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+
+
+**What it delivers** (profile through the adapter):
+
+|  |  |
+|---|---|
+| frame window | 5 frame(s) per item; 8 distinct windows over 8 draws |
+| input | the stored checkerboard was delivered in none of 8 draws |
+| content | rescale: the content is rescaled by 1.066 and keeps its proportions |
+| operations | the adapter exposes no operator instrumentation |
+
+
+**Study 5, through its training command: ✅ PASS**
+
+| Status | Check | Declared | Observed | Source of the requirement |
+|---|---|---|---|---|
+| ✅ PASS | `requirement:short_side` | 512 | [{"stored": "stream fixture", "delivered": [512, 512]}, {"s… | command line: resolution |
+| ✅ PASS | `requirement:frames` | 10 | 10 | command line: nframes |
+| ✅ PASS | `follows:short_side` |  | [{"stored": "stream fixture", "delivered": [256, 256]}, {"s… |  |
+| ✅ PASS | `follows:frames` |  | 5 |  |
+
+
+## 4. Its rows in the tables of the studies
+
+
+**Study 3: cost of the adapter**, from [P_effort.csv](../../data_1.14.0/P_effort.csv):
+
+| adapter_loc | adapter_seconds | gates_seconds | gates_applicable | gates_failed | gates_undecl | commit |
+|---|---|---|---|---|---|---|
+| 103 | 4.7713 | 5.8518 | 7 | 0 | 3 | 8e6f279ac753 |
+
+
+**Study 3: checks run through the adapter, without a contract**, from [P_portability_matrix.csv](../../data_1.14.0/P_portability_matrix.csv):
+
+| gate | status | message |
+|---|---|---|
+| precomputed_input | N/A | this pipeline declares no pre-computed-input branch; the delivered tensor is not the checkerboard (bimodality 0.000, expected >=0.80). Not a divergence: nothin… |
+| temporal_window | PASS | 5 distinct windows; 17/32 frames (53.1% of the clip) reached in 8 probes at seed 0 --- a reproducible lower bound on coverage, not the reachable set |
+| target_transforms | UNDECL | observed sharpen 0x per target frame; no expected count was declared in the inspected contract |
+| operator_trace | SKIP | no operator calls observed |
+| value_range | PASS | 2 delivered stream(s) satisfy the declared finite range and fixture anchors |
+| channel_content | PASS | 2 delivered stream(s) retain the declared channel content |
+| content_scale | UNDECL | the loader requires source clips of at least 16 frames and nothing declared it: it failed on a 8-frame clip with IndexError and ran on a 16-frame one. At that … |
+| sample_shape | UNDECL | the loader requires source clips of at least 16 frames and nothing declared it: it failed on a 8-frame clip with IndexError and ran on a 16-frame one. At that … |
+
+
+**Study 3: one setting switched**, from [P_settings_sweep.csv](../../data_1.14.0/P_settings_sweep.csv):
+
+| setting | value_a | value_b | compared | delivered_differs | branch_reached | unchanged_when_reached | changed_without_reach |
+|---|---|---|---|---|---|---|---|
+| proportion_empty_prompts | 0.0 | 1.0 | 16 | 16 | 16 | 0 | 0 |
+
+
+**Study 5: connecting through the training command**, from [W_wizard.csv](../../data_1.14.0/W_wizard.csv):
+
+| configuration | profile | person_loader | person_layout_absent_data | wizard_seconds_per_run | configured_requirements | configured_met | configured_not_met | changed_values | changed_followed | changed_not_followed | contract_met | contract_not_met |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Command-line options only, defaults in the code | written | 0 | 0 | 28.1 | 2 | 2 |  | 2 | 2 |  | 0 |  |
+
+
+**Study 5: the profile through the adapter and through the wizard, field by field**, from [comparison_adapter_wizard.csv](../../data_1.14.0/comparison_adapter_wizard.csv):
+
+| field | adapter | wizard | same |
+|---|---|---|---|
+| target shape | [512, 512, 3] | [512, 512, 3] | True |
+| input shape | [512, 512, 3] | [512, 512, 3] | True |
+| target range | [-1.0, 1.0] | [-1.0, 1.0] | True |
+| input range | [-1.0, 1.0] | [-1.0, 1.0] | True |
+| channels | 3 | 3 | True |
+| identical channels | false | false | True |
+| content | "rescale" | "rescale" | True |
+| frames | 5 | 10 | False |
+| distinct windows | 8 | 8 | True |
+| input source | "manufactures its input" | "manufactures its input" | True |
+| operations observed | false | true | False |
+
