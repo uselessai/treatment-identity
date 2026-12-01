@@ -18,17 +18,23 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 ## 2. How DDC was connected, and the commands to run it again
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `DART's own`, plus packages that environment lacked (see `studies/wizard/run_trials.sh`):
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `DART's own`, with packages that environment lacked put ahead of it (`EXTRA_PATH` in `studies/wizard/run_trials.sh`).
 
 ```bash
-cd /path/to/zDART/repo
-python -m treatment_identity wizard --cwd . --answers ddc_dart.json --follow-config \
-    --out ddc_out/dart -- python scripts/train.py +trainer.num_sanity_val_steps=0 \
-    '~logger'
+python -m treatment_identity wizard --cwd /path/to/zDART/repo \
+    --answers ddc_answers/dart.json --out ddc_out/dart/wizard \
+    -- python scripts/train.py +trainer.num_sanity_val_steps=0 '~logger'
 ```
 
-The answers of the study: [answers.wizard.json](answers.wizard.json).
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
+```bash
+python -m treatment_identity wizard --cwd /path/to/zDART/repo \
+    --answers ddc_answers/dart.json --out ddc_out/dart/wizard --contract my_contract.yml \
+    -- python scripts/train.py +trainer.num_sanity_val_steps=0 '~logger'
+```
+
+**C, D. Adapter.** No adapter was written for this project: it was connected only through its training command (A, B).
 
 
 ### The wizard on this project, step by step

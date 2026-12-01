@@ -11,19 +11,28 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 ## 2. How DDC was connected, and the commands to run it again
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
 
 ```bash
-cd /path/to/SRCNN-pytorch
-python -m treatment_identity wizard --cwd . --answers ddc_srcnn.json --follow-config \
-    --out ddc_out/srcnn -- python train.py --train-file data/91-image_x3.h5 \
-    --eval-file data/Set5_x3.h5 --outputs-dir outputs --scale 3 --lr 1e-4 \
-    --batch-size 16 --num-epochs 400 --num-workers 8 --seed 123
+python -m treatment_identity wizard --cwd /path/to/SRCNN-pytorch \
+    --answers ddc_answers/srcnn.json --out ddc_out/srcnn/wizard \
+    -- python train.py --train-file data/91-image_x3.h5 --eval-file data/Set5_x3.h5 \
+        --outputs-dir outputs --scale 3 --lr 1e-4 --batch-size 16 --num-epochs 400 \
+        --num-workers 8 --seed 123
 ```
 
-The answers of the study: [answers.wizard.json](answers.wizard.json).
- Its training data are one HDF5 file, for which the wizard has no stand-in: no profile.
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
+```bash
+python -m treatment_identity wizard --cwd /path/to/SRCNN-pytorch \
+    --answers ddc_answers/srcnn.json --out ddc_out/srcnn/wizard \
+    --contract my_contract.yml \
+    -- python train.py --train-file data/91-image_x3.h5 --eval-file data/Set5_x3.h5 \
+        --outputs-dir outputs --scale 3 --lr 1e-4 --batch-size 16 --num-epochs 400 \
+        --num-workers 8 --seed 123
+```
+
+**C, D. Adapter.** No adapter was written for this project: it was connected only through its training command (A, B).
 
 
 ### The wizard on this project, step by step

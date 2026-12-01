@@ -26,39 +26,49 @@ requirements:
 
 Its adapter: [studies/adapters/adapters_lama.py](../../../studies/adapters/adapters_lama.py) (class `LamaAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `open-mmlab`, with packages that environment lacked put ahead of it (`EXTRA_PATH` in `studies/wizard/run_trials.sh`).
+
+```bash
+TORCH_HOME=/path/to/lama python -m treatment_identity wizard --cwd /path/to/lama \
+    --answers ddc_answers/lama.json --out ddc_out/lama/wizard \
+    -- python bin/train.py -cn lama-fourier-celeba location=celeba_example \
+        location.data_root_dir=/path/to/lama/celeba-hq-dataset/ \
+        location.out_root_dir=/path/to/lama/experiments/ \
+        location.tb_dir=/path/to/lama/tb_logs/ \
+        location.pretrained_models=/path/to/lama/ trainer.kwargs.gpus=0 \
+        trainer.kwargs.accelerator=null trainer.kwargs.num_sanity_val_steps=0
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
+
+```bash
+TORCH_HOME=/path/to/lama python -m treatment_identity wizard --cwd /path/to/lama \
+    --answers ddc_answers/lama.json --out ddc_out/lama/wizard \
+    --contract studies/loaders/lama/contract.yml \
+    -- python bin/train.py -cn lama-fourier-celeba location=celeba_example \
+        location.data_root_dir=/path/to/lama/celeba-hq-dataset/ \
+        location.out_root_dir=/path/to/lama/experiments/ \
+        location.tb_dir=/path/to/lama/tb_logs/ \
+        location.pretrained_models=/path/to/lama/ trainer.kwargs.gpus=0 \
+        trainer.kwargs.accelerator=null trainer.kwargs.num_sanity_val_steps=0
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_lama.py](../../adapters/adapters_lama.py) (class `LamaAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_lama.py:LamaAdapter \
-    --adapter-args '{"root": "/path/to/lama"}' --out ddc_out/lama
+    --adapter-args '{"root": "/path/to/lama"}' --out ddc_out/lama/adapter
 ```
 
-With its contract ([contract.yml](contract.yml)):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
 
 ```bash
 python -m treatment_identity check \
     --adapter studies/adapters/adapters_lama.py:LamaAdapter \
     --adapter-args '{"root": "/path/to/lama"}' \
-    --contract studies/loaders/lama/contract.yml --out ddc_out/lama
+    --contract studies/loaders/lama/contract.yml --out ddc_out/lama/adapter
 ```
-
-**Through its training command (wizard).** In the folder the project trains from, environment: `open-mmlab`, plus packages that environment lacked (see `studies/wizard/run_trials.sh`):
-
-```bash
-cd /path/to/lama
-TORCH_HOME=/path/to/lama python -m treatment_identity wizard --cwd . --answers ddc_lama.json \
-    --contract /path/to/treatment-identity/studies/loaders/lama/contract.yml \
-    --follow-config --out ddc_out/lama -- python bin/train.py -cn lama-fourier-celeba \
-    location=celeba_example location.data_root_dir=/path/to/lama/celeba-hq-dataset/ \
-    location.out_root_dir=/path/to/lama/experiments/ \
-    location.tb_dir=/path/to/lama/tb_logs/ location.pretrained_models=/path/to/lama/ \
-    trainer.kwargs.gpus=0 trainer.kwargs.accelerator=null \
-    trainer.kwargs.num_sanity_val_steps=0
-```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

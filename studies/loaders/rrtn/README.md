@@ -31,34 +31,38 @@ requirements:
 
 Its adapter: [studies/old_film/vp_code.py](../../../studies/old_film/vp_code.py) (class `VPCodeAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/RRTN-old-film-restoration \
+    --answers ddc_answers/rrtn.json --out ddc_out/rrtn/wizard \
+    -- python VP_code/main_gan.py --name rrtn --num_recursion 1 --epoch 30 --gpus 1
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/RRTN-old-film-restoration \
+    --answers ddc_answers/rrtn.json --out ddc_out/rrtn/wizard \
+    --contract studies/loaders/rrtn/contract.yml \
+    -- python VP_code/main_gan.py --name rrtn --num_recursion 1 --epoch 30 --gpus 1
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/old_film/vp_code.py](../../old_film/vp_code.py) (class `VPCodeAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile --adapter studies/old_film/vp_code.py:VPCodeAdapter \
     --adapter-args '{"name": "RRTN", "repo": "/path/to/RRTN-old-film-restoration", "channels": 1, "texture_bank": "/path/to/MambaOFR/noise_data"}' \
-    --out ddc_out/rrtn
+    --out ddc_out/rrtn/adapter
 ```
 
-With its contract ([contract.yml](contract.yml)):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
 
 ```bash
 python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeAdapter \
     --adapter-args '{"name": "RRTN", "repo": "/path/to/RRTN-old-film-restoration", "channels": 1, "texture_bank": "/path/to/MambaOFR/noise_data"}' \
-    --contract studies/loaders/rrtn/contract.yml --out ddc_out/rrtn
+    --contract studies/loaders/rrtn/contract.yml --out ddc_out/rrtn/adapter
 ```
-
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
-
-```bash
-cd /path/to/RRTN-old-film-restoration
-python -m treatment_identity wizard --cwd . --answers ddc_rrtn.json \
-    --contract /path/to/treatment-identity/studies/loaders/rrtn/contract.yml \
-    --follow-config --out ddc_out/rrtn -- python VP_code/main_gan.py --name rrtn \
-    --num_recursion 1 --epoch 30 --gpus 1
-```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

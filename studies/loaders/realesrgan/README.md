@@ -19,17 +19,24 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 ## 2. How DDC was connected, and the commands to run it again
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
 
 ```bash
-cd /path/to/Real-ESRGAN
-python -m treatment_identity wizard --cwd . --answers ddc_realesrgan.json \
-    --follow-config --out ddc_out/realesrgan -- python realesrgan/train.py \
-    -opt options/train_realesrnet_x4plus.yml
+python -m treatment_identity wizard --cwd /path/to/Real-ESRGAN \
+    --answers ddc_answers/realesrgan.json --out ddc_out/realesrgan/wizard \
+    -- python realesrgan/train.py -opt options/train_realesrnet_x4plus.yml
 ```
 
-The answers of the study: [answers.wizard.json](answers.wizard.json).
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
+```bash
+python -m treatment_identity wizard --cwd /path/to/Real-ESRGAN \
+    --answers ddc_answers/realesrgan.json --out ddc_out/realesrgan/wizard \
+    --contract my_contract.yml \
+    -- python realesrgan/train.py -opt options/train_realesrnet_x4plus.yml
+```
+
+**C, D. Adapter.** No adapter was written for this project: it was connected only through its training command (A, B).
 
 
 ### The wizard on this project, step by step

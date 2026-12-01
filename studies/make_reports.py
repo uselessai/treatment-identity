@@ -243,12 +243,9 @@ def _answer_cell(key: str, answers: dict, how: str) -> str:
 
 
 def wizard_call(key: str, r: dict) -> str:
-    """The wizard's command line for one project, as Study 5 ran it."""
-    contract = (f" --contract /path/to/treatment-identity/studies/loaders/{key}/contract.yml"
-                if (LOADERS / key / "contract.yml").exists() else "")
-    wiz = (f"python -m treatment_identity wizard --cwd . --answers ddc_{key}.json --out ddc_out/{key}{contract} "
-           f"--follow-config -- {r['command']}")
-    return "cd " + r["cwd"] + "\n" + (f"{r['env']} " if r["env"] else "") + mc.fmt(wiz)
+    """The wizard's command line for one project, with its contract when the study wrote one."""
+    contract = f"studies/loaders/{key}/contract.yml" if (LOADERS / key / "contract.yml").exists() else None
+    return mc.wizard_command(key, r, contract)
 
 
 def wizard_steps(key: str, base: Path, runs: dict, heading: str = "###", call: bool = True) -> list[str]:
@@ -354,7 +351,7 @@ def wizard_page(keys: list[str], runs: dict) -> Path:
     if (HERE / "wizard" / "run_heldout.sh").exists():
         import re
         held = set(re.findall(r"^\s*(?:\S+=\S+\s+)*t (\S+) ", (HERE / "wizard" / "run_heldout.sh").read_text(), re.M))
-    md = ["# The wizard on every project of the article: every call\n",
+    md = ["# The wizard on every project of the article\n",
           "For each project: the call, what the wizard asked and how it was answered, what it printed at the end, "
           "and the files it wrote. These are the runs of Study 5, with DDC 1.14.0: the twenty-one loaders used while "
           "the wizard was developed, then the eight held out from its development. Each project's folder, "
@@ -374,14 +371,8 @@ def wizard_page(keys: list[str], runs: dict) -> Path:
           "That is how Study 5 ran them: `studies/wizard/trial.py` accepted every proposal and gave the person's "
           "answers (`person.wizard.json`) only when the wizard asked. Paths of the study machine are written "
           "`/path/to/...`, and files of this repository at their present place.\n",
-          "## All the calls\n",
-          "Every project of the article, one after the other, as Study 5 ran it. Run each in the project's "
-          "environment, with DDC installed in it, after cloning the project at the commit given below "
-          "(`/path/to/` is where you cloned it). `--out ddc_out/<project>` receives everything DDC writes: "
-          "`profile.json`, `certificate.json`, their reports (`.md`, `.checks.csv`) and what DDC did, step by "
-          "step (`.trace.md`). `--answers` keeps your answers, so that the next run asks nothing. Projects "
-          "that need an environment variable or extra packages say so in their section.\n",
-          "__ALL_CALLS__",
+          "Every call, ready to copy, with and without a contract, and through an adapter as well: "
+          "[../COMMANDS.md](../COMMANDS.md), which also says what each part of a call means.\n",
           "## The projects\n"]
     rows = []
     for k in done:
@@ -403,16 +394,6 @@ def wizard_page(keys: list[str], runs: dict) -> Path:
               "article's Study 5 tables, `data_1.14.0/W_wizard.csv` and `W_heldout.csv`).\n")
     md.append(_table(["Project", "Set", "Written before the run", "Questions", "Enter", "Typed: loader",
                       "Typed: absent data", "Certificate"], rows))
-    calls = []
-    for k in done:
-        r = runs.get(k)
-        if r is None:
-            continue
-        project = mc.SUBJECTS.get(k, ("", "", k, "", ""))[2]
-        status = rows[done.index(k)][-1]
-        calls.append(f"# {k} ({project}){' · held out' if k in held else ''} · certificate: {status}\n"
-                     + wizard_call(k, r) + "\n")
-    md[md.index("__ALL_CALLS__")] = "```bash\n" + "\n".join(calls) + "```\n"
     for k in done:
         study, task, project, url, commit = mc.SUBJECTS.get(k, ("—", "", k, "", ""))
         md.append(f"\n## {k}\n")

@@ -18,7 +18,7 @@ Every declared requirement was met. 2 checks: 2 PASS.
 How DDC itself is validated, and what was run with this report.
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.0 (git 50e62d156fad, modified)
+- **DDC that wrote this report:** 1.17.0 (git cbd385b0aeb1)
 - **Record format:** validated against the JSON schema `treatment-certificate/1.3` when it was written.
 - **Self-test, run in this environment when this report was written:** ✅ PASSED (17 expected outcomes, 0 wrong, 0.9 s). A reference loader passes every delivery check, six loaders with one introduced defect each fail exactly their own check, and separability and geometry tell equal from different. Run it again with `treatment-identity-selftest`.
 - **Controlled validation (Studies 1 and 2 of the article):** eleven introduced defects, each detected by its own check and by no other; no false alarm in 140 runs of the defect-free loader; 34 pairs of defects, both detected in all 170 runs. Data: `studies/data_1.14.0/M_summary.json` in https://github.com/uselessai/treatment-identity.

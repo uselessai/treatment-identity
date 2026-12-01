@@ -168,46 +168,61 @@ def adapter_of(key: str):
     return None
 
 
+def wizard_command(key: str, r: dict, contract: str | None = None) -> str:
+    """The wizard on one project, run from a clone of this repository."""
+    c = f" --contract {contract}" if contract else ""
+    ddc = fmt((f"{r['env']} " if r["env"] else "") +
+              f"python -m treatment_identity wizard --cwd {r['cwd']} --answers ddc_answers/{key}.json "
+              f"--out ddc_out/{key}/wizard{c}")
+    # the project's training command on its own lines, after "--"
+    command = fmt(r["command"], width=80).replace("\n    ", "\n        ")
+    return ddc + " \\\n    -- " + command
+
+
 def commands_section(key: str, runs: dict, base: Path) -> list[str]:
-    """The command lines of one loader, with links relative to ``base``."""
+    """The four ways to run DDC on one loader, with links relative to ``base``."""
     def link(target: Path) -> str:
         import os
         return os.path.relpath(target, base).replace(os.sep, "/")
     md = []
     folder = LOADERS / key
     contract = folder / "contract.yml"
+    mine = contract.exists()
+    cpath = f"studies/loaders/{key}/contract.yml" if mine else "my_contract.yml"
+    cnote = (f"its contract, [contract.yml]({link(contract)}), the one of the study" if mine
+             else "no contract was written for it in the study: write yours (`python -m treatment_identity "
+                  "requirements --template > my_contract.yml`)")
+    r = runs.get(key)
     ad = adapter_of(key)
+    # A and B: through the training command
+    if r:
+        extra = (" The study ran it in the environment `" + r["python"] + "`"
+                 + (", with packages that environment lacked put ahead of it (`EXTRA_PATH` in "
+                    "`studies/wizard/run_trials.sh`)" if r["extra"] else "") + ".")
+        md.append("**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the "
+                  "project's own configuration states." + extra + "\n")
+        md.append("```bash\n" + wizard_command(key, r) + "\n```\n")
+        md.append(f"**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the "
+                  f"contract; {cnote}.\n")
+        md.append("```bash\n" + wizard_command(key, r, cpath) + "\n```\n")
+    elif key in NOT_RUN:
+        md.append(f"**A, B. Wizard.** {NOT_RUN[key]}\n")
+    # C and D: through the adapter
     if ad:
         file, cls, args = ad
-        md.append("**Through its adapter.** From the root of a clone of this repository:\n")
+        md.append(f"**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter "
+                  f"is [{file}]({link(HERE.parent / file)}) (class `{cls}`); `--adapter-args` tells it where "
+                  f"the project is.\n")
         md.append("```bash\n" + fmt(f"python -m treatment_identity profile --adapter {file}:{cls} "
-                                    f"--adapter-args '{args}' --out ddc_out/{key}") + "\n```\n")
-        if contract.exists() and key in STUDY4_CONTRACT:
-            md.append(f"With its contract ([contract.yml]({link(contract)})):\n")
-            md.append("```bash\n" + fmt(f"python -m treatment_identity check --adapter {file}:{cls} "
-                                        f"--adapter-args '{args}' --contract studies/loaders/{key}/contract.yml "
-                                        f"--out ddc_out/{key}") + "\n```\n")
-    if key in runs:
-        r = runs[key]
-        env = f"{r['env']} " if r["env"] else ""
-        k = (f" --contract /path/to/treatment-identity/studies/loaders/{key}/contract.yml"
-             if contract.exists() else "")
-        wiz = (f"python -m treatment_identity wizard --cwd . --answers ddc_{key}.json{k} --follow-config "
-               f"--out ddc_out/{key} -- {r['command']}")
-        notes = [f"environment: `{r['python']}`"]
-        if r["extra"]:
-            notes.append("plus packages that environment lacked (see `studies/wizard/run_trials.sh`)")
-        md.append("**Through its training command (wizard).** In the folder the project trains from, "
-                  + ", ".join(notes) + ":\n")
-        md.append("```bash\ncd " + r["cwd"] + "\n" + env + fmt(wiz) + "\n```\n")
-        answers = folder / "answers.wizard.json"
-        if answers.exists():
-            md.append(f"The answers of the study: [answers.wizard.json]({link(answers)}).")
-        if key in NOT_RUN:
-            md.append(f" {NOT_RUN[key]}")
-        md.append("\n")
-    elif key in NOT_RUN:
-        md.append(f"**Through its training command.** {NOT_RUN[key]}\n")
+                                    f"--adapter-args '{args}' --out ddc_out/{key}/adapter") + "\n```\n")
+        md.append(f"**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the "
+                  f"contract; {cnote}.\n")
+        md.append("```bash\n" + fmt(f"python -m treatment_identity check --adapter {file}:{cls} "
+                                    f"--adapter-args '{args}' --contract {cpath} --out ddc_out/{key}/adapter")
+                  + "\n```\n")
+    else:
+        md.append("**C, D. Adapter.** No adapter was written for this project: it was connected only through "
+                  "its training command (A, B).\n")
     return md
 
 
@@ -215,35 +230,86 @@ def main() -> int:
     runs = trials()
     effort = {r["subject"]: r for r in csv.DictReader(open(DATA / "P_effort.csv"))}
     md = ["# Every call of DDC on the article's projects\n",
-          "The command lines that check each loader of the article, through its adapter (Studies 3 and 4) and "
-          "through the project's own training command (Study 5). Each loader also has its own folder, "
-          "`studies/loaders/<loader>/`, with its contract, its answers, its results and these commands. "
-          "Written by `studies/make_commands.py` from the scripts that ran the studies.\n",
+          "For every project of the article, the four ways to run DDC on it, ready to copy. Written by "
+          "`studies/make_commands.py` from the scripts that ran the studies. What happened when the study ran the "
+          "wizard on each project (its questions, the answers, what it printed): "
+          "[wizard/README.md](wizard/README.md).\n",
+          "## The four ways\n",
+          "| | Connected through | Contract | What you get |",
+          "|---|---|---|---|",
+          "| **A** | the wizard: the project's own training command, nothing to write | no | the profile (what the "
+          "loader delivers) and a verdict on what the project's configuration states (`num_frame`, `gt_size`, "
+          "`scale`, ...) |",
+          "| **B** | the wizard | yes | the same, plus a verdict on every requirement of your contract |",
+          "| **C** | an adapter: a small Python class that builds the loader | no | the profile only: a "
+          "description, no verdict |",
+          "| **D** | an adapter | yes | the profile, plus a verdict on every requirement of your contract |\n",
+          "**The adapter does not need a contract**: without one (C) DDC describes what the loader delivers; the "
+          "contract only adds the verdicts (D). The wizard needs neither an adapter nor a contract: it reads the "
+          "requirements of the project's configuration by itself, and a contract adds what the configuration "
+          "does not say (B). Some projects have no adapter (they were connected only through the wizard) and "
+          "one (MgfrOFR) has no training command that runs.\n",
+          "## What each part of a call means\n",
+          "A wizard call (KAIR, video super-resolution):\n",
+          "```bash\npython -m treatment_identity wizard \\\n"
+          "    --cwd /path/to/KAIR \\\n"
+          "    --answers ddc_answers/kair_video.json \\\n"
+          "    --out ddc_out/kair_video/wizard \\\n"
+          "    --contract my_contract.yml \\\n"
+          "    -- python main_train_vrt.py --opt options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json\n```\n",
+          "| Part | What it is |",
+          "|---|---|",
+          "| `python -m treatment_identity wizard` | runs DDC's wizard |",
+          "| `--cwd /path/to/KAIR` | the project's folder: where you would run its training (where you "
+          "cloned it) |",
+          "| `--answers ddc_answers/kair_video.json` | the file where the wizard keeps your answers to its "
+          "questions. It is created the first time; the next run reads it and asks nothing |",
+          "| `--out ddc_out/kair_video/wizard` | the folder where DDC writes everything: `profile.json`, "
+          "`certificate.json`, their reports (`.md`) and the step-by-step record (`.trace.md`) |",
+          "| `--contract my_contract.yml` | optional (B): what the loader must deliver |",
+          "| `--` | the end of DDC's options: what follows is the project's command |",
+          "| `python main_train_vrt.py --opt options/...json` | **the project's training command, literally**, "
+          "as its README gives it. DDC does not train: it starts this command, catches the dataset when the "
+          "code creates it, and stops before any training |\n",
+          "Optional: `--follow-config` also changes, one at a time, each value the configuration states (for "
+          "example the patch size) and checks that what is delivered follows the change. The study ran every "
+          "wizard call with it.\n",
+          "An adapter call (D; C is the same with `profile` and without `--contract`):\n",
+          "```bash\npython -m treatment_identity check \\\n"
+          "    --adapter studies/adapters/adapters_kair_video.py:KairVideoTrainAdapter \\\n"
+          "    --adapter-args '{\"kair_root\": \"/path/to/KAIR\"}' \\\n"
+          "    --contract my_contract.yml \\\n"
+          "    --out ddc_out/kair_video/adapter\n```\n",
+          "| Part | What it is |",
+          "|---|---|",
+          "| `check` (or `profile`) | with a contract, a verdict per requirement; without, only the description |",
+          "| `--adapter file.py:Class` | the adapter: the file and the class in it |",
+          "| `--adapter-args '{...}'` | what the adapter needs to know, here where the project is |",
+          "| `--contract my_contract.yml` | what the loader must deliver (D only) |",
+          "| `--out ddc_out/...` | the folder where DDC writes everything |\n",
           "**Before you start.**\n",
-          "- Clone each project at the commit given and replace `/path/to/<Project>` by where you cloned it.",
-          "- Run DDC in the environment where the project runs, with DDC installed in it "
-          "(`pip install \"git+https://github.com/uselessai/treatment-identity.git\"`). The adapter commands are "
-          "run from a clone of this repository, which holds the adapters and the contracts.",
-          "- Every command writes `<out>/<name>.json`, its report `<name>.md` and `<name>.trace.md`; every "
-          "command has `--help`. See [docs/COMMAND_LINE.md](../docs/COMMAND_LINE.md); how to write a contract: "
-          "[docs/CONTRACTS.md](../docs/CONTRACTS.md).",
-          "- The `--answers` files of the study hold the absolute paths of the study machine. Copy one and change "
-          "its paths, or start with a new file name: the wizard then asks what it needs and keeps your answers.",
-          "- What the wizard asked on each project, how it was answered, what it printed and wrote: "
-          "[wizard/README.md](wizard/README.md).",
+          "- Run every command from the folder of your clone of this repository (the adapters and the contracts "
+          "are in it). Clone each project at the commit given and replace `/path/to/<Project>` by where you "
+          "cloned it.",
+          "- Run DDC in the environment where the project trains, with DDC installed in it "
+          "(`pip install \"git+https://github.com/uselessai/treatment-identity.git\"`).",
+          "- Every command has `--help`; all the options: [docs/COMMAND_LINE.md](../docs/COMMAND_LINE.md); how "
+          "to write a contract: [docs/CONTRACTS.md](../docs/CONTRACTS.md).",
           "- The study ran each command on one CPU core with no GPU (`taskset -c 4`, `OMP_NUM_THREADS=1`, "
           "`CUDA_VISIBLE_DEVICES=`).\n",
           "**Checked.** On 1 December 2026, with release 1.17.0, every adapter command of this page was run on "
           "clones of the projects at the commits given: the 16 profiles of Study 3 are equal to those of the "
-          "study (content, window, input source, shapes), and the seven checks give the verdicts of Study 4 "
-          "(sample size not delivered for KAIR BlindSR, GFPGAN and LaMa; a window that never moves for RTN, "
-          "MambaOFR and MgfrOFR and one that moves for RRTN; one order of operations for all four).\n",
+          "study (content, window, input source, shapes), and the seven checks with the study's contracts give "
+          "the verdicts of Study 4 (sample size not delivered for KAIR BlindSR, GFPGAN and LaMa; a window that "
+          "never moves for RTN, MambaOFR and MgfrOFR and one that moves for RRTN; one order of operations for "
+          "all four).\n",
           "## The loaders\n",
-          "| Loader | Study | Task | Contract | Adapter | Training command | Its folder |", "|---|---|---|---|---|---|---|"]
+          "| Loader | Study | Task | Wizard (A, B) | Adapter (C, D) | Contract of the study | Its folder |",
+          "|---|---|---|---|---|---|---|"]
     for key, (study, task, project, url, commit) in SUBJECTS.items():
-        md.append(f"| [{key}](#{key.replace('_', '-')}) | {study} | {task} | "
+        md.append(f"| [{key}](#{key}) | {study} | {task} | "
+                  f"{'—' if key in NOT_RUN and key not in runs else '✅'} | {'✅' if adapter_of(key) else '—'} | "
                   f"{'✅' if (LOADERS / key / 'contract.yml').exists() else '—'} | "
-                  f"{'✅' if adapter_of(key) else '—'} | {'—' if key in NOT_RUN and key not in runs else '✅'} | "
                   f"[loaders/{key}](loaders/{key}/README.md) |")
     for key, (study, task, project, url, commit) in SUBJECTS.items():
         md.append(f"\n## {key}\n")

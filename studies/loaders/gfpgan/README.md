@@ -26,35 +26,39 @@ requirements:
 
 Its adapter: [studies/adapters/adapters_gfpgan.py](../../../studies/adapters/adapters_gfpgan.py) (class `GfpganAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/GFPGAN \
+    --answers ddc_answers/gfpgan.json --out ddc_out/gfpgan/wizard \
+    -- python gfpgan/train.py -opt options/train_gfpgan_v1.yml
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/GFPGAN \
+    --answers ddc_answers/gfpgan.json --out ddc_out/gfpgan/wizard \
+    --contract studies/loaders/gfpgan/contract.yml \
+    -- python gfpgan/train.py -opt options/train_gfpgan_v1.yml
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_gfpgan.py](../../adapters/adapters_gfpgan.py) (class `GfpganAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_gfpgan.py:GfpganAdapter \
-    --adapter-args '{"root": "/path/to/GFPGAN"}' --out ddc_out/gfpgan
+    --adapter-args '{"root": "/path/to/GFPGAN"}' --out ddc_out/gfpgan/adapter
 ```
 
-With its contract ([contract.yml](contract.yml)):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
 
 ```bash
 python -m treatment_identity check \
     --adapter studies/adapters/adapters_gfpgan.py:GfpganAdapter \
     --adapter-args '{"root": "/path/to/GFPGAN"}' \
-    --contract studies/loaders/gfpgan/contract.yml --out ddc_out/gfpgan
+    --contract studies/loaders/gfpgan/contract.yml --out ddc_out/gfpgan/adapter
 ```
-
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
-
-```bash
-cd /path/to/GFPGAN
-python -m treatment_identity wizard --cwd . --answers ddc_gfpgan.json \
-    --contract /path/to/treatment-identity/studies/loaders/gfpgan/contract.yml \
-    --follow-config --out ddc_out/gfpgan -- python gfpgan/train.py \
-    -opt options/train_gfpgan_v1.yml
-```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

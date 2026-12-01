@@ -22,35 +22,38 @@ requirements:
 
 Its adapter: [studies/old_film/vp_code.py](../../../studies/old_film/vp_code.py) (class `VPCodeAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/MgfrOFR \
+    --answers ddc_answers/mgfrofr.json --out ddc_out/mgfrofr/wizard \
+    -- python train.py -opt options/train/mgfrofr_a3_full.yml
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/MgfrOFR \
+    --answers ddc_answers/mgfrofr.json --out ddc_out/mgfrofr/wizard \
+    --contract studies/loaders/mgfrofr/contract.yml \
+    -- python train.py -opt options/train/mgfrofr_a3_full.yml
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/old_film/vp_code.py](../../old_film/vp_code.py) (class `VPCodeAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile --adapter studies/old_film/vp_code.py:VPCodeAdapter \
     --adapter-args '{"name": "MgfrOFR", "repo": "/path/to/MgfrOFR", "channels": 3, "dataset_module": "basicofr.data.rtn_dataset", "degradation_module": "basicofr.data.degradations.core", "degradation_path": "basicofr/data/degradations/core.py", "texture_bank": "/path/to/MambaOFR/noise_data"}' \
-    --out ddc_out/mgfrofr
+    --out ddc_out/mgfrofr/adapter
 ```
 
-With its contract ([contract.yml](contract.yml)):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
 
 ```bash
 python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeAdapter \
     --adapter-args '{"name": "MgfrOFR", "repo": "/path/to/MgfrOFR", "channels": 3, "dataset_module": "basicofr.data.rtn_dataset", "degradation_module": "basicofr.data.degradations.core", "degradation_path": "basicofr/data/degradations/core.py", "texture_bank": "/path/to/MambaOFR/noise_data"}' \
-    --contract studies/loaders/mgfrofr/contract.yml --out ddc_out/mgfrofr
+    --contract studies/loaders/mgfrofr/contract.yml --out ddc_out/mgfrofr/adapter
 ```
-
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
-
-```bash
-cd /path/to/MgfrOFR
-python -m treatment_identity wizard --cwd . --answers ddc_mgfrofr.json \
-    --contract /path/to/treatment-identity/studies/loaders/mgfrofr/contract.yml \
-    --follow-config --out ddc_out/mgfrofr -- python train.py \
-    -opt options/train/mgfrofr_a3_full.yml
-```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
- Its training command does not run at the audited commit (its README names scripts/train.py, which is absent, and train.py imports basicofr.archs, which the repository does not contain), so it was not connected through the wizard.
-
 
 
 ### The wizard on this project, step by step

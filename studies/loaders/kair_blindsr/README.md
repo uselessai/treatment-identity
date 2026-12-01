@@ -27,35 +27,40 @@ requirements:
 
 Its adapter: [studies/adapters/adapters_kair_blindsr.py](../../../studies/adapters/adapters_kair_blindsr.py) (class `KairBlindSRAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`, with packages that environment lacked put ahead of it (`EXTRA_PATH` in `studies/wizard/run_trials.sh`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/KAIR \
+    --answers ddc_answers/kair_blindsr.json --out ddc_out/kair_blindsr/wizard \
+    -- python main_train_psnr.py --opt options/train_bsrgan_x4_psnr.json
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/KAIR \
+    --answers ddc_answers/kair_blindsr.json --out ddc_out/kair_blindsr/wizard \
+    --contract studies/loaders/kair_blindsr/contract.yml \
+    -- python main_train_psnr.py --opt options/train_bsrgan_x4_psnr.json
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_kair_blindsr.py](../../adapters/adapters_kair_blindsr.py) (class `KairBlindSRAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_kair_blindsr.py:KairBlindSRAdapter \
-    --adapter-args '{"kair_root": "/path/to/KAIR"}' --out ddc_out/kair_blindsr
+    --adapter-args '{"kair_root": "/path/to/KAIR"}' --out ddc_out/kair_blindsr/adapter
 ```
 
-With its contract ([contract.yml](contract.yml)):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; its contract, [contract.yml](contract.yml), the one of the study.
 
 ```bash
 python -m treatment_identity check \
     --adapter studies/adapters/adapters_kair_blindsr.py:KairBlindSRAdapter \
     --adapter-args '{"kair_root": "/path/to/KAIR"}' \
-    --contract studies/loaders/kair_blindsr/contract.yml --out ddc_out/kair_blindsr
+    --contract studies/loaders/kair_blindsr/contract.yml \
+    --out ddc_out/kair_blindsr/adapter
 ```
-
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`, plus packages that environment lacked (see `studies/wizard/run_trials.sh`):
-
-```bash
-cd /path/to/KAIR
-python -m treatment_identity wizard --cwd . --answers ddc_kair_blindsr.json \
-    --contract /path/to/treatment-identity/studies/loaders/kair_blindsr/contract.yml \
-    --follow-config --out ddc_out/kair_blindsr -- python main_train_psnr.py \
-    --opt options/train_bsrgan_x4_psnr.json
-```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

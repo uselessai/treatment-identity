@@ -20,31 +20,55 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 Its adapter: [studies/adapters/adapters_diffueraser.py](../../../studies/adapters/adapters_diffueraser.py) (class `DiffuEraserAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `diffueraser`, with packages that environment lacked put ahead of it (`EXTRA_PATH` in `studies/wizard/run_trials.sh`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/DiffuEraser \
+    --answers ddc_answers/diffueraser.json --out ddc_out/diffueraser/wizard \
+    -- python train_DiffuEraser_stage1.py \
+        --base_model_name_or_path=../weights/stable-diffusion-v1-5 \
+        --brushnet_model_name_or_path=../weights/diffuEraser/brushnet \
+        --vae_path=../weights/sd-vae-ft-mse --train_data_dir=data/train \
+        "--csv_file=['data/train/dataset1/metadata.csv']" --resolution=512 \
+        --nframes=10 --mixed_precision=no --train_batch_size=1 \
+        --dataloader_num_workers=2 --learning_rate=1e-05 \
+        --resume_from_checkpoint=latest --validation_steps=2000 \
+        --output_dir=diffuEraser-model-stage1 --logging_dir=logs-stage1
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/DiffuEraser \
+    --answers ddc_answers/diffueraser.json --out ddc_out/diffueraser/wizard \
+    --contract my_contract.yml \
+    -- python train_DiffuEraser_stage1.py \
+        --base_model_name_or_path=../weights/stable-diffusion-v1-5 \
+        --brushnet_model_name_or_path=../weights/diffuEraser/brushnet \
+        --vae_path=../weights/sd-vae-ft-mse --train_data_dir=data/train \
+        "--csv_file=['data/train/dataset1/metadata.csv']" --resolution=512 \
+        --nframes=10 --mixed_precision=no --train_batch_size=1 \
+        --dataloader_num_workers=2 --learning_rate=1e-05 \
+        --resume_from_checkpoint=latest --validation_steps=2000 \
+        --output_dir=diffuEraser-model-stage1 --logging_dir=logs-stage1
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_diffueraser.py](../../adapters/adapters_diffueraser.py) (class `DiffuEraserAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_diffueraser.py:DiffuEraserAdapter \
-    --adapter-args '{"root": "/path/to/DiffuEraser"}' --out ddc_out/diffueraser
+    --adapter-args '{"root": "/path/to/DiffuEraser"}' --out ddc_out/diffueraser/adapter
 ```
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `diffueraser`, plus packages that environment lacked (see `studies/wizard/run_trials.sh`):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
 ```bash
-cd /path/to/DiffuEraser
-python -m treatment_identity wizard --cwd . --answers ddc_diffueraser.json \
-    --follow-config --out ddc_out/diffueraser -- python train_DiffuEraser_stage1.py \
-    --base_model_name_or_path=../weights/stable-diffusion-v1-5 \
-    --brushnet_model_name_or_path=../weights/diffuEraser/brushnet \
-    --vae_path=../weights/sd-vae-ft-mse --train_data_dir=data/train \
-    "--csv_file=['data/train/dataset1/metadata.csv']" --resolution=512 --nframes=10 \
-    --mixed_precision=no --train_batch_size=1 --dataloader_num_workers=2 \
-    --learning_rate=1e-05 --resume_from_checkpoint=latest --validation_steps=2000 \
-    --output_dir=diffuEraser-model-stage1 --logging_dir=logs-stage1
+python -m treatment_identity check \
+    --adapter studies/adapters/adapters_diffueraser.py:DiffuEraserAdapter \
+    --adapter-args '{"root": "/path/to/DiffuEraser"}' --contract my_contract.yml \
+    --out ddc_out/diffueraser/adapter
 ```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

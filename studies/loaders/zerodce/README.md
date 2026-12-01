@@ -13,25 +13,40 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 Its adapter: [studies/adapters/adapters_zerodce.py](../../../studies/adapters/adapters_zerodce.py) (class `ZeroDceAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/Zero-DCE/Zero-DCE_code \
+    --answers ddc_answers/zerodce.json --out ddc_out/zerodce/wizard \
+    -- python lowlight_train.py --lowlight_images_path data/train_data/
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/Zero-DCE/Zero-DCE_code \
+    --answers ddc_answers/zerodce.json --out ddc_out/zerodce/wizard \
+    --contract my_contract.yml \
+    -- python lowlight_train.py --lowlight_images_path data/train_data/
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_zerodce.py](../../adapters/adapters_zerodce.py) (class `ZeroDceAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_zerodce.py:ZeroDceAdapter \
-    --adapter-args '{"root": "/path/to/Zero-DCE/Zero-DCE_code"}' --out ddc_out/zerodce
+    --adapter-args '{"root": "/path/to/Zero-DCE/Zero-DCE_code"}' \
+    --out ddc_out/zerodce/adapter
 ```
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
 ```bash
-cd /path/to/Zero-DCE/Zero-DCE_code
-python -m treatment_identity wizard --cwd . --answers ddc_zerodce.json --follow-config \
-    --out ddc_out/zerodce -- python lowlight_train.py \
-    --lowlight_images_path data/train_data/
+python -m treatment_identity check \
+    --adapter studies/adapters/adapters_zerodce.py:ZeroDceAdapter \
+    --adapter-args '{"root": "/path/to/Zero-DCE/Zero-DCE_code"}' \
+    --contract my_contract.yml --out ddc_out/zerodce/adapter
 ```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

@@ -19,24 +19,39 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 Its adapter: [studies/adapters/adapters_mprnet.py](../../../studies/adapters/adapters_mprnet.py) (class `MprnetAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/MPRNet/Denoising \
+    --answers ddc_answers/mprnet.json --out ddc_out/mprnet/wizard \
+    -- python train.py
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/MPRNet/Denoising \
+    --answers ddc_answers/mprnet.json --out ddc_out/mprnet/wizard \
+    --contract my_contract.yml \
+    -- python train.py
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_mprnet.py](../../adapters/adapters_mprnet.py) (class `MprnetAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_mprnet.py:MprnetAdapter \
-    --adapter-args '{"root": "/path/to/MPRNet"}' --out ddc_out/mprnet
+    --adapter-args '{"root": "/path/to/MPRNet"}' --out ddc_out/mprnet/adapter
 ```
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
 ```bash
-cd /path/to/MPRNet/Denoising
-python -m treatment_identity wizard --cwd . --answers ddc_mprnet.json --follow-config \
-    --out ddc_out/mprnet -- python train.py
+python -m treatment_identity check \
+    --adapter studies/adapters/adapters_mprnet.py:MprnetAdapter \
+    --adapter-args '{"root": "/path/to/MPRNet"}' --contract my_contract.yml \
+    --out ddc_out/mprnet/adapter
 ```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

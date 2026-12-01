@@ -13,24 +13,39 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 Its adapter: [studies/adapters/adapters_e2fgvi.py](../../../studies/adapters/adapters_e2fgvi.py) (class `E2fgviAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `open-mmlab`, with packages that environment lacked put ahead of it (`EXTRA_PATH` in `studies/wizard/run_trials.sh`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/E2FGVI \
+    --answers ddc_answers/e2fgvi.json --out ddc_out/e2fgvi/wizard \
+    -- python train.py -c configs/train_e2fgvi.json
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/E2FGVI \
+    --answers ddc_answers/e2fgvi.json --out ddc_out/e2fgvi/wizard \
+    --contract my_contract.yml \
+    -- python train.py -c configs/train_e2fgvi.json
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_e2fgvi.py](../../adapters/adapters_e2fgvi.py) (class `E2fgviAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_e2fgvi.py:E2fgviAdapter \
-    --adapter-args '{"root": "/path/to/E2FGVI"}' --out ddc_out/e2fgvi
+    --adapter-args '{"root": "/path/to/E2FGVI"}' --out ddc_out/e2fgvi/adapter
 ```
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `open-mmlab`, plus packages that environment lacked (see `studies/wizard/run_trials.sh`):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
 ```bash
-cd /path/to/E2FGVI
-python -m treatment_identity wizard --cwd . --answers ddc_e2fgvi.json --follow-config \
-    --out ddc_out/e2fgvi -- python train.py -c configs/train_e2fgvi.json
+python -m treatment_identity check \
+    --adapter studies/adapters/adapters_e2fgvi.py:E2fgviAdapter \
+    --adapter-args '{"root": "/path/to/E2FGVI"}' --contract my_contract.yml \
+    --out ddc_out/e2fgvi/adapter
 ```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

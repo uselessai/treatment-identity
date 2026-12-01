@@ -20,25 +20,39 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 Its adapter: [studies/adapters/adapters_mmagic.py](../../../studies/adapters/adapters_mmagic.py) (class `MmagicFramesAdapter`).
 
-**Through its adapter.** From the root of a clone of this repository:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`, with packages that environment lacked put ahead of it (`EXTRA_PATH` in `studies/wizard/run_trials.sh`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/mmagic \
+    --answers ddc_answers/mmagic.json --out ddc_out/mmagic/wizard \
+    -- python tools/train.py configs/basicvsr/basicvsr_2xb4_reds4.py
+```
+
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
+
+```bash
+python -m treatment_identity wizard --cwd /path/to/mmagic \
+    --answers ddc_answers/mmagic.json --out ddc_out/mmagic/wizard \
+    --contract my_contract.yml \
+    -- python tools/train.py configs/basicvsr/basicvsr_2xb4_reds4.py
+```
+
+**C. Adapter, without a contract.** What the loader delivers, with no verdict. The adapter is [studies/adapters/adapters_mmagic.py](../../adapters/adapters_mmagic.py) (class `MmagicFramesAdapter`); `--adapter-args` tells it where the project is.
 
 ```bash
 python -m treatment_identity profile \
     --adapter studies/adapters/adapters_mmagic.py:MmagicFramesAdapter \
-    --adapter-args '{"root": "/path/to/mmagic"}' --out ddc_out/mmagic
+    --adapter-args '{"root": "/path/to/mmagic"}' --out ddc_out/mmagic/adapter
 ```
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`, plus packages that environment lacked (see `studies/wizard/run_trials.sh`):
+**D. Adapter, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
 ```bash
-cd /path/to/mmagic
-python -m treatment_identity wizard --cwd . --answers ddc_mmagic.json --follow-config \
-    --out ddc_out/mmagic -- python tools/train.py \
-    configs/basicvsr/basicvsr_2xb4_reds4.py
+python -m treatment_identity check \
+    --adapter studies/adapters/adapters_mmagic.py:MmagicFramesAdapter \
+    --adapter-args '{"root": "/path/to/mmagic"}' --contract my_contract.yml \
+    --out ddc_out/mmagic/adapter
 ```
-
-The answers of the study: [answers.wizard.json](answers.wizard.json).
-
 
 
 ### The wizard on this project, step by step

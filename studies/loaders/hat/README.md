@@ -19,17 +19,23 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 ## 2. How DDC was connected, and the commands to run it again
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
 
 ```bash
-cd /path/to/HAT
-python -m treatment_identity wizard --cwd . --answers ddc_hat.json --follow-config \
-    --out ddc_out/hat -- python hat/train.py \
-    -opt options/train/train_HAT_SRx2_from_scratch.yml
+python -m treatment_identity wizard --cwd /path/to/HAT --answers ddc_answers/hat.json \
+    --out ddc_out/hat/wizard \
+    -- python hat/train.py -opt options/train/train_HAT_SRx2_from_scratch.yml
 ```
 
-The answers of the study: [answers.wizard.json](answers.wizard.json).
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
+```bash
+python -m treatment_identity wizard --cwd /path/to/HAT --answers ddc_answers/hat.json \
+    --out ddc_out/hat/wizard --contract my_contract.yml \
+    -- python hat/train.py -opt options/train/train_HAT_SRx2_from_scratch.yml
+```
+
+**C, D. Adapter.** No adapter was written for this project: it was connected only through its training command (A, B).
 
 
 ### The wizard on this project, step by step

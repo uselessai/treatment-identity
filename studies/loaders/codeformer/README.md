@@ -17,17 +17,24 @@ No contract was written for this loader: DDC described what it delivers (the pro
 
 ## 2. How DDC was connected, and the commands to run it again
 
-**Through its training command (wizard).** In the folder the project trains from, environment: `ddc_ext`:
+**A. Wizard, without a contract.** What the loader delivers, and a verdict on what the project's own configuration states. The study ran it in the environment `ddc_ext`.
 
 ```bash
-cd /path/to/CodeFormer
-python -m treatment_identity wizard --cwd . --answers ddc_codeformer.json \
-    --follow-config --out ddc_out/codeformer -- python basicsr/train.py \
-    -opt options/VQGAN_512_ds32_nearest_stage1.yml
+python -m treatment_identity wizard --cwd /path/to/CodeFormer \
+    --answers ddc_answers/codeformer.json --out ddc_out/codeformer/wizard \
+    -- python basicsr/train.py -opt options/VQGAN_512_ds32_nearest_stage1.yml
 ```
 
-The answers of the study: [answers.wizard.json](answers.wizard.json).
+**B. Wizard, with a contract.** The same, plus a verdict on every requirement of the contract; no contract was written for it in the study: write yours (`python -m treatment_identity requirements --template > my_contract.yml`).
 
+```bash
+python -m treatment_identity wizard --cwd /path/to/CodeFormer \
+    --answers ddc_answers/codeformer.json --out ddc_out/codeformer/wizard \
+    --contract my_contract.yml \
+    -- python basicsr/train.py -opt options/VQGAN_512_ds32_nearest_stage1.yml
+```
+
+**C, D. Adapter.** No adapter was written for this project: it was connected only through its training command (A, B).
 
 
 ### The wizard on this project, step by step
