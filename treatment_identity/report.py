@@ -156,21 +156,73 @@ def selftest_result() -> dict:
     return _SELFTEST
 
 
+FINGERPRINT = ("A *fingerprint* is a short code computed from every value delivered: the same code means "
+               "exactly the same data, a different code means that something changed.")
+
+
 def _trust(doc: dict, json_path: Path, written_by: str | None = None) -> str:
-    """Which DDC wrote the record and the report, and where the step-by-step record of the run is."""
+    """Which DDC wrote the record and the report, whether the run can be repeated, and the step-by-step record."""
+    import re
     from .certificate import ddc_version
     recorded = ((doc.get("environment") or {}).get("packages") or {}).get("treatment-identity")
-    import re
-    plain = lambda v: re.sub(r"\s*\(git [^)]*\)", "", v) if isinstance(v, str) else v   # noqa: E731
+    mine = ddc_version()
+
+    def version(v):
+        if not isinstance(v, str):
+            return v
+        m = re.search(r"\(git ([0-9a-f]+)(, modified)?\)", v)
+        plain = re.sub(r"\s*\(git [^)]*\)", "", v)
+        if not m:
+            return plain
+        return (f"{plain} (exact code: git commit `{m.group(1)}`" + (", with local changes" if m.group(2) else "")
+                + "; a git commit identifies one exact version of DDC's code in its repository)")
     out = ["## This run\n",
-           f"- **DDC that wrote the record:** {plain(recorded) or written_by or 'not recorded (records written before version 1.15 do not name it)'}",
-           f"- **DDC that wrote this report:** {plain(ddc_version())}"]
+           f"- **DDC that wrote the record:** {version(recorded) or written_by or 'not recorded (records written before version 1.15 do not name it)'}",
+           f"- **DDC that wrote this report:** {version(mine)}"]
     steps = Path(json_path).with_suffix(".trace.md")
     if steps.exists():
         out.append(f"- **Step by step:** [{steps.name}]({steps.name}) records everything DDC did in this run, in "
                    "order: every fixture, every call to the loader and what it returned (with a thumbnail), what "
                    "DDC read, every change it made to the execution and every verdict.")
-    return "\n".join(out) + "\n"
+
+    # can it be repeated?
+    prof = doc.get("profile") if "gates" in doc else doc
+    prof = prof or {}
+    seed = (prof.get("probe") or {}).get("seed")
+    rep = ["\n### Can it be repeated?\n",
+           "DDC makes its own pictures the same way every time and, before each measurement, fixes the random "
+           "generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random "
+           "generator: the same seed gives the same sequence of random choices)"
+           + (f", here {seed}" if seed is not None else "") + ". On the same code, a run gives the same result."]
+    unc = doc.get("uncontrolled_rng") or []
+    if unc:
+        rep.append(f"\n**Random generators DDC could not fix:** {', '.join(unc)}. What depends on them may change "
+                   "from one run to another; run again to confirm a verdict that depends on chance.")
+    repeats = next((n.get("delivery repeats under the fixed seed") for n in prof.get("switched_settings") or []
+                    if isinstance(n, dict) and "delivery repeats under the fixed seed" in n), None)
+    if repeats is True:
+        rep.append("\n**Same items twice:** DDC asked for the same items twice with the same seed and got exactly "
+                   "the same data.")
+    elif repeats is False:
+        rep.append("\n**Same items twice:** DDC asked for the same items twice with the same seed and got "
+                   "different data: something in the loader draws at random outside the generators DDC fixes.")
+    rows = []
+    for key, what in (("training_seed", "seed of the training run, as the loader received it"),
+                      ("render_seed", "seed with which the degradations were made"),
+                      ("data_order_seed", "seed of the order in which items are drawn"),
+                      ("gt_stream_sha256", "fingerprint of every ground-truth value delivered"),
+                      ("lq_stream_sha256", "fingerprint of every input value delivered")):
+        if doc.get(key) not in (None, "", []):
+            v = doc[key]
+            rows.append([f"`{key}`", f"`{str(v)[:16]}…`" if key.endswith("sha256") else _cell(v, 120), what])
+    digest = (prof.get("window") or {}).get("digest")
+    if digest:
+        rows.append(["`window.digest`", f"`{digest}`", "fingerprint of everything delivered in the items asked "
+                                                     "for to read the frame window"])
+    if rows:
+        rep.append("\n" + FINGERPRINT + " Another run that gives the same fingerprints delivered the same data.\n\n"
+                   + _table(["Name in the record", "Value", "What it is"], rows))
+    return "\n".join(out + rep) + "\n"
 
 
 __all__ = ["markdown", "checks_csv", "write_report", "write_profile", "selftest_result", "RULES", "main"]
@@ -448,7 +500,9 @@ def _profile_md(p: dict) -> str:
                 if not isinstance(v, dict):
                     continue
                 label = CHANGE_TEXT.get(k, k)
-                if k in ("delivered values", "operations"):
+                if k == "delivered values":
+                    parts.append(f"{label} change (fingerprint `{v.get('before')}` → `{v.get('after')}`)")
+                elif k == "operations":
                     parts.append(f"{label} change")
                 else:
                     after = v.get("after")
@@ -457,11 +511,13 @@ def _profile_md(p: dict) -> str:
             setting = s["setting"]
             rows.append([f"`{setting}`", f"{s.get('from')} → {s.get('to')}" if s.get("effect") != "not switched" else "—",
                          s.get("effect", s.get("error", "")), _cell("; ".join(parts), 200)])
-        out.append(txt + "\n\n" + _table(["Setting", "Switched", "Effect", "What changed"], rows))
+        out.append(txt + " " + FINGERPRINT + "\n\n" + _table(["Setting", "Switched", "Effect", "What changed"], rows))
     if p.get("variations"):
         out.append("### Variations requested by the contract\n\n```json\n" + json.dumps(p["variations"], indent=2, default=str) + "\n```\n")
     if p.get("probe"):
-        out.append("### How the profile was taken\n\n" + _table(["", ""], [[PROBE_TEXT.get(k, k), _cell(v)] for k, v in p["probe"].items()]))
+        out.append("### How the profile was taken\n\n" + _table(["", "Value", "Name in the record"],
+                                                                 [[PROBE_TEXT.get(k, k), _cell(v), f"`probe.{k}`"]
+                                                                  for k, v in p["probe"].items()]))
     return "\n".join(out)
 
 
@@ -626,13 +682,20 @@ def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
     else:
         out.append("DDC ran this project's data loader on pictures it made itself, whose content it knows, and "
                    "describes what the loader delivered. It judges nothing: there is no requirement here.\n")
-    meta = {label: doc.get(k) for k, label in (
-        ("expected_treatment", "requirements judged"), ("created_utc", "written on (UTC)"),
-        ("repository", "project"), ("commit", "project version (git commit)"),
-        ("working_tree_dirty", "project had uncommitted changes"), ("subject_commit", "project version (git commit)"),
-        ("seconds", "seconds"), ("schema", "record format")) if doc.get(k) not in (None, "", [])}
+    meta = [(label, doc.get(k), what) for k, label, what in (
+        ("expected_treatment", "Requirements judged", "where the requirements come from"),
+        ("created_utc", "Written on", "date and time of the run, in universal time (UTC)"),
+        ("repository", "Project", "the folder or repository of the project checked"),
+        ("commit", "Project version", "git commit of the project: the exact version of its code"),
+        ("subject_commit", "Project version", "git commit of the project: the exact version of its code"),
+        ("working_tree_dirty", "Project changed locally", "true if the project's code had changes not saved in git"),
+        ("seconds", "Seconds", "how long the run took"),
+        ("schema", "Record format", "the name of the format of the JSON record, so that programs can read it")
+    ) if doc.get(k) not in (None, "", [])]
     for k, note in enumerate(doc.get("notes") or []):
-        meta[f"note {k + 1}"] = note
+        what = ("the command that wrote this record" if str(note).startswith("command:")
+                else "the folder it was run from" if str(note).startswith("run from:") else "a note of the run")
+        meta.append((f"Note {k + 1}", note, what))
 
     if is_cert:
         gates = doc.get("gates") or []
@@ -664,7 +727,8 @@ def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
         for g in gates:
             e = g.get("evidence") or {}
             d, o, s = _declared_observed_source(e)
-            lines = [f"<details><summary>{_mark(g['status'])} · {_title(g['gate'])}</summary>\n"]
+            lines = [f"<details><summary>{_mark(g['status'])} · {_title(g['gate'])}</summary>\n",
+                     f"Name in the record and in the CSV: `{g['gate']}`.\n"]
             lines.append(f"1. **Requirement:** {'`' + _cell(d, 300) + '`' if d is not None else 'none declared'}"
                          + (f" — from `{_cell(s, 300)}`" if s else ""))
             if e.get("replaces"):
@@ -684,10 +748,12 @@ def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
     if profile:
         out.append("## What the loader delivered (profile)\n\n" + _profile_md(profile))
     if meta:
-        out.append("## About this record\n\n" + _table(["", ""], [[k, _cell(v, 200)] for k, v in meta.items()]))
+        out.append("## About this record\n\n" + _table(["", "Value", "What it is"],
+                                                         [[k, _cell(v, 200), w] for k, v, w in meta]))
     if doc.get("environment"):
         env = doc["environment"]
-        out.append("## The computer it ran on\n\n" + _table(["", ""], [["Python", env.get("python", "")], ["system", env.get("platform", "")]]
+        out.append("## The computer it ran on\n\nThe versions of Python and of the packages that read the "
+                   "pictures. A computer with other versions may read some pictures differently.\n\n" + _table(["", ""], [["Python", env.get("python", "")], ["system", env.get("platform", "")]]
                                                + [[k, v] for k, v in (env.get("packages") or {}).items()]))
     out.append(_again(doc, fresh, written_by))
     out.append("## How to read the statuses\n\n" + _table(["Status", "Meaning"], [[_mark(k), v] for k, v in STATUS_TEXT.items()]))
