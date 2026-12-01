@@ -181,6 +181,27 @@ class RelativePathTests(unittest.TestCase):
         self.assertEqual(int(np.asarray(sample.gt).max()), 77)
 
 
+class RelativeFileTests(unittest.TestCase):
+    def test_files_given_relative_to_where_the_wizard_starts(self):
+        # Items are drawn in the project's folder, and the answers file is
+        # written then; paths given relative to where the wizard started must
+        # still point there.
+        import argparse
+        start = Path(tempfile.mkdtemp())
+        here = Path.cwd()
+        os.chdir(start)
+        try:
+            args = argparse.Namespace(answers=Path("out/answers.json"), profile=Path("p.json"),
+                                      contract=None, certificate=Path("c.json"))
+            wizard._resolve_files(args)
+        finally:
+            os.chdir(here)
+        self.assertEqual(args.answers, start.resolve() / "out" / "answers.json")
+        self.assertTrue(args.profile.is_absolute() and args.certificate.is_absolute())
+        self.assertTrue((start / "out").is_dir())                     # made for the answers file
+        self.assertIsNone(args.contract)
+
+
 class KeyTests(unittest.TestCase):
     def _keys(self, item):
         adapter = wizard.WizardAdapter(None, wizard.VirtualData({}), _answers())

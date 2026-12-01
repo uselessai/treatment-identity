@@ -1232,6 +1232,18 @@ the answers file ("detected" accepts the proposal) and run again.
 """
 
 
+def _resolve_files(args) -> None:
+    """Make the files given absolute: they are relative to where the wizard is
+    started, and the project's items are drawn from the project's folder."""
+    # as the person wrote it, to name the source of a requirement
+    args.contract_name = str(args.contract) if getattr(args, "contract", None) is not None else None
+    for name in ("answers", "profile", "contract", "certificate"):
+        if getattr(args, name, None) is not None:
+            setattr(args, name, Path(getattr(args, name)).resolve())
+            if name != "contract":                    # an output: its folder may not exist yet
+                getattr(args, name).parent.mkdir(parents=True, exist_ok=True)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="python -m treatment_identity wizard", description=__doc__,
                                  epilog=WIZARD_EXAMPLES,
@@ -1250,6 +1262,7 @@ def main(argv=None) -> int:
                          "check that the delivery follows it")
     ap.add_argument("command", nargs=argparse.REMAINDER)
     args = ap.parse_args(argv)
+    _resolve_files(args)
     command = args.command[1:] if args.command[:1] == ["--"] else args.command
     answers = Answers(args.answers)
     cwd = args.cwd.resolve()
@@ -1285,7 +1298,7 @@ def main(argv=None) -> int:
     if contract.get("vary"):
         profile["variations"] = vary(args, command, contract["vary"], profile)
     configured, conflicting = from_configuration(cwd, command)
-    requirements = combine(configured, contract, str(args.contract or "contract"))
+    requirements = combine(configured, contract, args.contract_name or "contract")
     results = judge(profile, requirements)
     if args.follow_config:
         from .checks import CheckResult
@@ -1314,7 +1327,7 @@ def main(argv=None) -> int:
                       "The requirements of the configuration and the contract, judged on the profile, and "
                       "whether the delivery followed each configured value when it was changed.")
         cert = Certificate(adapter.name, "the requirements of the project's configuration"
-                           + (f" and of {args.contract}" if args.contract else ""))
+                           + (f" and of {args.contract_name}" if args.contract_name else ""))
         for r in results:
             cert.add(r)
         cert.profile = profile
