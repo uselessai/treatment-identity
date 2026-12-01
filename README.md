@@ -15,14 +15,20 @@
 | see the wizard on every project of the article: the call, what had to be answered, what it printed and wrote | [`studies/wizard/README.md`](studies/wizard/README.md) |
 | see each architecture of the article: its contract, its results and reports, its commands | [`studies/loaders/`](studies/loaders/README.md), and the tables of the studies in [`studies/data_1.14.0/`](studies/data_1.14.0/README.md) |
 
-> **1.17.0, in preparation on this branch (not yet a release; the latest release is 1.16.0).** A command line: `python -m treatment_identity
+> **Release 1.17.0 (2026-12-01).** A command line: `python -m treatment_identity
 > <command>` (or `treatment-identity <command>` once installed) with `profile`,
-> `check`, `wizard`, `report` and `selftest`, each with `--help` and examples;
-> `check` exits with status 1 when a requirement is contradicted, for CI jobs.
-> Every report and trace says how to run it again (the command and the folder),
-> and records name the command that wrote them. Guide:
-> [`docs/COMMAND_LINE.md`](docs/COMMAND_LINE.md). The results of the article's
-> studies are unchanged.
+> `check`, `wizard`, `report`, `selftest` and `requirements`, each with `--help`
+> and examples; `check` exits with status 1 when a requirement is contradicted,
+> for CI jobs, and with status 2, saying what is wrong, when the contract has a
+> problem. `--out` names one folder for everything a run writes. Every
+> requirement a contract can declare is explained in
+> [`docs/CONTRACTS.md`](docs/CONTRACTS.md) (`requirements --template` prints a
+> contract to fill in). The article's studies have one folder per architecture
+> ([`studies/loaders/`](studies/loaders/README.md)), and
+> [`studies/COMMANDS.md`](studies/COMMANDS.md) gives, for every project, the
+> wizard with and without a contract and the adapter with and without one.
+> Guide: [`docs/COMMAND_LINE.md`](docs/COMMAND_LINE.md). The results of the
+> article's studies are unchanged.
 >
 > **Release 1.16.0 (2026-12-01).** Next to every report DDC writes what it did,
 > step by step (`<name>.trace.md`, with `.trace.jsonl` and thumbnails): every
@@ -107,8 +113,7 @@ runs on a CPU and trains nothing. Install it in the environment where the
 project you want to check already runs, since DDC builds that project's loader:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git"          # this branch (1.17.0, in preparation)
-# the latest release instead: ...treatment-identity.git@v1.16.0
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.0"
 treatment-identity-selftest        # should end with "SELF-TEST PASSED"
 ```
 

@@ -7,7 +7,10 @@ abstract: >-
   Eight CPU treatment-delivery gates probe the loader output declared by an
   experiment, and a separate geometry gate checks evaluation integrity.
   Release 1.17.0 adds a command line (profile, check, wizard, report,
-  selftest) with help and examples, and every report says how to run it again.
+  selftest, requirements) with help and examples, one output folder per run,
+  a guide to every requirement a contract can declare, one folder per
+  architecture of the studies and every command line of them; every report
+  says how to run it again.
   Release 1.16.0 writes next to every report what DDC did, step by step: each
   fixture, each call to the loader and what it returned, what DDC read, each
   change it made to the execution and each verdict. Release 1.15.0 writes a readable Markdown report and a CSV of the checks next
