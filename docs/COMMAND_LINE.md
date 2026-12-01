@@ -54,6 +54,13 @@ their `.trace.md`. The same steps, with their outputs already written, are in
 [`examples/06_command_line.sh`](../examples/06_command_line.sh) and
 [`examples/sample_output/cli/`](../examples/sample_output/cli/).
 
+## The article's projects
+
+[`studies/COMMANDS.md`](../studies/COMMANDS.md) gives the command lines of every
+loader of the article: through its adapter (`profile`, and `check` with the
+requirements of Study 4), and through its own training command (`wizard`),
+with what the study obtained.
+
 ## On your own project
 
 ```bash

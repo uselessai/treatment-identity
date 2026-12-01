@@ -1,0 +1,4 @@
+# Study 4: the sample size LaMa's configuration sets.
+# Source: configs/training/data/abl-04-256-mh-dist-celeba.yaml, out_size: 256
+requirements:
+  patch: 256

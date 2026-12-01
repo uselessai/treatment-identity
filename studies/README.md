@@ -24,6 +24,14 @@ that checks them against the certificates. `figures/` holds the scripts that
 draw the article's figures from the released loaders. `history/` keeps the
 results of earlier releases; the article does not use them.
 
+## Command lines of every project
+
+[`COMMANDS.md`](COMMANDS.md), written by `make_commands.py`, gives for every
+loader the DDC command lines: `profile` through its adapter, `check` against
+the requirements of Study 4 (`contracts/`), and `wizard` through the project's
+training command, as `wizard/run_trials.sh` and `wizard/run_heldout.sh` ran
+them, with what the study obtained.
+
 ## Readable reports
 
 `make_reports.py` writes a Markdown report next to every JSON of a data

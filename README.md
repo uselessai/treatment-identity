@@ -10,6 +10,7 @@
 | understand what the outputs say, and follow what DDC did step by step | [`docs/READING_THE_RESULTS.md`](docs/READING_THE_RESULTS.md) |
 | know whether the checks themselves can be trusted | [`docs/VALIDATING_DDC.md`](docs/VALIDATING_DDC.md) |
 | understand the fixtures, the adapter and how the output is collected | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) |
+| see the command lines of every project of the article (adapter and training command) | [`studies/COMMANDS.md`](studies/COMMANDS.md) |
 | see every result of the article, with readable reports | [`studies/data_1.14.0/README.md`](studies/data_1.14.0/README.md) |
 
 > **Release 1.17.0 (2026-12-01).** A command line: `python -m treatment_identity

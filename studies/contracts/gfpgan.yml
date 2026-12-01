@@ -1,0 +1,4 @@
+# Study 4: the sample size GFPGAN's configuration sets.
+# Source: options/train_gfpgan_v1.yml, datasets.train.out_size: 512
+requirements:
+  patch: 512
