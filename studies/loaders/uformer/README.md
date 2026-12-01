@@ -32,10 +32,8 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/Uformer
 python -m treatment_identity wizard --cwd . --answers ddc_uformer.json --follow-config \
-    --profile ddc_out/uformer/profile.json \
-    --certificate ddc_out/uformer/certificate.json -- python train/train_denoise.py \
-    --arch Uformer_B --batch_size 32 --train_ps 128 \
-    --train_dir ../datasets/denoising/sidd/train \
+    --out ddc_out/uformer -- python train/train_denoise.py --arch Uformer_B \
+    --batch_size 32 --train_ps 128 --train_dir ../datasets/denoising/sidd/train \
     --val_dir ../datasets/denoising/sidd/val
 ```
 

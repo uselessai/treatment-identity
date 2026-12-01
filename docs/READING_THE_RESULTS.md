@@ -9,9 +9,9 @@ of all of them, from one run of the examples, are in
 
 | File | Written by | What it holds |
 |---|---|---|
-| `profile.json` | every run (`describe_loader`, the wizard's `--profile`) | what the loader delivered: no requirement, no verdict |
+| `profile.json` | every run (`describe_loader`; the wizard writes it in its `--out` folder) | what the loader delivered: no requirement, no verdict |
 | `profile.md` | written next to it | the same, readable |
-| `certificate.json` | runs with requirements (`Certificate.write`, the wizard's `--certificate`) | the profile, a status per requirement with its evidence, and the run's context; validated against the JSON schema `treatment-certificate/1.3` |
+| `certificate.json` | runs with requirements (`Certificate.write`; the wizard writes it in its `--out` folder) | the profile, a status per requirement with its evidence, and the run's context; validated against the JSON schema `treatment-certificate/1.3` |
 | `certificate.md` | written next to it | the report: result, how DDC is validated, verdicts, the trace of each verdict, the profile |
 | `certificate.checks.csv` | written next to it | one row per check: check, status, declared, observed, source, message |
 | `certificate.trace.md` | written next to it | **what DDC did, step by step**: every fixture it wrote, every call to the loader with what it returned (and a thumbnail), the files the loader opened, the operations recorded, what DDC read, every change it made to the execution, every verdict |

@@ -33,8 +33,8 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/mmagic
 python -m treatment_identity wizard --cwd . --answers ddc_mmagic.json --follow-config \
-    --profile ddc_out/mmagic/profile.json --certificate ddc_out/mmagic/certificate.json \
-    -- python tools/train.py configs/basicvsr/basicvsr_2xb4_reds4.py
+    --out ddc_out/mmagic -- python tools/train.py \
+    configs/basicvsr/basicvsr_2xb4_reds4.py
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

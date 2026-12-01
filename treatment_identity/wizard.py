@@ -1210,21 +1210,23 @@ WIZARD_EXAMPLES = """\
 after the options, -- and the training command exactly as you run it in the project's folder.
 
 examples:
-  # the profile, and the requirements the configuration states
-  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json \\
-      --profile out/profile.json --certificate out/certificate.json \\
+  # everything into one folder: profile.json and certificate.json (the requirements
+  # the configuration states, judged), each with its report (.md) and its trace
+  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json --out ddc_out \\
       -- python train.py -opt options/train.yml
 
   # with a contract for what the configuration does not state, and checking that
   # the delivery follows each configured value when it is changed
-  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json \\
-      --contract contract.yml --follow-config \\
-      --profile out/profile.json --certificate out/certificate.json \\
-      -- python train.py -opt options/train.yml
+  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json --out ddc_out \\
+      --contract contract.yml --follow-config -- python train.py -opt options/train.yml
 
   # a project configured on the command line
   python -m treatment_identity wizard --cwd /path/to/Zero-DCE_code --answers zerodce.json \\
-      --profile out/zerodce.json -- python lowlight_train.py --lowlight_images_path data/train_data/
+      --out ddc_out -- python lowlight_train.py --lowlight_images_path data/train_data/
+
+  # only the profile, to a file of your choice (--profile and --certificate name each file)
+  python -m treatment_identity wizard --cwd /path/to/project --profile profile.json \\
+      -- python train.py
 
 questions: what the wizard cannot read it asks in the terminal (Enter accepts its proposal);
 without a terminal it stops with exit status 2 and prints the question: add the answer to
@@ -1237,6 +1239,12 @@ def _resolve_files(args) -> None:
     started, and the project's items are drawn from the project's folder."""
     # as the person wrote it, to name the source of a requirement
     args.contract_name = str(args.contract) if getattr(args, "contract", None) is not None else None
+    out = getattr(args, "out", None)
+    if out is not None:                                 # one folder for everything DDC writes
+        if getattr(args, "profile", None) is None:
+            args.profile = Path(out) / "profile.json"
+        if getattr(args, "certificate", None) is None:
+            args.certificate = Path(out) / "certificate.json"
     for name in ("answers", "profile", "contract", "certificate"):
         if getattr(args, name, None) is not None:
             setattr(args, name, Path(getattr(args, name)).resolve())
@@ -1252,11 +1260,17 @@ def main(argv=None) -> int:
     ap.add_argument("--answers", type=Path, default=Path("ddc_wizard.json"),
                     help="file where the answers are kept, so that the next run asks nothing "
                          "(default: ddc_wizard.json)")
-    ap.add_argument("--profile", type=Path, help="write the loader profile here (and its report next to it)")
+    ap.add_argument("--out", type=Path,
+                    help="folder for everything DDC writes: profile.json (what the loader delivers) and "
+                         "certificate.json (a verdict for every requirement), each with its report "
+                         "(.md) and what DDC did, step by step (.trace.md)")
+    ap.add_argument("--profile", type=Path, help="write the loader profile to this file instead "
+                                                 "(and its report next to it)")
     ap.add_argument("--contract", type=Path,
                     help="requirements to add to, or replace, those the configuration states")
     ap.add_argument("--certificate", type=Path,
-                    help="write a certificate: the profile, and a verdict for every requirement")
+                    help="write the certificate to this file instead: the profile, and a verdict for "
+                         "every requirement")
     ap.add_argument("--follow-config", action="store_true",
                     help="change each value the configuration states for the loader, and "
                          "check that the delivery follows it")

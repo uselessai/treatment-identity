@@ -26,8 +26,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/ProPainter
 python -m treatment_identity wizard --cwd . --answers ddc_propainter.json \
-    --follow-config --profile ddc_out/propainter/profile.json \
-    --certificate ddc_out/propainter/certificate.json -- python train.py \
+    --follow-config --out ddc_out/propainter -- python train.py \
     -c configs/train_propainter.json
 ```
 

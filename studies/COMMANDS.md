@@ -64,8 +64,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/KAIR
 python -m treatment_identity wizard --cwd . --answers ddc_kair_video.json \
-    --follow-config --profile ddc_out/kair_video/profile.json \
-    --certificate ddc_out/kair_video/certificate.json -- python main_train_vrt.py \
+    --follow-config --out ddc_out/kair_video -- python main_train_vrt.py \
     --opt options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json
 ```
 
@@ -102,8 +101,7 @@ python -m treatment_identity check \
 cd /path/to/KAIR
 python -m treatment_identity wizard --cwd . --answers ddc_kair_blindsr.json \
     --contract /path/to/treatment-identity/studies/loaders/kair_blindsr/contract.yml \
-    --follow-config --profile ddc_out/kair_blindsr/profile.json \
-    --certificate ddc_out/kair_blindsr/certificate.json -- python main_train_psnr.py \
+    --follow-config --out ddc_out/kair_blindsr -- python main_train_psnr.py \
     --opt options/train_bsrgan_x4_psnr.json
 ```
 
@@ -130,10 +128,8 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/Uformer
 python -m treatment_identity wizard --cwd . --answers ddc_uformer.json --follow-config \
-    --profile ddc_out/uformer/profile.json \
-    --certificate ddc_out/uformer/certificate.json -- python train/train_denoise.py \
-    --arch Uformer_B --batch_size 32 --train_ps 128 \
-    --train_dir ../datasets/denoising/sidd/train \
+    --out ddc_out/uformer -- python train/train_denoise.py --arch Uformer_B \
+    --batch_size 32 --train_ps 128 --train_dir ../datasets/denoising/sidd/train \
     --val_dir ../datasets/denoising/sidd/val
 ```
 
@@ -160,8 +156,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/MPRNet/Denoising
 python -m treatment_identity wizard --cwd . --answers ddc_mprnet.json --follow-config \
-    --profile ddc_out/mprnet/profile.json --certificate ddc_out/mprnet/certificate.json \
-    -- python train.py
+    --out ddc_out/mprnet -- python train.py
 ```
 
 The answers of the study: [answers.wizard.json](loaders/mprnet/answers.wizard.json).
@@ -187,8 +182,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/Zero-DCE/Zero-DCE_code
 python -m treatment_identity wizard --cwd . --answers ddc_zerodce.json --follow-config \
-    --profile ddc_out/zerodce/profile.json \
-    --certificate ddc_out/zerodce/certificate.json -- python lowlight_train.py \
+    --out ddc_out/zerodce -- python lowlight_train.py \
     --lowlight_images_path data/train_data/
 ```
 
@@ -215,8 +209,8 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/mmagic
 python -m treatment_identity wizard --cwd . --answers ddc_mmagic.json --follow-config \
-    --profile ddc_out/mmagic/profile.json --certificate ddc_out/mmagic/certificate.json \
-    -- python tools/train.py configs/basicvsr/basicvsr_2xb4_reds4.py
+    --out ddc_out/mmagic -- python tools/train.py \
+    configs/basicvsr/basicvsr_2xb4_reds4.py
 ```
 
 The answers of the study: [answers.wizard.json](loaders/mmagic/answers.wizard.json).
@@ -243,8 +237,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/pytorch-CycleGAN-and-pix2pix
 python -m treatment_identity wizard --cwd . --answers ddc_pix2pix_colorization.json \
-    --follow-config --profile ddc_out/pix2pix_colorization/profile.json \
-    --certificate ddc_out/pix2pix_colorization/certificate.json -- python train.py \
+    --follow-config --out ddc_out/pix2pix_colorization -- python train.py \
     --dataroot ./datasets/colorization --name color_pix2pix --model colorization
 ```
 
@@ -271,8 +264,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/Restormer
 python -m treatment_identity wizard --cwd . --answers ddc_restormer.json --follow-config \
-    --profile ddc_out/restormer/profile.json \
-    --certificate ddc_out/restormer/certificate.json -- python basicsr/train.py \
+    --out ddc_out/restormer -- python basicsr/train.py \
     -opt Deraining/Options/Deraining_Restormer.yml
 ```
 
@@ -299,8 +291,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/DDColor
 python -m treatment_identity wizard --cwd . --answers ddc_ddcolor_lab.json \
-    --follow-config --profile ddc_out/ddcolor_lab/profile.json \
-    --certificate ddc_out/ddcolor_lab/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/ddcolor_lab -- python basicsr/train.py \
     -opt options/train/train_ddcolor.yml
 ```
 
@@ -327,8 +318,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/BasicSR
 python -m treatment_identity wizard --cwd . --answers ddc_basicsr_reds.json \
-    --follow-config --profile ddc_out/basicsr_reds/profile.json \
-    --certificate ddc_out/basicsr_reds/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/basicsr_reds -- python basicsr/train.py \
     -opt options/train/BasicVSR/train_BasicVSR_REDS.yml
 ```
 
@@ -355,9 +345,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/DiffuEraser
 python -m treatment_identity wizard --cwd . --answers ddc_diffueraser.json \
-    --follow-config --profile ddc_out/diffueraser/profile.json \
-    --certificate ddc_out/diffueraser/certificate.json -- python \
-    train_DiffuEraser_stage1.py \
+    --follow-config --out ddc_out/diffueraser -- python train_DiffuEraser_stage1.py \
     --base_model_name_or_path=../weights/stable-diffusion-v1-5 \
     --brushnet_model_name_or_path=../weights/diffuEraser/brushnet \
     --vae_path=../weights/sd-vae-ft-mse --train_data_dir=data/train \
@@ -390,8 +378,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/E2FGVI
 python -m treatment_identity wizard --cwd . --answers ddc_e2fgvi.json --follow-config \
-    --profile ddc_out/e2fgvi/profile.json --certificate ddc_out/e2fgvi/certificate.json \
-    -- python train.py -c configs/train_e2fgvi.json
+    --out ddc_out/e2fgvi -- python train.py -c configs/train_e2fgvi.json
 ```
 
 The answers of the study: [answers.wizard.json](loaders/e2fgvi/answers.wizard.json).
@@ -427,8 +414,7 @@ python -m treatment_identity check \
 cd /path/to/GFPGAN
 python -m treatment_identity wizard --cwd . --answers ddc_gfpgan.json \
     --contract /path/to/treatment-identity/studies/loaders/gfpgan/contract.yml \
-    --follow-config --profile ddc_out/gfpgan/profile.json \
-    --certificate ddc_out/gfpgan/certificate.json -- python gfpgan/train.py \
+    --follow-config --out ddc_out/gfpgan -- python gfpgan/train.py \
     -opt options/train_gfpgan_v1.yml
 ```
 
@@ -465,10 +451,8 @@ python -m treatment_identity check \
 cd /path/to/lama
 TORCH_HOME=/path/to/lama python -m treatment_identity wizard --cwd . --answers ddc_lama.json \
     --contract /path/to/treatment-identity/studies/loaders/lama/contract.yml \
-    --follow-config --profile ddc_out/lama/profile.json \
-    --certificate ddc_out/lama/certificate.json -- python bin/train.py \
-    -cn lama-fourier-celeba location=celeba_example \
-    location.data_root_dir=/path/to/lama/celeba-hq-dataset/ \
+    --follow-config --out ddc_out/lama -- python bin/train.py -cn lama-fourier-celeba \
+    location=celeba_example location.data_root_dir=/path/to/lama/celeba-hq-dataset/ \
     location.out_root_dir=/path/to/lama/experiments/ \
     location.tb_dir=/path/to/lama/tb_logs/ location.pretrained_models=/path/to/lama/ \
     trainer.kwargs.gpus=0 trainer.kwargs.accelerator=null \
@@ -498,8 +482,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/ProPainter
 python -m treatment_identity wizard --cwd . --answers ddc_propainter.json \
-    --follow-config --profile ddc_out/propainter/profile.json \
-    --certificate ddc_out/propainter/certificate.json -- python train.py \
+    --follow-config --out ddc_out/propainter -- python train.py \
     -c configs/train_propainter.json
 ```
 
@@ -526,8 +509,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/KAIR
 python -m treatment_identity wizard --cwd . --answers ddc_vrt.json --follow-config \
-    --profile ddc_out/vrt/profile.json --certificate ddc_out/vrt/certificate.json \
-    -- python main_train_vrt.py \
+    --out ddc_out/vrt -- python main_train_vrt.py \
     --opt options/vrt/001_train_vrt_videosr_bi_reds_6frames.json
 ```
 
@@ -563,9 +545,8 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/Bringing-Old-Films-Back-to-Life
 python -m treatment_identity wizard --cwd . --answers ddc_rtn.json \
     --contract /path/to/treatment-identity/studies/loaders/rtn/contract.yml \
-    --follow-config --profile ddc_out/rtn/profile.json \
-    --certificate ddc_out/rtn/certificate.json -- python VP_code/main_gan.py \
-    --name RNN_Swin_4 --model_name RNN_Swin_4 --epoch 20 --nodes 1 --gpus 1 \
+    --follow-config --out ddc_out/rtn -- python VP_code/main_gan.py --name RNN_Swin_4 \
+    --model_name RNN_Swin_4 --epoch 20 --nodes 1 --gpus 1 \
     --discriminator_name discriminator_v2 --which_gan hinge
 ```
 
@@ -599,9 +580,8 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/RRTN-old-film-restoration
 python -m treatment_identity wizard --cwd . --answers ddc_rrtn.json \
     --contract /path/to/treatment-identity/studies/loaders/rrtn/contract.yml \
-    --follow-config --profile ddc_out/rrtn/profile.json \
-    --certificate ddc_out/rrtn/certificate.json -- python VP_code/main_gan.py \
-    --name rrtn --num_recursion 1 --epoch 30 --gpus 1
+    --follow-config --out ddc_out/rrtn -- python VP_code/main_gan.py --name rrtn \
+    --num_recursion 1 --epoch 30 --gpus 1
 ```
 
 The answers of the study: [answers.wizard.json](loaders/rrtn/answers.wizard.json).
@@ -634,8 +614,7 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/MambaOFR
 python -m treatment_identity wizard --cwd . --answers ddc_mambaofr.json \
     --contract /path/to/treatment-identity/studies/loaders/mambaofr/contract.yml \
-    --follow-config --profile ddc_out/mambaofr/profile.json \
-    --certificate ddc_out/mambaofr/certificate.json -- python VP_code/main_gan.py \
+    --follow-config --out ddc_out/mambaofr -- python VP_code/main_gan.py \
     --name RNN_Swin_4 --model_name RNN_Swin_4 --epoch 20 --nodes 1 --gpus 1 \
     --discriminator_name discriminator_v2 --which_gan hinge
 ```
@@ -670,8 +649,7 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/MgfrOFR
 python -m treatment_identity wizard --cwd . --answers ddc_mgfrofr.json \
     --contract /path/to/treatment-identity/studies/loaders/mgfrofr/contract.yml \
-    --follow-config --profile ddc_out/mgfrofr/profile.json \
-    --certificate ddc_out/mgfrofr/certificate.json -- python train.py \
+    --follow-config --out ddc_out/mgfrofr -- python train.py \
     -opt options/train/mgfrofr_a3_full.yml
 ```
 
@@ -689,8 +667,8 @@ The answers of the study: [answers.wizard.json](loaders/mgfrofr/answers.wizard.j
 ```bash
 cd /path/to/NAFNet
 python -m treatment_identity wizard --cwd . --answers ddc_nafnet.json --follow-config \
-    --profile ddc_out/nafnet/profile.json --certificate ddc_out/nafnet/certificate.json \
-    -- python basicsr/train.py -opt options/train/REDS/NAFNet-width64.yml
+    --out ddc_out/nafnet -- python basicsr/train.py \
+    -opt options/train/REDS/NAFNet-width64.yml
 ```
 
 The answers of the study: [answers.wizard.json](loaders/nafnet/answers.wizard.json).
@@ -706,8 +684,7 @@ The answers of the study: [answers.wizard.json](loaders/nafnet/answers.wizard.js
 ```bash
 cd /path/to/Real-ESRGAN
 python -m treatment_identity wizard --cwd . --answers ddc_realesrgan.json \
-    --follow-config --profile ddc_out/realesrgan/profile.json \
-    --certificate ddc_out/realesrgan/certificate.json -- python realesrgan/train.py \
+    --follow-config --out ddc_out/realesrgan -- python realesrgan/train.py \
     -opt options/train_realesrnet_x4plus.yml
 ```
 
@@ -724,8 +701,7 @@ The answers of the study: [answers.wizard.json](loaders/realesrgan/answers.wizar
 ```bash
 cd /path/to/CodeFormer
 python -m treatment_identity wizard --cwd . --answers ddc_codeformer.json \
-    --follow-config --profile ddc_out/codeformer/profile.json \
-    --certificate ddc_out/codeformer/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/codeformer -- python basicsr/train.py \
     -opt options/VQGAN_512_ds32_nearest_stage1.yml
 ```
 
@@ -742,8 +718,7 @@ The answers of the study: [answers.wizard.json](loaders/codeformer/answers.wizar
 ```bash
 cd /path/to/Retinexformer
 python -m treatment_identity wizard --cwd . --answers ddc_retinexformer.json \
-    --follow-config --profile ddc_out/retinexformer/profile.json \
-    --certificate ddc_out/retinexformer/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/retinexformer -- python basicsr/train.py \
     --opt Options/RetinexFormer_LOL_v1.yml
 ```
 
@@ -760,8 +735,8 @@ The answers of the study: [answers.wizard.json](loaders/retinexformer/answers.wi
 ```bash
 cd /path/to/HAT
 python -m treatment_identity wizard --cwd . --answers ddc_hat.json --follow-config \
-    --profile ddc_out/hat/profile.json --certificate ddc_out/hat/certificate.json \
-    -- python hat/train.py -opt options/train/train_HAT_SRx2_from_scratch.yml
+    --out ddc_out/hat -- python hat/train.py \
+    -opt options/train/train_HAT_SRx2_from_scratch.yml
 ```
 
 The answers of the study: [answers.wizard.json](loaders/hat/answers.wizard.json).
@@ -777,9 +752,8 @@ The answers of the study: [answers.wizard.json](loaders/hat/answers.wizard.json)
 ```bash
 cd /path/to/EDSR-PyTorch/src
 python -m treatment_identity wizard --cwd . --answers ddc_edsr.json --follow-config \
-    --profile ddc_out/edsr/profile.json --certificate ddc_out/edsr/certificate.json \
-    -- python main.py --model EDSR --scale 2 --patch_size 96 --save edsr_baseline_x2 \
-    --reset --dir_data ../dataset
+    --out ddc_out/edsr -- python main.py --model EDSR --scale 2 --patch_size 96 \
+    --save edsr_baseline_x2 --reset --dir_data ../dataset
 ```
 
 The answers of the study: [answers.wizard.json](loaders/edsr/answers.wizard.json).
@@ -795,10 +769,8 @@ The answers of the study: [answers.wizard.json](loaders/edsr/answers.wizard.json
 ```bash
 cd /path/to/EDSR-PyTorch/src
 python -m treatment_identity wizard --cwd . --answers ddc_edsr_img.json --follow-config \
-    --profile ddc_out/edsr_img/profile.json \
-    --certificate ddc_out/edsr_img/certificate.json -- python main.py --model EDSR \
-    --scale 2 --patch_size 96 --save edsr_baseline_x2 --reset --dir_data ../dataset \
-    --ext img
+    --out ddc_out/edsr_img -- python main.py --model EDSR --scale 2 --patch_size 96 \
+    --save edsr_baseline_x2 --reset --dir_data ../dataset --ext img
 ```
 
 The answers of the study: [answers.wizard.json](loaders/edsr_img/answers.wizard.json).
@@ -814,9 +786,8 @@ The answers of the study: [answers.wizard.json](loaders/edsr_img/answers.wizard.
 ```bash
 cd /path/to/MIMO-UNet
 python -m treatment_identity wizard --cwd . --answers ddc_mimounet.json --follow-config \
-    --profile ddc_out/mimounet/profile.json \
-    --certificate ddc_out/mimounet/certificate.json -- python main.py \
-    --model_name MIMO-UNet --mode train --data_dir dataset/GOPRO
+    --out ddc_out/mimounet -- python main.py --model_name MIMO-UNet --mode train \
+    --data_dir dataset/GOPRO
 ```
 
 The answers of the study: [answers.wizard.json](loaders/mimounet/answers.wizard.json).
@@ -832,10 +803,9 @@ The answers of the study: [answers.wizard.json](loaders/mimounet/answers.wizard.
 ```bash
 cd /path/to/SRCNN-pytorch
 python -m treatment_identity wizard --cwd . --answers ddc_srcnn.json --follow-config \
-    --profile ddc_out/srcnn/profile.json --certificate ddc_out/srcnn/certificate.json \
-    -- python train.py --train-file data/91-image_x3.h5 --eval-file data/Set5_x3.h5 \
-    --outputs-dir outputs --scale 3 --lr 1e-4 --batch-size 16 --num-epochs 400 \
-    --num-workers 8 --seed 123
+    --out ddc_out/srcnn -- python train.py --train-file data/91-image_x3.h5 \
+    --eval-file data/Set5_x3.h5 --outputs-dir outputs --scale 3 --lr 1e-4 \
+    --batch-size 16 --num-epochs 400 --num-workers 8 --seed 123
 ```
 
 The answers of the study: [answers.wizard.json](loaders/srcnn/answers.wizard.json).

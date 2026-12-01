@@ -34,8 +34,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/Restormer
 python -m treatment_identity wizard --cwd . --answers ddc_restormer.json --follow-config \
-    --profile ddc_out/restormer/profile.json \
-    --certificate ddc_out/restormer/certificate.json -- python basicsr/train.py \
+    --out ddc_out/restormer -- python basicsr/train.py \
     -opt Deraining/Options/Deraining_Restormer.yml
 ```
 

@@ -24,8 +24,7 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/Retinexformer
 python -m treatment_identity wizard --cwd . --answers ddc_retinexformer.json \
-    --follow-config --profile ddc_out/retinexformer/profile.json \
-    --certificate ddc_out/retinexformer/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/retinexformer -- python basicsr/train.py \
     --opt Options/RetinexFormer_LOL_v1.yml
 ```
 

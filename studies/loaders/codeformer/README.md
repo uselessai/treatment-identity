@@ -22,8 +22,7 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/CodeFormer
 python -m treatment_identity wizard --cwd . --answers ddc_codeformer.json \
-    --follow-config --profile ddc_out/codeformer/profile.json \
-    --certificate ddc_out/codeformer/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/codeformer -- python basicsr/train.py \
     -opt options/VQGAN_512_ds32_nearest_stage1.yml
 ```
 

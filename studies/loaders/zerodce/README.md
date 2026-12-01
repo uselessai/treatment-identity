@@ -26,8 +26,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/Zero-DCE/Zero-DCE_code
 python -m treatment_identity wizard --cwd . --answers ddc_zerodce.json --follow-config \
-    --profile ddc_out/zerodce/profile.json \
-    --certificate ddc_out/zerodce/certificate.json -- python lowlight_train.py \
+    --out ddc_out/zerodce -- python lowlight_train.py \
     --lowlight_images_path data/train_data/
 ```
 

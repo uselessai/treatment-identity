@@ -36,8 +36,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/KAIR
 python -m treatment_identity wizard --cwd . --answers ddc_vrt.json --follow-config \
-    --profile ddc_out/vrt/profile.json --certificate ddc_out/vrt/certificate.json \
-    -- python main_train_vrt.py \
+    --out ddc_out/vrt -- python main_train_vrt.py \
     --opt options/vrt/001_train_vrt_videosr_bi_reds_6frames.json
 ```
 

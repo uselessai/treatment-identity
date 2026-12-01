@@ -15,7 +15,7 @@
 | see the wizard on every project of the article: the call, what had to be answered, what it printed and wrote | [`studies/wizard/README.md`](studies/wizard/README.md) |
 | see each architecture of the article: its contract, its results and reports, its commands | [`studies/loaders/`](studies/loaders/README.md), and the tables of the studies in [`studies/data_1.14.0/`](studies/data_1.14.0/README.md) |
 
-> **Release 1.17.0 (2026-12-01).** A command line: `python -m treatment_identity
+> **1.17.0, in preparation on this branch (not yet a release; the latest release is 1.16.0).** A command line: `python -m treatment_identity
 > <command>` (or `treatment-identity <command>` once installed) with `profile`,
 > `check`, `wizard`, `report` and `selftest`, each with `--help` and examples;
 > `check` exits with status 1 when a requirement is contradicted, for CI jobs.
@@ -107,7 +107,8 @@ runs on a CPU and trains nothing. Install it in the environment where the
 project you want to check already runs, since DDC builds that project's loader:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.0"
+pip install "git+https://github.com/uselessai/treatment-identity.git"          # this branch (1.17.0, in preparation)
+# the latest release instead: ...treatment-identity.git@v1.16.0
 treatment-identity-selftest        # should end with "SELF-TEST PASSED"
 ```
 
@@ -173,8 +174,7 @@ to the loader, building the model, the trainer and whatever else comes first.
 ### The wizard
 
 ```bash
-python -m treatment_identity.wizard --cwd /path/to/project --answers ddc.json \
-    --profile profile.json --certificate certificate.json \
+python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json --out ddc_out \
     -- python train.py -opt options/train.yml
 ```
 

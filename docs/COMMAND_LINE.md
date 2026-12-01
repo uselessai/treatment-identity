@@ -45,8 +45,7 @@ echo $?
 # 5. with no adapter: the project's own training command
 cd examples/toy_project && python make_data.py && cd ../..
 python -m treatment_identity wizard --cwd examples/toy_project --answers ddc_out/answers.json \
-    --contract examples/contract_wizard.yml --follow-config \
-    --profile ddc_out/wizard/profile.json --certificate ddc_out/wizard/certificate.json \
+    --contract examples/contract_wizard.yml --follow-config --out ddc_out/wizard \
     -- python train.py -opt options.yml
 ```
 
@@ -85,8 +84,7 @@ EOF
 python -m treatment_identity check --adapter my_adapter.py:MyAdapter --contract contract.yml --out ddc_out
 
 # or with no adapter, through your training command
-python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json \
-    --profile ddc_out/profile.json --certificate ddc_out/certificate.json \
+python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json --out ddc_out \
     -- python train.py -opt options/train.yml
 ```
 
@@ -245,9 +243,9 @@ writes <out>/<name>.json, <name>.md, <name>.checks.csv and <name>.trace.md
 ### `wizard --help`
 
 ```
-usage: python -m treatment_identity wizard [-h] --cwd CWD [--answers ANSWERS] [--profile PROFILE]
-                                           [--contract CONTRACT] [--certificate CERTIFICATE]
-                                           [--follow-config]
+usage: python -m treatment_identity wizard [-h] --cwd CWD [--answers ANSWERS] [--out OUT]
+                                           [--profile PROFILE] [--contract CONTRACT]
+                                           [--certificate CERTIFICATE] [--follow-config]
                                            ...
 
 Connect DDC to a loader without writing an adapter.
@@ -275,31 +273,37 @@ options:
   --cwd CWD             the project's folder (where you run its training)
   --answers ANSWERS     file where the answers are kept, so that the next run asks nothing
                         (default: ddc_wizard.json)
-  --profile PROFILE     write the loader profile here (and its report next to it)
+  --out OUT             folder for everything DDC writes: profile.json (what the loader delivers)
+                        and certificate.json (a verdict for every requirement), each with its
+                        report (.md) and what DDC did, step by step (.trace.md)
+  --profile PROFILE     write the loader profile to this file instead (and its report next to it)
   --contract CONTRACT   requirements to add to, or replace, those the configuration states
   --certificate CERTIFICATE
-                        write a certificate: the profile, and a verdict for every requirement
+                        write the certificate to this file instead: the profile, and a verdict for
+                        every requirement
   --follow-config       change each value the configuration states for the loader, and check that
                         the delivery follows it
 
 after the options, -- and the training command exactly as you run it in the project's folder.
 
 examples:
-  # the profile, and the requirements the configuration states
-  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json \
-      --profile out/profile.json --certificate out/certificate.json \
+  # everything into one folder: profile.json and certificate.json (the requirements
+  # the configuration states, judged), each with its report (.md) and its trace
+  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json --out ddc_out \
       -- python train.py -opt options/train.yml
 
   # with a contract for what the configuration does not state, and checking that
   # the delivery follows each configured value when it is changed
-  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json \
-      --contract contract.yml --follow-config \
-      --profile out/profile.json --certificate out/certificate.json \
-      -- python train.py -opt options/train.yml
+  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json --out ddc_out \
+      --contract contract.yml --follow-config -- python train.py -opt options/train.yml
 
   # a project configured on the command line
   python -m treatment_identity wizard --cwd /path/to/Zero-DCE_code --answers zerodce.json \
-      --profile out/zerodce.json -- python lowlight_train.py --lowlight_images_path data/train_data/
+      --out ddc_out -- python lowlight_train.py --lowlight_images_path data/train_data/
+
+  # only the profile, to a file of your choice (--profile and --certificate name each file)
+  python -m treatment_identity wizard --cwd /path/to/project --profile profile.json \
+      -- python train.py
 
 questions: what the wizard cannot read it asks in the terminal (Enter accepts its proposal);
 without a terminal it stops with exit status 2 and prints the question: add the answer to

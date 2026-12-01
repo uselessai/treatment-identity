@@ -49,10 +49,8 @@ python -m treatment_identity check \
 cd /path/to/lama
 TORCH_HOME=/path/to/lama python -m treatment_identity wizard --cwd . --answers ddc_lama.json \
     --contract /path/to/treatment-identity/studies/loaders/lama/contract.yml \
-    --follow-config --profile ddc_out/lama/profile.json \
-    --certificate ddc_out/lama/certificate.json -- python bin/train.py \
-    -cn lama-fourier-celeba location=celeba_example \
-    location.data_root_dir=/path/to/lama/celeba-hq-dataset/ \
+    --follow-config --out ddc_out/lama -- python bin/train.py -cn lama-fourier-celeba \
+    location=celeba_example location.data_root_dir=/path/to/lama/celeba-hq-dataset/ \
     location.out_root_dir=/path/to/lama/experiments/ \
     location.tb_dir=/path/to/lama/tb_logs/ location.pretrained_models=/path/to/lama/ \
     trainer.kwargs.gpus=0 trainer.kwargs.accelerator=null \

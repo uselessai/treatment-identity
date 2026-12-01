@@ -53,8 +53,7 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/MambaOFR
 python -m treatment_identity wizard --cwd . --answers ddc_mambaofr.json \
     --contract /path/to/treatment-identity/studies/loaders/mambaofr/contract.yml \
-    --follow-config --profile ddc_out/mambaofr/profile.json \
-    --certificate ddc_out/mambaofr/certificate.json -- python VP_code/main_gan.py \
+    --follow-config --out ddc_out/mambaofr -- python VP_code/main_gan.py \
     --name RNN_Swin_4 --model_name RNN_Swin_4 --epoch 20 --nodes 1 --gpus 1 \
     --discriminator_name discriminator_v2 --which_gan hinge
 ```

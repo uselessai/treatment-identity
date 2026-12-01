@@ -50,8 +50,7 @@ python -m treatment_identity check \
 cd /path/to/KAIR
 python -m treatment_identity wizard --cwd . --answers ddc_kair_blindsr.json \
     --contract /path/to/treatment-identity/studies/loaders/kair_blindsr/contract.yml \
-    --follow-config --profile ddc_out/kair_blindsr/profile.json \
-    --certificate ddc_out/kair_blindsr/certificate.json -- python main_train_psnr.py \
+    --follow-config --out ddc_out/kair_blindsr -- python main_train_psnr.py \
     --opt options/train_bsrgan_x4_psnr.json
 ```
 

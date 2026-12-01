@@ -204,6 +204,28 @@ class RelativeFileTests(unittest.TestCase):
         self.assertTrue((start / "out").is_dir())                     # made for the answers file
         self.assertIsNone(args.contract)
 
+    def test_one_output_folder(self):
+        # --out names one folder for the profile and the certificate; a file
+        # named on its own still wins
+        import argparse
+        start = Path(tempfile.mkdtemp())
+        here = Path.cwd()
+        os.chdir(start)
+        try:
+            args = argparse.Namespace(answers=Path("a.json"), out=Path("ddc_out"), profile=None,
+                                      contract=None, certificate=None)
+            wizard._resolve_files(args)
+            mine = argparse.Namespace(answers=Path("a.json"), out=Path("ddc_out"), profile=Path("p.json"),
+                                      contract=None, certificate=None)
+            wizard._resolve_files(mine)
+        finally:
+            os.chdir(here)
+        self.assertEqual(args.profile, start.resolve() / "ddc_out" / "profile.json")
+        self.assertEqual(args.certificate, start.resolve() / "ddc_out" / "certificate.json")
+        self.assertTrue((start / "ddc_out").is_dir())
+        self.assertEqual(mine.profile, start.resolve() / "p.json")
+        self.assertEqual(mine.certificate, start.resolve() / "ddc_out" / "certificate.json")
+
 
 class KeyTests(unittest.TestCase):
     def _keys(self, item):

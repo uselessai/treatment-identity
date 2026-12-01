@@ -49,8 +49,7 @@ python -m treatment_identity check \
 cd /path/to/GFPGAN
 python -m treatment_identity wizard --cwd . --answers ddc_gfpgan.json \
     --contract /path/to/treatment-identity/studies/loaders/gfpgan/contract.yml \
-    --follow-config --profile ddc_out/gfpgan/profile.json \
-    --certificate ddc_out/gfpgan/certificate.json -- python gfpgan/train.py \
+    --follow-config --out ddc_out/gfpgan -- python gfpgan/train.py \
     -opt options/train_gfpgan_v1.yml
 ```
 

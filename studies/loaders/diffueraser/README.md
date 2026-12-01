@@ -33,9 +33,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/DiffuEraser
 python -m treatment_identity wizard --cwd . --answers ddc_diffueraser.json \
-    --follow-config --profile ddc_out/diffueraser/profile.json \
-    --certificate ddc_out/diffueraser/certificate.json -- python \
-    train_DiffuEraser_stage1.py \
+    --follow-config --out ddc_out/diffueraser -- python train_DiffuEraser_stage1.py \
     --base_model_name_or_path=../weights/stable-diffusion-v1-5 \
     --brushnet_model_name_or_path=../weights/diffuEraser/brushnet \
     --vae_path=../weights/sd-vae-ft-mse --train_data_dir=data/train \

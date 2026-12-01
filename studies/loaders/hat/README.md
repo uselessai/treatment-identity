@@ -24,8 +24,8 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/HAT
 python -m treatment_identity wizard --cwd . --answers ddc_hat.json --follow-config \
-    --profile ddc_out/hat/profile.json --certificate ddc_out/hat/certificate.json \
-    -- python hat/train.py -opt options/train/train_HAT_SRx2_from_scratch.yml
+    --out ddc_out/hat -- python hat/train.py \
+    -opt options/train/train_HAT_SRx2_from_scratch.yml
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

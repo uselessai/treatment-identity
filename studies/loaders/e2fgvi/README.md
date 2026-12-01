@@ -26,8 +26,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/E2FGVI
 python -m treatment_identity wizard --cwd . --answers ddc_e2fgvi.json --follow-config \
-    --profile ddc_out/e2fgvi/profile.json --certificate ddc_out/e2fgvi/certificate.json \
-    -- python train.py -c configs/train_e2fgvi.json
+    --out ddc_out/e2fgvi -- python train.py -c configs/train_e2fgvi.json
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

@@ -24,8 +24,7 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/Real-ESRGAN
 python -m treatment_identity wizard --cwd . --answers ddc_realesrgan.json \
-    --follow-config --profile ddc_out/realesrgan/profile.json \
-    --certificate ddc_out/realesrgan/certificate.json -- python realesrgan/train.py \
+    --follow-config --out ddc_out/realesrgan -- python realesrgan/train.py \
     -opt options/train_realesrnet_x4plus.yml
 ```
 

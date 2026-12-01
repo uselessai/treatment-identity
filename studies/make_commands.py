@@ -193,7 +193,7 @@ def commands_section(key: str, runs: dict, base: Path) -> list[str]:
         k = (f" --contract /path/to/treatment-identity/studies/loaders/{key}/contract.yml"
              if contract.exists() else "")
         wiz = (f"python -m treatment_identity wizard --cwd . --answers ddc_{key}.json{k} --follow-config "
-               f"--profile ddc_out/{key}/profile.json --certificate ddc_out/{key}/certificate.json -- {r['command']}")
+               f"--out ddc_out/{key} -- {r['command']}")
         notes = [f"environment: `{r['python']}`"]
         if r["extra"]:
             notes.append("plus packages that environment lacked (see `studies/wizard/run_trials.sh`)")

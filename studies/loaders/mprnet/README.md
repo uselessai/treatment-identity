@@ -32,8 +32,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/MPRNet/Denoising
 python -m treatment_identity wizard --cwd . --answers ddc_mprnet.json --follow-config \
-    --profile ddc_out/mprnet/profile.json --certificate ddc_out/mprnet/certificate.json \
-    -- python train.py
+    --out ddc_out/mprnet -- python train.py
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

@@ -51,7 +51,7 @@ four answers each; 14 needed no answer about the loader.
 ```bash
 python -m treatment_identity.wizard --cwd /path/to/your/project \
     --answers ddc_answers.json \
-    --profile out/profile.json --certificate out/certificate.json \
+    --out ddc_out \
     --follow-config \
     -- python train.py -opt options/train.yml       # your training command, as you run it
 ```

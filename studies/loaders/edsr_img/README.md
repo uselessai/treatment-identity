@@ -23,10 +23,8 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/EDSR-PyTorch/src
 python -m treatment_identity wizard --cwd . --answers ddc_edsr_img.json --follow-config \
-    --profile ddc_out/edsr_img/profile.json \
-    --certificate ddc_out/edsr_img/certificate.json -- python main.py --model EDSR \
-    --scale 2 --patch_size 96 --save edsr_baseline_x2 --reset --dir_data ../dataset \
-    --ext img
+    --out ddc_out/edsr_img -- python main.py --model EDSR --scale 2 --patch_size 96 \
+    --save edsr_baseline_x2 --reset --dir_data ../dataset --ext img
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

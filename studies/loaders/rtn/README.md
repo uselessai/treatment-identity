@@ -53,9 +53,8 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/Bringing-Old-Films-Back-to-Life
 python -m treatment_identity wizard --cwd . --answers ddc_rtn.json \
     --contract /path/to/treatment-identity/studies/loaders/rtn/contract.yml \
-    --follow-config --profile ddc_out/rtn/profile.json \
-    --certificate ddc_out/rtn/certificate.json -- python VP_code/main_gan.py \
-    --name RNN_Swin_4 --model_name RNN_Swin_4 --epoch 20 --nodes 1 --gpus 1 \
+    --follow-config --out ddc_out/rtn -- python VP_code/main_gan.py --name RNN_Swin_4 \
+    --model_name RNN_Swin_4 --epoch 20 --nodes 1 --gpus 1 \
     --discriminator_name discriminator_v2 --which_gan hinge
 ```
 

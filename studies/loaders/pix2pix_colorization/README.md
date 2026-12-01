@@ -27,8 +27,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/pytorch-CycleGAN-and-pix2pix
 python -m treatment_identity wizard --cwd . --answers ddc_pix2pix_colorization.json \
-    --follow-config --profile ddc_out/pix2pix_colorization/profile.json \
-    --certificate ddc_out/pix2pix_colorization/certificate.json -- python train.py \
+    --follow-config --out ddc_out/pix2pix_colorization -- python train.py \
     --dataroot ./datasets/colorization --name color_pix2pix --model colorization
 ```
 

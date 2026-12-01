@@ -16,9 +16,8 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/MIMO-UNet
 python -m treatment_identity wizard --cwd . --answers ddc_mimounet.json --follow-config \
-    --profile ddc_out/mimounet/profile.json \
-    --certificate ddc_out/mimounet/certificate.json -- python main.py \
-    --model_name MIMO-UNet --mode train --data_dir dataset/GOPRO
+    --out ddc_out/mimounet -- python main.py --model_name MIMO-UNet --mode train \
+    --data_dir dataset/GOPRO
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

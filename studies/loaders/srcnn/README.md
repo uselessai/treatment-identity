@@ -16,10 +16,9 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/SRCNN-pytorch
 python -m treatment_identity wizard --cwd . --answers ddc_srcnn.json --follow-config \
-    --profile ddc_out/srcnn/profile.json --certificate ddc_out/srcnn/certificate.json \
-    -- python train.py --train-file data/91-image_x3.h5 --eval-file data/Set5_x3.h5 \
-    --outputs-dir outputs --scale 3 --lr 1e-4 --batch-size 16 --num-epochs 400 \
-    --num-workers 8 --seed 123
+    --out ddc_out/srcnn -- python train.py --train-file data/91-image_x3.h5 \
+    --eval-file data/Set5_x3.h5 --outputs-dir outputs --scale 3 --lr 1e-4 \
+    --batch-size 16 --num-epochs 400 --num-workers 8 --seed 123
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

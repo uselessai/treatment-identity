@@ -23,8 +23,8 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/zDART/repo
 python -m treatment_identity wizard --cwd . --answers ddc_dart.json --follow-config \
-    --profile ddc_out/dart/profile.json --certificate ddc_out/dart/certificate.json \
-    -- python scripts/train.py +trainer.num_sanity_val_steps=0 '~logger'
+    --out ddc_out/dart -- python scripts/train.py +trainer.num_sanity_val_steps=0 \
+    '~logger'
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

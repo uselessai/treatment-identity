@@ -44,8 +44,7 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/MgfrOFR
 python -m treatment_identity wizard --cwd . --answers ddc_mgfrofr.json \
     --contract /path/to/treatment-identity/studies/loaders/mgfrofr/contract.yml \
-    --follow-config --profile ddc_out/mgfrofr/profile.json \
-    --certificate ddc_out/mgfrofr/certificate.json -- python train.py \
+    --follow-config --out ddc_out/mgfrofr -- python train.py \
     -opt options/train/mgfrofr_a3_full.yml
 ```
 

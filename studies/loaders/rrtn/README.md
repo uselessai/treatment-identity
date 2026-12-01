@@ -53,9 +53,8 @@ python -m treatment_identity check --adapter studies/old_film/vp_code.py:VPCodeA
 cd /path/to/RRTN-old-film-restoration
 python -m treatment_identity wizard --cwd . --answers ddc_rrtn.json \
     --contract /path/to/treatment-identity/studies/loaders/rrtn/contract.yml \
-    --follow-config --profile ddc_out/rrtn/profile.json \
-    --certificate ddc_out/rrtn/certificate.json -- python VP_code/main_gan.py \
-    --name rrtn --num_recursion 1 --epoch 30 --gpus 1
+    --follow-config --out ddc_out/rrtn -- python VP_code/main_gan.py --name rrtn \
+    --num_recursion 1 --epoch 30 --gpus 1
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).

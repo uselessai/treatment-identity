@@ -36,8 +36,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/BasicSR
 python -m treatment_identity wizard --cwd . --answers ddc_basicsr_reds.json \
-    --follow-config --profile ddc_out/basicsr_reds/profile.json \
-    --certificate ddc_out/basicsr_reds/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/basicsr_reds -- python basicsr/train.py \
     -opt options/train/BasicVSR/train_BasicVSR_REDS.yml
 ```
 

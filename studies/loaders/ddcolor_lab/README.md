@@ -34,8 +34,7 @@ python -m treatment_identity profile \
 ```bash
 cd /path/to/DDColor
 python -m treatment_identity wizard --cwd . --answers ddc_ddcolor_lab.json \
-    --follow-config --profile ddc_out/ddcolor_lab/profile.json \
-    --certificate ddc_out/ddcolor_lab/certificate.json -- python basicsr/train.py \
+    --follow-config --out ddc_out/ddcolor_lab -- python basicsr/train.py \
     -opt options/train/train_ddcolor.yml
 ```
 

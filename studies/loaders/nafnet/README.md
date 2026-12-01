@@ -25,8 +25,8 @@ No contract was written for this loader: DDC described what it delivers (the pro
 ```bash
 cd /path/to/NAFNet
 python -m treatment_identity wizard --cwd . --answers ddc_nafnet.json --follow-config \
-    --profile ddc_out/nafnet/profile.json --certificate ddc_out/nafnet/certificate.json \
-    -- python basicsr/train.py -opt options/train/REDS/NAFNet-width64.yml
+    --out ddc_out/nafnet -- python basicsr/train.py \
+    -opt options/train/REDS/NAFNet-width64.yml
 ```
 
 The answers of the study: [answers.wizard.json](answers.wizard.json).
