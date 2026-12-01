@@ -2,7 +2,7 @@
   "pipeline": "toy_project.ClipDataset [original]",
   "expected_treatment": "contract.yml, and distinct colour channels",
   "schema": "treatment-certificate/1.3",
-  "created_utc": "2026-12-01T17:04:33.337702+00:00",
+  "created_utc": "2026-12-01T17:23:18.377785+00:00",
   "repository": null,
   "commit": null,
   "working_tree_dirty": null,
@@ -35,7 +35,7 @@
       "scipy": "1.14.1",
       "Pillow": "9.5.0",
       "scikit-image": "0.24.0",
-      "treatment-identity": "1.17.1 (git e405d82ceb43)"
+      "treatment-identity": "1.17.1 (git a100c087e6c6)"
     }
   },
   "gates": [

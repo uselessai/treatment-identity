@@ -11,7 +11,20 @@ Every declared requirement was met. 5 checks: 5 PASS.
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.1
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+
+### Can it be repeated?
+
+DDC makes its own pictures the same way every time and, before each measurement, fixes the random generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random generator: the same seed gives the same sequence of random choices), here 0. On the same code, a run gives the same result.
+
+**Same items twice:** DDC asked for the same items twice with the same seed and got exactly the same data.
+
+A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed. Another run that gives the same fingerprints delivered the same data.
+
+| Name in the record | Value | What it is |
+|---|---|---|
+| `window.digest` | `53e28fd620e3c72e` | fingerprint of everything delivered in the items asked for to read the frame window |
+
 
 ## Verdicts
 
@@ -31,6 +44,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Ground truth size ÷ input size</summary>
 
+Name in the record and in the CSV: `requirement:scale`.
+
 1. **Requirement:** `2` — from `options/train/train_HAT_SRx2_from_scratch.yml: scale`
 2. **What DDC did, and how it decided:** The height of the delivered ground truth divided by the height of the delivered input.
 3. **What DDC observed:** `2.0`
@@ -48,6 +63,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Where the degraded input comes from</summary>
+
+Name in the record and in the CSV: `requirement:input`.
 
 1. **Requirement:** `stored` — from `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.dataroot_lq`
 2. **What DDC did, and how it decided:** DDC stores a checkerboard as the degraded input and a flat grey as the ground truth, and asks for 8 items: 'stored' if the checkerboard arrives in all 8 (the input is read from disk), 'made' if in none (the input is made from the ground truth).
@@ -67,6 +84,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Pictures turned</summary>
 
+Name in the record and in the CSV: `requirement:rotation`.
+
 1. **Requirement:** `allowed` — from `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot`
 2. **What DDC did, and how it decided:** DDC stores pictures of bars, asks for items and looks at whether the bars arrive at an angle: 'none' requires that no item arrives turned, 'present' that at least one does, 'allowed' accepts either.
 3. **What DDC observed:** `3 of 5 probes rotated`
@@ -84,6 +103,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Follows a change of the configuration: ground truth size ÷ input size</summary>
+
+Name in the record and in the CSV: `follows:scale`.
 
 1. **Requirement:** none declared
 2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
@@ -107,6 +128,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Follows a change of the configuration: pictures turned</summary>
+
+Name in the record and in the CSV: `follows:rotation`.
 
 1. **Requirement:** none declared
 2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
@@ -200,34 +223,36 @@ DDC asked for 12 items and noted, in each one, which functions ran and in what o
 
 ### True/false settings switched (wizard)
 
-The wizard switched, one at a time, each true/false setting of the loader's part of the configuration, and looked at whether what is delivered changes. Before switching anything it checked that the loader delivers exactly the same thing twice with the same seed, so a change below is caused by the switch.
+The wizard switched, one at a time, each true/false setting of the loader's part of the configuration, and looked at whether what is delivered changes. Before switching anything it checked that the loader delivers exactly the same thing twice with the same seed, so a change below is caused by the switch. A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed.
 
 | Setting | Switched | Effect | What changed |
 |---|---|---|---|
-| `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_hflip` | True → False | changes the delivery | pictures turned (of 5): 3 → 2; the delivered images change |
+| `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_hflip` | True → False | changes the delivery | pictures turned (of 5): 3 → 2; the delivered images change (fingerprint `53e28fd620e3c72e` → `3800e1696083fa0a`) |
 | `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_shuffle` | — | not switched |  |
 
 ### How the profile was taken
 
-|  |  |
-|---|---|
-| random seed DDC fixed | 0 |
-| frames per item DDC asked for | 5 |
-| items asked for, to read the frame window | 8 |
-| items asked for, to record the operations | 12 |
-| items asked for, to see where the input comes from | 8 |
-| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
-| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+|  | Value | Name in the record |
+|---|---|---|
+| random seed DDC fixed | 0 | `probe.seed` |
+| frames per item DDC asked for | 5 | `probe.requested_frames` |
+| items asked for, to read the frame window | 8 | `probe.window_draws` |
+| items asked for, to record the operations | 12 | `probe.operator_draws` |
+| items asked for, to see where the input comes from | 8 | `probe.input_source_draws` |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature | `probe.stream_fixture` |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] | `probe.content_sources` |
 
 ## About this record
 
-|  |  |
-|---|---|
-| requirements judged | the requirements of the project's configuration |
-| written on (UTC) | 2026-11-03T15:44:10.215729+00:00 |
-| record format | treatment-certificate/1.3 |
+|  | Value | What it is |
+|---|---|---|
+| Requirements judged | the requirements of the project's configuration | where the requirements come from |
+| Written on | 2026-11-03T15:44:10.215729+00:00 | date and time of the run, in universal time (UTC) |
+| Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |
 
 ## The computer it ran on
+
+The versions of Python and of the packages that read the pictures. A computer with other versions may read some pictures differently.
 
 |  |  |
 |---|---|

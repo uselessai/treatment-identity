@@ -11,7 +11,18 @@ Nothing was contradicted, but at least one check had no requirement to compare w
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.1
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+
+### Can it be repeated?
+
+DDC makes its own pictures the same way every time and, before each measurement, fixes the random generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random generator: the same seed gives the same sequence of random choices), here 0. On the same code, a run gives the same result.
+
+A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed. Another run that gives the same fingerprints delivered the same data.
+
+| Name in the record | Value | What it is |
+|---|---|---|
+| `window.digest` | `cd5440ffcc4cfa50` | fingerprint of everything delivered in the items asked for to read the frame window |
+
 
 ## Verdicts
 
@@ -29,6 +40,8 @@ One row per check. *Required by* is the file (and the key in it) that states the
 Open one to follow it from the requirement to the verdict: where the requirement comes from, what DDC did, what it saw, and the values it recorded.
 
 <details><summary>✅ PASS · The frame window moves (a different clip each time)</summary>
+
+Name in the record and in the CSV: `temporal_window`.
 
 1. **Requirement:** `consecutive frames, in a window that moves between draws` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: each item must hold the requested number of consecutive frames, and the window must move between draws.
@@ -131,6 +144,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>⚠️ UNDECL · Operations applied to the ground truth</summary>
 
+Name in the record and in the CSV: `target_transforms`.
+
 1. **Requirement:** `0` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** The named transformation of the ground truth is recorded while items are drawn: calls per delivered frame must equal the declared count.
 3. **What DDC observed:** see the evidence
@@ -152,6 +167,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Range of the delivered values</summary>
+
+Name in the record and in the CSV: `value_range`.
 
 1. **Requirement:** `{"lq": {"range": [-1.0, 1.0], "extrema required": false}, "gt": {"range": [-1.0, 1.0], "extrema required": false}}` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Content-signature fixture (every crop holds pure 0 and 255 pixels): delivered values within the declared bounds and, when required, the 0/255 anchors arriving at those bounds.
@@ -200,6 +217,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Colour channels keep their content</summary>
+
+Name in the record and in the CSV: `channel_content`.
 
 1. **Requirement:** `{"lq": {"channels": 3, "distinct": false}, "gt": {"channels": 3, "distinct": false}}` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Content-signature fixture (a different pattern in each channel): channel count as declared and, when required, every pair of channels still different.
@@ -335,28 +354,30 @@ Order seen: `CropStep → ArtifactsDistortStep → XAxisMotionStep → YAxisMoti
 
 ### How the profile was taken
 
-|  |  |
-|---|---|
-| random seed DDC fixed | 0 |
-| frames per item DDC asked for | 5 |
-| items asked for, to read the frame window | 8 |
-| items asked for, to record the operations | 12 |
-| items asked for, to see where the input comes from | 8 |
-| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
-| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+|  | Value | Name in the record |
+|---|---|---|
+| random seed DDC fixed | 0 | `probe.seed` |
+| frames per item DDC asked for | 5 | `probe.requested_frames` |
+| items asked for, to read the frame window | 8 | `probe.window_draws` |
+| items asked for, to record the operations | 12 | `probe.operator_draws` |
+| items asked for, to see where the input comes from | 8 | `probe.input_source_draws` |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature | `probe.stream_fixture` |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] | `probe.content_sources` |
 
 ## About this record
 
-|  |  |
-|---|---|
-| requirements judged | DART training loader under configs/train.yaml: windows of frames sampled over the clip, values in [-1, 1], grey content in three channels; target transformation unspecified in the inspected documents |
-| written on (UTC) | 2026-11-03T14:32:36.758740+00:00 |
-| project | /home/laura/02ImproveData/zDART/repo |
-| project version (git commit) | e17b95cee2c27ded7642f8f158baaab0e8a00e8c |
-| project had uncommitted changes | false |
-| record format | treatment-certificate/1.3 |
+|  | Value | What it is |
+|---|---|---|
+| Requirements judged | DART training loader under configs/train.yaml: windows of frames sampled over the clip, values in [-1, 1], grey content in three channels; target transformation unspecified in the inspected documents | where the requirements come from |
+| Written on | 2026-11-03T14:32:36.758740+00:00 | date and time of the run, in universal time (UTC) |
+| Project | /home/laura/02ImproveData/zDART/repo | the folder or repository of the project checked |
+| Project version | e17b95cee2c27ded7642f8f158baaab0e8a00e8c | git commit of the project: the exact version of its code |
+| Project changed locally | false | true if the project's code had changes not saved in git |
+| Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |
 
 ## The computer it ran on
+
+The versions of Python and of the packages that read the pictures. A computer with other versions may read some pictures differently.
 
 |  |  |
 |---|---|

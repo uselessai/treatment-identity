@@ -17,7 +17,25 @@ What does not agree:
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.1
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+
+### Can it be repeated?
+
+DDC makes its own pictures the same way every time and, before each measurement, fixes the random generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random generator: the same seed gives the same sequence of random choices), here 0. On the same code, a run gives the same result.
+
+**Random generators DDC could not fix:** albumentations (library-internal RNG, outside random/numpy/torch seeds). What depends on them may change from one run to another; run again to confirm a verdict that depends on chance.
+
+A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed. Another run that gives the same fingerprints delivered the same data.
+
+| Name in the record | Value | What it is |
+|---|---|---|
+| `training_seed` | 0 | seed of the training run, as the loader received it |
+| `render_seed` | 1234 | seed with which the degradations were made |
+| `data_order_seed` | not exposed: this loader draws sample order from the global RNG via the framework sampler | seed of the order in which items are drawn |
+| `gt_stream_sha256` | `04282962e6f81aaa…` | fingerprint of every ground-truth value delivered |
+| `lq_stream_sha256` | `6b40aa7a008efea0…` | fingerprint of every input value delivered |
+| `window.digest` | `c4818c618bda1bb0` | fingerprint of everything delivered in the items asked for to read the frame window |
+
 
 ## Verdicts
 
@@ -41,6 +59,8 @@ One row per check. *Required by* is the file (and the key in it) that states the
 Open one to follow it from the requirement to the verdict: where the requirement comes from, what DDC did, what it saw, and the values it recorded.
 
 <details><summary>⚠️ UNDECL · Where the degraded input comes from</summary>
+
+Name in the record and in the CSV: `precomputed_input`.
 
 1. **Requirement:** none declared — from `no explicit applicability contract supplied`
 2. **What DDC did, and how it decided:** Checkerboard input and flat grey ground truth; the generator that would build an input is replaced by one that raises if called. PASS if the checkerboard is delivered and the generator is never reached.
@@ -69,6 +89,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>❌ FAIL · The frame window moves (a different clip each time)</summary>
+
+Name in the record and in the CSV: `temporal_window`.
 
 1. **Requirement:** `consecutive frames, in a window that moves between draws` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: each item must hold the requested number of consecutive frames, and the window must move between draws.
@@ -165,6 +187,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>⚠️ UNDECL · Operations applied to the ground truth</summary>
 
+Name in the record and in the CSV: `target_transforms`.
+
 1. **Requirement:** `0` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** The named transformation of the ground truth is recorded while items are drawn: calls per delivered frame must equal the declared count.
 3. **What DDC observed:** see the evidence
@@ -186,6 +210,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>❌ FAIL · Order of the operations</summary>
+
+Name in the record and in the CSV: `operator_trace`.
 
 1. **Requirement:** `random_permutation` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** 12 draws while the named operations are recorded: the orders seen must agree with the declared policy (a random policy needs at least two distinct orders).
@@ -209,6 +235,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Range of the delivered values</summary>
+
+Name in the record and in the CSV: `value_range`.
 
 1. **Requirement:** `{"lq": {"range": [-1.0, 1.0], "extrema required": false}, "gt": {"range": [-1.0, 1.0], "extrema required": false}}` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Content-signature fixture (every crop holds pure 0 and 255 pixels): delivered values within the declared bounds and, when required, the 0/255 anchors arriving at those bounds.
@@ -258,6 +286,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Colour channels keep their content</summary>
 
+Name in the record and in the CSV: `channel_content`.
+
 1. **Requirement:** `{"lq": {"channels": 3, "distinct": false}, "gt": {"channels": 3, "distinct": false}}` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Content-signature fixture (a different pattern in each channel): channel count as declared and, when required, every pair of channels still different.
 3. **What DDC observed:** `{"lq": {"channels": [3], "smallest difference between channels": null}, "gt": {"channels": [3], "smallest difference between channels": null}}`
@@ -299,6 +329,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>⚠️ UNDECL · The two conditions deliver different data (MgfrOFR and RTN)</summary>
+
+Name in the record and in the CSV: `separability[MgfrOFR_vs_RTN]`.
 
 1. **Requirement:** none declared — from `no cross-project distinction requirement supplied`
 2. **What DDC did, and how it decided:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
@@ -440,6 +472,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>⚠️ UNDECL · The two conditions deliver different data (MgfrOFR and RRTN)</summary>
 
+Name in the record and in the CSV: `separability[MgfrOFR_vs_RRTN]`.
+
 1. **Requirement:** none declared — from `no cross-project distinction requirement supplied`
 2. **What DDC did, and how it decided:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
 3. **What DDC observed:** see the evidence
@@ -579,6 +613,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>⚠️ UNDECL · The two conditions deliver different data (MgfrOFR and MambaOFR)</summary>
+
+Name in the record and in the CSV: `separability[MgfrOFR_vs_MambaOFR]`.
 
 1. **Requirement:** none declared — from `no cross-project distinction requirement supplied`
 2. **What DDC did, and how it decided:** Both conditions run on the same fixtures and seeds; arrays compared pairwise on a 0-255 scale: a difference above 1e-6 counts as different.
@@ -720,6 +756,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>❌ FAIL · Shape of the pictures used for scoring</summary>
 
+Name in the record and in the CSV: `geometry`.
+
 1. **Requirement:** `[180, 320]` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Shape of the predictions against the shape of the references used for scoring: the aspect ratio must agree within 0.5 %.
 3. **What DDC observed:** see the evidence
@@ -833,28 +871,30 @@ Order seen: `sharpen → blur → downsample → noise → jpeg → color_jitter
 
 ### How the profile was taken
 
-|  |  |
-|---|---|
-| random seed DDC fixed | 0 |
-| frames per item DDC asked for | 5 |
-| items asked for, to read the frame window | 8 |
-| items asked for, to record the operations | 12 |
-| items asked for, to see where the input comes from | 8 |
-| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
-| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+|  | Value | Name in the record |
+|---|---|---|
+| random seed DDC fixed | 0 | `probe.seed` |
+| frames per item DDC asked for | 5 | `probe.requested_frames` |
+| items asked for, to read the frame window | 8 | `probe.window_draws` |
+| items asked for, to record the operations | 12 | `probe.operator_draws` |
+| items asked for, to see where the input comes from | 8 | `probe.input_source_draws` |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature | `probe.stream_fixture` |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] | `probe.content_sources` |
 
 ## About this record
 
-|  |  |
-|---|---|
-| requirements judged | MgfrOFR native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy |
-| written on (UTC) | 2026-11-03T14:24:59.680888+00:00 |
-| project | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/zMgfrOFR |
-| project version (git commit) | 0302b90142d6bee69a6091790db621bfc031bf23 |
-| project had uncommitted changes | false |
-| record format | treatment-certificate/1.3 |
+|  | Value | What it is |
+|---|---|---|
+| Requirements judged | MgfrOFR native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy | where the requirements come from |
+| Written on | 2026-11-03T14:24:59.680888+00:00 | date and time of the run, in universal time (UTC) |
+| Project | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/zMgfrOFR | the folder or repository of the project checked |
+| Project version | 0302b90142d6bee69a6091790db621bfc031bf23 | git commit of the project: the exact version of its code |
+| Project changed locally | false | true if the project's code had changes not saved in git |
+| Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |
 
 ## The computer it ran on
+
+The versions of Python and of the packages that read the pictures. A computer with other versions may read some pictures differently.
 
 |  |  |
 |---|---|

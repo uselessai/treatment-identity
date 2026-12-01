@@ -7,7 +7,18 @@ DDC ran this project's data loader on pictures it made itself, whose content it 
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.1
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+
+### Can it be repeated?
+
+DDC makes its own pictures the same way every time and, before each measurement, fixes the random generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random generator: the same seed gives the same sequence of random choices), here 0. On the same code, a run gives the same result.
+
+A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed. Another run that gives the same fingerprints delivered the same data.
+
+| Name in the record | Value | What it is |
+|---|---|---|
+| `window.digest` | `3c10c04f1774317f` | fingerprint of everything delivered in the items asked for to read the frame window |
+
 
 ## What the loader delivered (profile)
 
@@ -91,22 +102,22 @@ Order seen: `gaussian_noise → jpeg → blur → blur → jpeg`
 
 ### How the profile was taken
 
-|  |  |
-|---|---|
-| random seed DDC fixed | 0 |
-| frames per item DDC asked for | 5 |
-| items asked for, to read the frame window | 8 |
-| items asked for, to record the operations | 12 |
-| items asked for, to see where the input comes from | 8 |
-| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
-| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+|  | Value | Name in the record |
+|---|---|---|
+| random seed DDC fixed | 0 | `probe.seed` |
+| frames per item DDC asked for | 5 | `probe.requested_frames` |
+| items asked for, to read the frame window | 8 | `probe.window_draws` |
+| items asked for, to record the operations | 12 | `probe.operator_draws` |
+| items asked for, to see where the input comes from | 8 | `probe.input_source_draws` |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature | `probe.stream_fixture` |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] | `probe.content_sources` |
 
 ## About this record
 
-|  |  |
-|---|---|
-| project version (git commit) | fc1732f4a451 |
-| seconds | 7.1 |
+|  | Value | What it is |
+|---|---|---|
+| Project version | fc1732f4a451 | git commit of the project: the exact version of its code |
+| Seconds | 7.1 | how long the run took |
 
 ## How to run this again
 

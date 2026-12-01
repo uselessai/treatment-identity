@@ -10,9 +10,20 @@ Every declared requirement was met. 9 checks: 9 PASS.
 
 ## This run
 
-- **DDC that wrote the record:** 1.17.1
-- **DDC that wrote this report:** 1.17.1
+- **DDC that wrote the record:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
 - **Step by step:** [certificate.trace.md](certificate.trace.md) records everything DDC did in this run, in order: every fixture, every call to the loader and what it returned (with a thumbnail), what DDC read, every change it made to the execution and every verdict.
+
+### Can it be repeated?
+
+DDC makes its own pictures the same way every time and, before each measurement, fixes the random generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random generator: the same seed gives the same sequence of random choices), here 0. On the same code, a run gives the same result.
+
+A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed. Another run that gives the same fingerprints delivered the same data.
+
+| Name in the record | Value | What it is |
+|---|---|---|
+| `window.digest` | `c3b46973b6ff32f2` | fingerprint of everything delivered in the items asked for to read the frame window |
+
 
 ## Verdicts
 
@@ -36,6 +47,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Frames per item</summary>
 
+Name in the record and in the CSV: `requirement:frames`.
+
 1. **Requirement:** `5` — from `examples/contract.yml`
 2. **What DDC did, and how it decided:** DDC stores a clip in which every pixel of frame i has the value i, asks the loader for items and counts the frames in each: PASS if each item has this many.
 3. **What DDC observed:** `5`
@@ -53,6 +66,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · The frame window moves (a different clip each time)</summary>
+
+Name in the record and in the CSV: `requirement:window`.
 
 1. **Requirement:** `moves` — from `examples/contract.yml`
 2. **What DDC did, and how it decided:** The same clip (frame i painted with the number i): DDC asks for 8 items and reads which frames each one holds. 'moves' if the 8 items do not all hold the same frames, 'fixed' if they all do. Not applicable (N/A) to loaders of single images.
@@ -72,6 +87,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Where the degraded input comes from</summary>
 
+Name in the record and in the CSV: `requirement:input`.
+
 1. **Requirement:** `stored` — from `examples/contract.yml`
 2. **What DDC did, and how it decided:** DDC stores a checkerboard as the degraded input and a flat grey as the ground truth, and asks for 8 items: 'stored' if the checkerboard arrives in all 8 (the input is read from disk), 'made' if in none (the input is made from the ground truth).
 3. **What DDC observed:** `stored`
@@ -90,6 +107,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · The picture is cut, resized or stretched</summary>
 
+Name in the record and in the CSV: `requirement:content`.
+
 1. **Requirement:** `crop` — from `examples/contract.yml`
 2. **What DDC did, and how it decided:** DDC stores bars of known width in pictures of five proportions, asks for items and measures the width of the bars in what comes back, across and down: unchanged both ways is 'crop' (a piece is cut out), changed equally is 'rescale' (resized, shape kept), changed unequally is 'reshape' (stretched).
 3. **What DDC observed:** `crop`
@@ -107,6 +126,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Range of the delivered values</summary>
+
+Name in the record and in the CSV: `requirement:value_range`.
 
 1. **Requirement:** `[0, 1]` — from `examples/contract.yml`
 2. **What DDC did, and how it decided:** DDC stores an image with pure black (0) and pure white (255) pixels, asks the loader for one item and reads the smallest and the largest number in what it delivers (input and ground truth): PASS if both lie between low and high.
@@ -138,6 +159,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Colour channels</summary>
 
+Name in the record and in the CSV: `requirement:channels`.
+
 1. **Requirement:** `3` — from `examples/contract.yml`
 2. **What DDC did, and how it decided:** The number of channels of the delivered ground truth (of the input, when there is no ground truth): 3 for colour, 1 for grey.
 3. **What DDC observed:** `3`
@@ -155,6 +178,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · The frame window moves (a different clip each time)</summary>
+
+Name in the record and in the CSV: `temporal_window`.
 
 1. **Requirement:** `consecutive frames, in a window that moves between draws` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Frame-window fixture, 8 draws, every delivered frame decoded back to its index: each item must hold the requested number of consecutive frames, and the window must move between draws.
@@ -270,6 +295,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Range of the delivered values</summary>
 
+Name in the record and in the CSV: `value_range`.
+
 1. **Requirement:** `{"lq": {"range": [0.0, 1.0], "extrema required": true}, "gt": {"range": [0.0, 1.0], "extrema required": true}}` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Content-signature fixture (every crop holds pure 0 and 255 pixels): delivered values within the declared bounds and, when required, the 0/255 anchors arriving at those bounds.
 3. **What DDC observed:** `{"lq": [0.0, 1.0], "gt": [0.0, 1.0]}`
@@ -317,6 +344,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Colour channels keep their content</summary>
+
+Name in the record and in the CSV: `channel_content`.
 
 1. **Requirement:** `{"lq": {"channels": 3, "distinct": true}, "gt": {"channels": 3, "distinct": true}}` — from `not recorded: declared in the code that called the check`
 2. **What DDC did, and how it decided:** Content-signature fixture (a different pattern in each channel): channel count as declared and, when required, every pair of channels still different.
@@ -443,27 +472,29 @@ DDC asked for 12 items and noted, in each one, which functions ran and in what o
 
 ### How the profile was taken
 
-|  |  |
-|---|---|
-| random seed DDC fixed | 0 |
-| frames per item DDC asked for | 5 |
-| items asked for, to read the frame window | 8 |
-| items asked for, to record the operations | 12 |
-| items asked for, to see where the input comes from | 8 |
-| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
-| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+|  | Value | Name in the record |
+|---|---|---|
+| random seed DDC fixed | 0 | `probe.seed` |
+| frames per item DDC asked for | 5 | `probe.requested_frames` |
+| items asked for, to read the frame window | 8 | `probe.window_draws` |
+| items asked for, to record the operations | 12 | `probe.operator_draws` |
+| items asked for, to see where the input comes from | 8 | `probe.input_source_draws` |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature | `probe.stream_fixture` |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] | `probe.content_sources` |
 
 ## About this record
 
-|  |  |
-|---|---|
-| requirements judged | the requirements of examples/contract.yml |
-| written on (UTC) | 2026-12-01T17:06:52.430623+00:00 |
-| record format | treatment-certificate/1.3 |
-| note 1 | command: python -m treatment_identity check --adapter examples/toy_adapter.py --contract examples/contract.yml --strict --out examples/out/cli/pass |
-| note 2 | run from: <treatment-identity> |
+|  | Value | What it is |
+|---|---|---|
+| Requirements judged | the requirements of examples/contract.yml | where the requirements come from |
+| Written on | 2026-12-01T17:25:49.205773+00:00 | date and time of the run, in universal time (UTC) |
+| Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |
+| Note 1 | command: python -m treatment_identity check --adapter examples/toy_adapter.py --contract examples/contract.yml --strict --out examples/out/cli/pass | the command that wrote this record |
+| Note 2 | run from: <treatment-identity> | the folder it was run from |
 
 ## The computer it ran on
+
+The versions of Python and of the packages that read the pictures. A computer with other versions may read some pictures differently.
 
 |  |  |
 |---|---|
@@ -477,7 +508,7 @@ DDC asked for 12 items and noted, in each one, which functions ran and in what o
 | scipy | 1.14.1 |
 | Pillow | 9.5.0 |
 | scikit-image | 0.24.0 |
-| treatment-identity | 1.17.1 (git e405d82ceb43) |
+| treatment-identity | 1.17.1 (git a100c087e6c6) |
 
 ## How to run this again
 

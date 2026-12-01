@@ -10,9 +10,22 @@ Every declared requirement was met. 9 checks: 9 PASS.
 
 ## This run
 
-- **DDC that wrote the record:** 1.17.1
-- **DDC that wrote this report:** 1.17.1
+- **DDC that wrote the record:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
 - **Step by step:** [wizard_certificate.trace.md](wizard_certificate.trace.md) records everything DDC did in this run, in order: every fixture, every call to the loader and what it returned (with a thumbnail), what DDC read, every change it made to the execution and every verdict.
+
+### Can it be repeated?
+
+DDC makes its own pictures the same way every time and, before each measurement, fixes the random generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random generator: the same seed gives the same sequence of random choices), here 0. On the same code, a run gives the same result.
+
+**Same items twice:** DDC asked for the same items twice with the same seed and got exactly the same data.
+
+A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed. Another run that gives the same fingerprints delivered the same data.
+
+| Name in the record | Value | What it is |
+|---|---|---|
+| `window.digest` | `59a0da321bc89775` | fingerprint of everything delivered in the items asked for to read the frame window |
+
 
 ## Verdicts
 
@@ -36,6 +49,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Where the degraded input comes from</summary>
 
+Name in the record and in the CSV: `requirement:input`.
+
 1. **Requirement:** `stored` — from `options.yml: datasets.train.dataroot_lq`
 2. **What DDC did, and how it decided:** DDC stores a checkerboard as the degraded input and a flat grey as the ground truth, and asks for 8 items: 'stored' if the checkerboard arrives in all 8 (the input is read from disk), 'made' if in none (the input is made from the ground truth).
 3. **What DDC observed:** `stored`
@@ -54,6 +69,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Frames per item</summary>
 
+Name in the record and in the CSV: `requirement:frames`.
+
 1. **Requirement:** `5` — from `options.yml: datasets.train.num_frame`
 2. **What DDC did, and how it decided:** DDC stores a clip in which every pixel of frame i has the value i, asks the loader for items and counts the frames in each: PASS if each item has this many.
 3. **What DDC observed:** `5`
@@ -71,6 +88,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Size of the delivered ground truth</summary>
+
+Name in the record and in the CSV: `requirement:patch`.
 
 1. **Requirement:** `128` — from `options.yml: datasets.train.gt_size`
 2. **What DDC did, and how it decided:** DDC stores pictures of six sizes (a 512 x 512 square and five of other proportions) and measures the ground truth that comes back: PASS if all six have this size.
@@ -148,6 +167,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · The frame window moves (a different clip each time)</summary>
 
+Name in the record and in the CSV: `requirement:window`.
+
 1. **Requirement:** `moves` — from `contract_wizard.yml`
 2. **What DDC did, and how it decided:** The same clip (frame i painted with the number i): DDC asks for 8 items and reads which frames each one holds. 'moves' if the 8 items do not all hold the same frames, 'fixed' if they all do. Not applicable (N/A) to loaders of single images.
 3. **What DDC observed:** `moves`
@@ -166,6 +187,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · The picture is cut, resized or stretched</summary>
 
+Name in the record and in the CSV: `requirement:content`.
+
 1. **Requirement:** `crop` — from `contract_wizard.yml`
 2. **What DDC did, and how it decided:** DDC stores bars of known width in pictures of five proportions, asks for items and measures the width of the bars in what comes back, across and down: unchanged both ways is 'crop' (a piece is cut out), changed equally is 'rescale' (resized, shape kept), changed unequally is 'reshape' (stretched).
 3. **What DDC observed:** `crop`
@@ -183,6 +206,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Range of the delivered values</summary>
+
+Name in the record and in the CSV: `requirement:value_range`.
 
 1. **Requirement:** `[0, 1]` — from `contract_wizard.yml`
 2. **What DDC did, and how it decided:** DDC stores an image with pure black (0) and pure white (255) pixels, asks the loader for one item and reads the smallest and the largest number in what it delivers (input and ground truth): PASS if both lie between low and high.
@@ -214,6 +239,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 
 <details><summary>✅ PASS · Colour channels</summary>
 
+Name in the record and in the CSV: `requirement:channels`.
+
 1. **Requirement:** `3` — from `contract_wizard.yml`
 2. **What DDC did, and how it decided:** The number of channels of the delivered ground truth (of the input, when there is no ground truth): 3 for colour, 1 for grey.
 3. **What DDC observed:** `3`
@@ -231,6 +258,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Follows a change of the configuration: frames per item</summary>
+
+Name in the record and in the CSV: `follows:frames`.
 
 1. **Requirement:** none declared
 2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
@@ -254,6 +283,8 @@ Open one to follow it from the requirement to the verdict: where the requirement
 </details>
 
 <details><summary>✅ PASS · Follows a change of the configuration: size of the delivered ground truth</summary>
+
+Name in the record and in the CSV: `follows:patch`.
 
 1. **Requirement:** none declared
 2. **What DDC did, and how it decided:** The configured value was changed as the project reads it (no file is modified), the loader run again and the delivery measured again: PASS if it follows the new value.
@@ -438,35 +469,37 @@ Order: **fixed**.
 
 ### True/false settings switched (wizard)
 
-The wizard switched, one at a time, each true/false setting of the loader's part of the configuration, and looked at whether what is delivered changes. Before switching anything it checked that the loader delivers exactly the same thing twice with the same seed, so a change below is caused by the switch.
+The wizard switched, one at a time, each true/false setting of the loader's part of the configuration, and looked at whether what is delivered changes. Before switching anything it checked that the loader delivers exactly the same thing twice with the same seed, so a change below is caused by the switch. A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed.
 
 | Setting | Switched | Effect | What changed |
 |---|---|---|---|
-| `options.yml: datasets.train.use_hflip` | True → False | changes the delivery | the operations that ran change; the delivered images change |
+| `options.yml: datasets.train.use_hflip` | True → False | changes the delivery | the operations that ran change; the delivered images change (fingerprint `59a0da321bc89775` → `437a394981a3cc92`) |
 
 ### How the profile was taken
 
-|  |  |
-|---|---|
-| random seed DDC fixed | 0 |
-| frames per item DDC asked for | 5 |
-| items asked for, to read the frame window | 8 |
-| items asked for, to record the operations | 12 |
-| items asked for, to see where the input comes from | 8 |
-| picture used to read sizes, values and colour | 100 frames, 512x512 signature |
-| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] |
+|  | Value | Name in the record |
+|---|---|---|
+| random seed DDC fixed | 0 | `probe.seed` |
+| frames per item DDC asked for | 5 | `probe.requested_frames` |
+| items asked for, to read the frame window | 8 | `probe.window_draws` |
+| items asked for, to record the operations | 12 | `probe.operator_draws` |
+| items asked for, to see where the input comes from | 8 | `probe.input_source_draws` |
+| picture used to read sizes, values and colour | 100 frames, 512x512 signature | `probe.stream_fixture` |
+| proportions of the pictures used to see crop, resize or stretch | ["480x854", "480x640", "480x480", "640x480", "854x480"] | `probe.content_sources` |
 
 ## About this record
 
-|  |  |
-|---|---|
-| requirements judged | the requirements of the project's configuration and of contract_wizard.yml |
-| written on (UTC) | 2026-12-01T17:06:44.443461+00:00 |
-| record format | treatment-certificate/1.3 |
-| note 1 | command: python -m treatment_identity.wizard --cwd <treatment-identity>/examples/out/wizard_project --answers <treatment-identity>/exampl… |
-| note 2 | run from: <treatment-identity>/examples |
+|  | Value | What it is |
+|---|---|---|
+| Requirements judged | the requirements of the project's configuration and of contract_wizard.yml | where the requirements come from |
+| Written on | 2026-12-01T17:25:40.405961+00:00 | date and time of the run, in universal time (UTC) |
+| Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |
+| Note 1 | command: python -m treatment_identity.wizard --cwd <treatment-identity>/examples/out/wizard_project --answers <treatment-identity>/exampl… | the command that wrote this record |
+| Note 2 | run from: <treatment-identity>/examples | the folder it was run from |
 
 ## The computer it ran on
+
+The versions of Python and of the packages that read the pictures. A computer with other versions may read some pictures differently.
 
 |  |  |
 |---|---|
@@ -480,7 +513,7 @@ The wizard switched, one at a time, each true/false setting of the loader's part
 | scipy | 1.14.1 |
 | Pillow | 9.5.0 |
 | scikit-image | 0.24.0 |
-| treatment-identity | 1.17.1 (git e405d82ceb43) |
+| treatment-identity | 1.17.1 (git a100c087e6c6) |
 
 ## How to run this again
 
