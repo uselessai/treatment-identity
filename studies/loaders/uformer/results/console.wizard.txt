@@ -1,0 +1,300 @@
+['/home/DATA/laura/02ImproveData/ddc_wizard_envs/envextra', '/home/DATA/laura/02ImproveData/zUformer', '/home/DATA/laura/02ImproveData/zUformer/train', '/home/DATA/laura/02ImproveData/zUformer', '/home/DATA/laura/02ImproveData/github/treatment-identity', '/home/laura/miniconda3/envs/ddc_ext/lib/python310.zip', '/home/laura/miniconda3/envs/ddc_ext/lib/python3.10', '/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/lib-dynload', '/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/site-packages', '/home/DATA/laura/02ImproveData/zUformer/train/../dataset/', '/home/DATA/laura/02ImproveData/zUformer/train/..']
+/home/DATA/laura/02ImproveData/zUformer/train
+Namespace(batch_size=32, nepoch=250, train_workers=4, eval_workers=4, dataset='SIDD', pretrain_weights='./log/Uformer_B/models/model_best.pth', optimizer='adamw', lr_initial=0.0002, step_lr=50, weight_decay=0.02, gpu='6,7', arch='Uformer_B', mode='denoising', dd_in=3, save_dir='./logs/', save_images=False, env='_', checkpoint=50, norm_layer='nn.LayerNorm', embed_dim=32, win_size=8, token_projection='linear', token_mlp='leff', att_se=False, modulator=False, vit_dim=256, vit_depth=12, vit_nheads=8, vit_mlp_dim=512, vit_patch_size=16, global_skip=False, local_skip=False, vit_share=False, train_ps=128, val_ps=128, resume=False, train_dir='../datasets/denoising/sidd/train', val_dir='../datasets/denoising/sidd/val', warmup=False, warmup_epochs=3, local_rank=-1, distribute=False, distribute_mode='DDP')
+Now time is :  2026-11-03T14:55:12.056273
+You choose Uformer_B...
+Using StepLR,step=50!
+===> Loading datasets
+{
+  "loader": "DataLoaderTrain",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        3,
+        128,
+        128
+      ],
+      "shape": [
+        128,
+        128,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        3,
+        128,
+        128
+      ],
+      "shape": [
+        128,
+        128,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": true,
+    "recorded": "every call of the project's code",
+    "draws": 12,
+    "frames": 12,
+    "operations": {
+      "dataset/dataset_denoise.py:DataLoaderTrain.__getitem__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "dataset/dataset_denoise.py:DataLoaderTrain.__len__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.ndarray.astype": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "posixpath.split": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "random.Random.getrandbits": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "torch.Tensor.flip": {
+        "per_frame": 1.0,
+        "draws": 6
+      },
+      "torch.Tensor.permute": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.from_numpy": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.rot90": {
+        "per_frame": 1.667,
+        "draws": 10
+      },
+      "utils/dataset_utils.py:Augment_RGB_torch.transform0": {
+        "per_frame": 0.167,
+        "draws": 1
+      },
+      "utils/dataset_utils.py:Augment_RGB_torch.transform2": {
+        "per_frame": 0.167,
+        "draws": 1
+      },
+      "utils/dataset_utils.py:Augment_RGB_torch.transform3": {
+        "per_frame": 0.667,
+        "draws": 4
+      },
+      "utils/dataset_utils.py:Augment_RGB_torch.transform4": {
+        "per_frame": 0.167,
+        "draws": 1
+      },
+      "utils/dataset_utils.py:Augment_RGB_torch.transform6": {
+        "per_frame": 0.333,
+        "draws": 2
+      },
+      "utils/dataset_utils.py:Augment_RGB_torch.transform7": {
+        "per_frame": 0.5,
+        "draws": 3
+      },
+      "utils/image_utils.py:load_img": {
+        "per_frame": 2.0,
+        "draws": 12
+      }
+    },
+    "order": "fixed",
+    "callers": 2,
+    "changing": {},
+    "note": "each of 2 functions made its calls in the same order in every draw"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole; 1 of 5 probes arrive rotated (by 90 degrees)",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0113,
+          "scale_y": 0.988,
+          "delivered_aspect": 1.8211,
+          "anisotropy": 0.023
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 1.341,
+          "anisotropy": 0.0057,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0113,
+          "scale_y": 0.9861,
+          "delivered_aspect": 1.0255,
+          "anisotropy": 0.0249
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0106,
+          "scale_y": 0.9861,
+          "delivered_aspect": 0.7686,
+          "anisotropy": 0.0242
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0113,
+          "scale_y": 0.9861,
+          "delivered_aspect": 0.5764,
+          "anisotropy": 0.0249
+        }
+      ],
+      "max_anisotropy": 0.0249,
+      "at_source_aspect": 1.0,
+      "mean_scale": 1.0094,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5,
+      "rotated_probes": 1,
+      "rotation_deg": [
+        90.0
+      ]
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 1,
+    "draws": 8,
+    "distinct_windows": null,
+    "digest": "0cc934ba064c630e",
+    "note": "1 frame(s) per item; single image: there is no window to move"
+  },
+  "input_source": {
+    "source": "reads a pre-rendered input",
+    "draws": 8,
+    "read_votes": 8,
+    "checkerboard_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "the stored checkerboard was delivered in all 8 draws"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    }
+  ]
+}
+
+--- stderr ---
+/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/site-packages/torch/functional.py:504: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at /opt/conda/conda-bld/pytorch_1702400366987/work/aten/src/ATen/native/TensorShape.cpp:3526.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/site-packages/torch/optim/lr_scheduler.py:136: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn("Detected call of `lr_scheduler.step()` before `optimizer.step()`. "
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/uformer.created.txt):
+  /home/DATA/laura/02ImproveData/datasets/denoising/sidd/train/groundtruth (stand-in files added)
+  /home/DATA/laura/02ImproveData/datasets/denoising/sidd/train/input (stand-in files added)
+  /home/DATA/laura/02ImproveData/datasets/denoising/sidd/val (stand-in files added)
+command line: train_ps changed to 64: the delivery follows
+0 true/false setting(s) in the loader's part of the configuration (data folders: /home/DATA/laura/02ImproveData/datasets/denoising/sidd/train/groundtruth, /home/DATA/laura/02ImproveData/datasets/denoising/sidd/train/input, /home/DATA/laura/02ImproveData/datasets/denoising/sidd/val)
+PASS  patch: declared 128 (command line: train_ps); all 6 stored sizes delivered as [128, 128]
+PASS  command line: train_ps changed to 64: the delivery follows

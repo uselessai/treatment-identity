@@ -100,16 +100,10 @@ def _get(d, path):
 
 
 def collect(data: Path) -> list[str]:
-    """Write each trial of studies/wizard/ into its loader's folder."""
-    keys = []
-    for log in sorted(HERE.glob("*.log.json")):
-        key = log.name[:-len(".log.json")]
-        for src, name in ((log, QUESTIONS), (HERE / f"{key}.json", ANSWERS),
-                          (HERE / f"{key}.profile.json", WIZARD),
-                          (HERE / f"{key}.certificate.json", CERTIFICATE)):
-            if src.exists():
-                write(data, key, name, json.loads(src.read_text()))
-        keys.append(key)
+    """The loaders the wizard ran on: those with results/questions.wizard.json
+    (trial.py writes each trial straight into studies/loaders/<key>/)."""
+    keys = sorted(q.parent.parent.name
+                  for q in (HERE.parent / "loaders").glob(f"*/results/{QUESTIONS}"))
     # releases before 1.13.0 kept the adapter profiles in one file
     for old in ("P_profiles.json", "P_profile_dart.json"):
         f = data / old

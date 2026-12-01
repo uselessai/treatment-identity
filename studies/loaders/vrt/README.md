@@ -45,6 +45,76 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 5 question(s): 0 answered by the person typing, 5 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| 1 | The data are read from LMDB: which configuration values should change to read folders? | `set_lmdb` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/home/laura/KAIR/trainsets/REDS/train_sharp_with_val) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 3 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 4 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/home/laura/KAIR/trainsets/REDS/train_sharp_with_val.lmdb) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 5 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val.lmdb) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/home/laura/KAIR/testsets/REDS4/GT) | `layout` | `{"names": ["000", "001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "014", "015", "016", "017", "0…` | not asked: the wizard was sure and used what it detected |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/home/laura/KAIR/testsets/REDS4/sharp_bicubic) | `layout` | `{"names": ["000", "001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "014", "015", "016", "017", "0…` | not asked: the wizard was sure and used what it detected |
+| — | How many times smaller is the stored input than the target? | `lq_scale` | `4` | not asked: the wizard was sure and used what it detected |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `256` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"H"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"L"` | not asked: the wizard was sure and used what it detected |
+| — | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/home/laura/KAIR/trainsets/REDS/train_sharp_with_val": "gt", "/home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val": "lq", "/home…` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/vrt/results/created.wizard.txt):
+  /home/laura/KAIR/options/vrt/.ddc_wizard_001_train_vrt_videosr_bi_reds_6frames.json
+  /home/laura/KAIR/testsets/REDS4/GT (stand-in files added)
+  /home/laura/KAIR/testsets/REDS4/sharp_bicubic (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val.lmdb (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_with_val (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_with_val.lmdb (stand-in files added)
+used without asking (see the answers file): layout:/home/laura/KAIR/testsets/REDS4/GT, layout:/home/laura/KAIR/testsets/REDS4/sharp_bicubic, lq_scale, min_frame_size, target_key, input_key
+options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: scale changed to 2: the delivery follows
+options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.num_frame changed to 3: the delivery follows
+options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.gt_size changed to 128: the delivery follows
+options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.use_rot changed to False: the delivery follows
+5 true/false setting(s) in the loader's part of the configuration (data folders: /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val.lmdb, /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val, /home/laura/KAIR/trainsets/REDS/train_sharp_with_val.lmdb, /home/laura/KAIR/trainsets/REDS/train_sharp_with_val, /home/laura/KAIR/testsets/REDS4/sharp_bicubic, /home/laura/KAIR/testsets/REDS4/GT)
+options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.test_mode switched to True: run failed
+options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.random_reverse switched to True: changes the delivery
+options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.use_hflip switched to False: changes the delivery
+PASS  scale: declared 4 (options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: scale); target [256, 256], input [64, 64]
+PASS  input: declared 'stored' (options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+PASS  frames: declared 6 (options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.num_frame); 6 frame(s) per item
+PASS  patch: declared 256 (options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256]
+PASS  rotation: declared 'allowed' (options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.use_rot); 3 of 5 probes rotated
+PASS  options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: scale changed to 2: the delivery follows
+PASS  options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.num_frame changed to 3: the delivery follows
+PASS  options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.gt_size changed to 128: the delivery follows
+PASS  options/vrt/001_train_vrt_videosr_bi_reds_6frames.json: datasets.train.use_rot changed to False: the delivery follows
+```
+
+
+#### What it wrote
+
+Certificate: ✅ PASS (9 PASS); 20.4 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -53,6 +123,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

@@ -1,0 +1,4 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/Retinexformer/data/LOLv1/Test/input (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/Retinexformer/data/LOLv1/Test/target (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/Retinexformer/data/LOLv1/Train/input (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/Retinexformer/data/LOLv1/Train/target (stand-in files added)

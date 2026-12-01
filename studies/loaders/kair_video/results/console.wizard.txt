@@ -1,0 +1,864 @@
+export CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+number of GPUs is: 8
+LogHandlers setup!
+Random seed: 5296
+Temporal augmentation interval list: [1]; random reverse is False.
+Dataset [VideoRecurrentTrainDataset - train_dataset] is created.
+{
+  "loader": "VideoRecurrentTrainDataset",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        30,
+        3,
+        64,
+        64
+      ],
+      "shape": [
+        64,
+        64,
+        3
+      ],
+      "frames": 30,
+      "range": [
+        0.592,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        30,
+        3,
+        256,
+        256
+      ],
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "frames": 30,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": true,
+    "recorded": "every call of the project's code",
+    "draws": 12,
+    "frames": 360,
+    "operations": {
+      "data/dataset_video_train.py:VideoRecurrentTrainDataset.__getitem__": {
+        "per_frame": 0.036,
+        "draws": 12
+      },
+      "data/dataset_video_train.py:VideoRecurrentTrainDataset.__len__": {
+        "per_frame": 0.036,
+        "draws": 12
+      },
+      "numpy.frombuffer": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "numpy.ndarray.astype": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "numpy.ndarray.transpose": {
+        "per_frame": 2.333,
+        "draws": 12
+      },
+      "random.Random.random": {
+        "per_frame": 0.1,
+        "draws": 12
+      },
+      "random.choice": {
+        "per_frame": 0.036,
+        "draws": 12
+      },
+      "random.randint": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "torch.Tensor.float": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.from_numpy": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.is_tensor": {
+        "per_frame": 0.036,
+        "draws": 12
+      },
+      "torch.stack": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "utils/utils_video.py:<listcomp>": {
+        "per_frame": 0.133,
+        "draws": 12
+      },
+      "utils/utils_video.py:FileClient.get": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "utils/utils_video.py:HardDiskBackend.get": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "utils/utils_video.py:_augment": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "utils/utils_video.py:_totensor": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "utils/utils_video.py:augment": {
+        "per_frame": 0.033,
+        "draws": 12
+      },
+      "utils/utils_video.py:imfrombytes": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "utils/utils_video.py:img2tensor": {
+        "per_frame": 0.033,
+        "draws": 12
+      },
+      "utils/utils_video.py:paired_random_crop": {
+        "per_frame": 0.036,
+        "draws": 12
+      }
+    },
+    "order": "fixed",
+    "callers": 3,
+    "changing": {},
+    "note": "each of 3 functions made its calls in the same order in every draw"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole; 3 of 5 probes arrive rotated (by 90, 90, 90 degrees)",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0107,
+          "scale_y": 0.9863,
+          "delivered_aspect": 1.8232,
+          "anisotropy": 0.0241
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 1.3411,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0107,
+          "scale_y": 0.9869,
+          "delivered_aspect": 1.024,
+          "anisotropy": 0.0235
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 0.7544,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 0.5653,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        }
+      ],
+      "max_anisotropy": 0.0241,
+      "at_source_aspect": 1.7792,
+      "mean_scale": 1.0057,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5,
+      "rotated_probes": 3,
+      "rotation_deg": [
+        90.0,
+        90.0,
+        90.0
+      ]
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 30,
+    "draws": 8,
+    "distinct_windows": 8,
+    "digest": "6970e3b808e5a46a",
+    "note": "30 frame(s) per item; 8 distinct windows over 8 draws"
+  },
+  "input_source": {
+    "source": "reads a pre-rendered input",
+    "draws": 8,
+    "read_votes": 8,
+    "checkerboard_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "the stored checkerboard was delivered in all 8 draws"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    },
+    {
+      "setting": "options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.test_mode",
+      "from": false,
+      "to": true,
+      "effect": "run failed",
+      "changes": null,
+      "error": "IndexError: list index out of range"
+    },
+    {
+      "setting": "options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.random_reverse",
+      "from": false,
+      "to": true,
+      "effect": "changes the delivery",
+      "changes": {
+        "operations": {
+          "before": {
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__getitem__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__len__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.333,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.1,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "utils/utils_video.py:<listcomp>": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "utils/utils_video.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:augment": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:img2tensor": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:paired_random_crop": {
+              "per_frame": 0.036,
+              "draws": 12
+            }
+          },
+          "after": {
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__getitem__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__len__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.5,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.136,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "utils/utils_video.py:<listcomp>": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "utils/utils_video.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:augment": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:img2tensor": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:paired_random_crop": {
+              "per_frame": 0.036,
+              "draws": 12
+            }
+          }
+        },
+        "delivered values": {
+          "before": "6970e3b808e5a46a",
+          "after": "42ebadb2d87b0beb"
+        }
+      },
+      "error": null
+    },
+    {
+      "setting": "options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.use_hflip",
+      "from": true,
+      "to": false,
+      "effect": "changes the delivery",
+      "changes": {
+        "rotated probes": {
+          "before": 3,
+          "after": 2
+        },
+        "operations": {
+          "before": {
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__getitem__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__len__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.333,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.1,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "utils/utils_video.py:<listcomp>": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "utils/utils_video.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:augment": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:img2tensor": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:paired_random_crop": {
+              "per_frame": 0.036,
+              "draws": 12
+            }
+          },
+          "after": {
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__getitem__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "data/dataset_video_train.py:VideoRecurrentTrainDataset.__len__": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.833,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.036,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "utils/utils_video.py:<listcomp>": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "utils/utils_video.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "utils/utils_video.py:augment": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "utils/utils_video.py:img2tensor": {
+              "per_frame": 0.033,
+              "draws": 12
+            },
+            "utils/utils_video.py:paired_random_crop": {
+              "per_frame": 0.036,
+              "draws": 12
+            }
+          }
+        },
+        "delivered values": {
+          "before": "6970e3b808e5a46a",
+          "after": "eecd29817b3568af"
+        }
+      },
+      "error": null
+    },
+    {
+      "setting": "options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.dataloader_shuffle",
+      "effect": "not switched",
+      "note": "the order in which the DataLoader draws items; DDC asks the dataset for items by index and does not see it"
+    }
+  ]
+}
+
+--- stderr ---
+26-11-03 14:45:37.013 :   task: 001_train_rvrt_videosr_bi_reds_30frames
+  model: vrt
+  gpu_ids: [0, 1, 2, 3, 4, 5, 6, 7]
+  dist: False
+  find_unused_parameters: False
+  use_static_graph: True
+  scale: 4
+  n_channels: 3
+  path:[
+    root: experiments
+    pretrained_netG: None
+    pretrained_netE: None
+    task: experiments/001_train_rvrt_videosr_bi_reds_30frames
+    log: experiments/001_train_rvrt_videosr_bi_reds_30frames
+    options: experiments/001_train_rvrt_videosr_bi_reds_30frames/options
+    models: experiments/001_train_rvrt_videosr_bi_reds_30frames/models
+    images: experiments/001_train_rvrt_videosr_bi_reds_30frames/images
+    pretrained_optimizerG: None
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: VideoRecurrentTrainDataset
+      dataroot_gt: trainsets/REDS/train_sharp_with_val
+      dataroot_lq: trainsets/REDS/train_sharp_bicubic_with_val
+      meta_info_file: data/meta_info/meta_info_REDS_GT.txt
+      filename_tmpl: 08d
+      filename_ext: png
+      val_partition: REDS4
+      test_mode: False
+      io_backend:[
+        type: disk
+      ]
+      num_frame: 30
+      gt_size: 256
+      interval_list: [1]
+      random_reverse: False
+      use_hflip: True
+      use_rot: True
+      dataloader_shuffle: True
+      dataloader_num_workers: 32
+      dataloader_batch_size: 8
+      phase: train
+      scale: 4
+      n_channels: 3
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: VideoRecurrentTestDataset
+      dataroot_gt: testsets/REDS4/GT
+      dataroot_lq: testsets/REDS4/sharp_bicubic
+      cache_data: True
+      io_backend:[
+        type: disk
+      ]
+      num_frame: -1
+      phase: test
+      scale: 4
+      n_channels: 3
+    ]
+  ]
+  netG:[
+    net_type: rvrt
+    upscale: 4
+    clip_size: 2
+    img_size: [2, 64, 64]
+    window_size: [2, 8, 8]
+    num_blocks: [1, 2, 1]
+    depths: [2, 2, 2]
+    embed_dims: [144, 144, 144]
+    num_heads: [6, 6, 6]
+    inputconv_groups: [1, 1, 1, 1, 1, 1]
+    spynet_path: model_zoo/rvrt/spynet_sintel_final-3d2a1287.pth
+    deformable_groups: 12
+    attention_heads: 12
+    attention_window: [3, 3]
+    use_checkpoint_attn: False
+    use_checkpoint_ffn: True
+    no_checkpoint_attn_blocks: []
+    no_checkpoint_ffn_blocks: []
+    cpu_cache_length: 100
+    init_type: default
+    scale: 4
+  ]
+  train:[
+    G_lossfn_type: charbonnier
+    G_lossfn_weight: 1.0
+    G_charbonnier_eps: 1e-09
+    E_decay: 0
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0004
+    G_optimizer_betas: [0.9, 0.99]
+    G_optimizer_wd: 0
+    G_optimizer_clipgrad: None
+    G_optimizer_reuse: True
+    fix_iter: 30000
+    fix_lr_mul: 0.25
+    fix_keys: ['spynet']
+    total_iter: 600000
+    G_scheduler_type: CosineAnnealingWarmRestarts
+    G_scheduler_periods: 600000
+    G_scheduler_eta_min: 1e-07
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    G_param_strict: True
+    E_param_strict: True
+    checkpoint_test: 5000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_scheduler_restart_weights: 1
+  ]
+  val:[
+    save_img: False
+    pad_seq: False
+    flip_seq: False
+    center_frame_only: False
+    num_frame_testing: 0
+    num_frame_overlapping: 2
+    size_patch_testing: 128
+  ]
+  opt_path: options/rvrt/.ddc_wizard_001_train_rvrt_videosr_bi_reds_30frames.json
+  is_train: True
+  merge_bn: False
+  merge_bn_startpoint: -1
+  num_gpu: 8
+  rank: 0
+  world_size: 1
+
+26-11-03 14:45:37.377 : Number of train images: 27,000, iters: 3,375
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/kair_video.created.txt):
+  /home/laura/KAIR/options/rvrt/.ddc_wizard_001_train_rvrt_videosr_bi_reds_30frames.json
+  /home/laura/KAIR/testsets/REDS4/GT (stand-in files added)
+  /home/laura/KAIR/testsets/REDS4/sharp_bicubic (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val.lmdb (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_with_val (stand-in files added)
+  /home/laura/KAIR/trainsets/REDS/train_sharp_with_val.lmdb (stand-in files added)
+used without asking (see the answers file): layout:/home/laura/KAIR/testsets/REDS4/GT, layout:/home/laura/KAIR/testsets/REDS4/sharp_bicubic, lq_scale, min_frame_size, target_key, input_key
+options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: scale changed to 2: the delivery follows
+options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.num_frame changed to 15: the delivery follows
+options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.gt_size changed to 128: the delivery follows
+options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.use_rot changed to False: the delivery follows
+5 true/false setting(s) in the loader's part of the configuration (data folders: /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val.lmdb, /home/laura/KAIR/trainsets/REDS/train_sharp_bicubic_with_val, /home/laura/KAIR/trainsets/REDS/train_sharp_with_val.lmdb, /home/laura/KAIR/trainsets/REDS/train_sharp_with_val, /home/laura/KAIR/testsets/REDS4/sharp_bicubic, /home/laura/KAIR/testsets/REDS4/GT)
+options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.test_mode switched to True: run failed
+options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.random_reverse switched to True: changes the delivery
+options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.use_hflip switched to False: changes the delivery
+PASS  scale: declared 4 (options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: scale); target [256, 256], input [64, 64]
+PASS  input: declared 'stored' (options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+PASS  frames: declared 30 (options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.num_frame); 30 frame(s) per item
+PASS  patch: declared 256 (options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256]
+PASS  rotation: declared 'allowed' (options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.use_rot); 3 of 5 probes rotated
+PASS  options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: scale changed to 2: the delivery follows
+PASS  options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.num_frame changed to 15: the delivery follows
+PASS  options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.gt_size changed to 128: the delivery follows
+PASS  options/rvrt/001_train_rvrt_videosr_bi_reds_30frames.json: datasets.train.use_rot changed to False: the delivery follows

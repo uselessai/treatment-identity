@@ -32,6 +32,70 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 2 question(s): 0 answered by the person typing, 2 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Python lines to run before the training command (such as a folder of extra packages) | `setup` | `["import basicsr.utils.matlab_functions as m, basicsr.utils.color_util as c; m.rgb2ycbcr = c.rgb2ycbcr  # moved there after basicsr 1.3.4.9…` | written by the person before the run |
+| 1 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_HR_sub) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_bicx2_sub) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2) | `layout` | `{"clips": 4, "frames": 100, "ext": ".png", "template": "{:08d}"}` | not asked: the wizard was sure and used what it detected |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2) | `layout` | `{"clips": 4, "frames": 100, "ext": ".png", "template": "{:08d}"}` | not asked: the wizard was sure and used what it detected |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2) | `layout` | `{"clips": 4, "frames": 100, "ext": ".png", "template": "{:08d}"}` | not asked: the wizard was sure and used what it detected |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2) | `layout` | `{"clips": 4, "frames": 100, "ext": ".png", "template": "{:08d}"}` | not asked: the wizard was sure and used what it detected |
+| — | How many times smaller is the stored input than the target? | `lq_scale` | `2` | not asked: the wizard was sure and used what it detected |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `128` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"gt"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"lq"` | not asked: the wizard was sure and used what it detected |
+| — | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_HR_sub": "gt", "/path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_bicx2_sub": "lq"}` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/hat/results/created.wizard.txt):
+  /path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_HR_sub (stand-in files added)
+  /path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_bicx2_sub (stand-in files added)
+  /path/to/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2 (stand-in files added)
+  /path/to/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2 (stand-in files added)
+  /path/to/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2 (stand-in files added)
+  /path/to/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2 (stand-in files added)
+  /path/to/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch_archived_20261103_154312
+  /path/to/ddc_wizard_heldout/HAT/tb_logger/train_HAT_SRx2_from_scratch_archived_20261103_154312
+used without asking (see the answers file): layout:/path/to/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2, layout:/path/to/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2, layout:/path/to/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2, layout:/path/to/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2, lq_scale, min_frame_size, target_key, input_key
+options/train/train_HAT_SRx2_from_scratch.yml: scale changed to 4: the delivery follows
+options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot changed to False: the delivery follows
+3 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_bicx2_sub, /path/to/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_HR_sub, /path/to/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2, /path/to/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2, /path/to/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2, /path/to/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2)
+options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_hflip switched to False: changes the delivery
+PASS  scale: declared 2 (options/train/train_HAT_SRx2_from_scratch.yml: scale); target [128, 128], input [64, 64]
+PASS  input: declared 'stored' (options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+PASS  rotation: declared 'allowed' (options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot); 3 of 5 probes rotated
+PASS  options/train/train_HAT_SRx2_from_scratch.yml: scale changed to 4: the delivery follows
+PASS  options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot changed to False: the delivery follows
+not required: the configuration states patch more than once, differently: [{'declared': 128, 'source': 'options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.gt_size'}, {'declared': 64, 'source': 'options/train/train_HAT_SRx2_from_scratch.yml: network_g.img_size'}]
+```
+
+
+#### What it wrote
+
+Certificate: ✅ PASS (5 PASS); 11.5 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -39,6 +103,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the wizard):

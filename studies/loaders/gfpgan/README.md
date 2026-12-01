@@ -58,6 +58,60 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 1 question(s): 1 answered by the person typing, 0 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Configuration values to set before the run (key path: value), such as the data folders | `set` | `{"datasets.train.crop_components": false}` | written by the person before the run |
+| — | Python lines to run before the training command (such as a folder of extra packages) | `setup` | `["import sys, types\nfor name in ('facexlib', 'facexlib.utils', 'facexlib.utils.face_restoration_helper', 'facexlib.detection', 'facexlib.p…` | written by the person before the run |
+| 1 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/GFPGAN/datasets/ffhq/ffhq_512) | `layout` | `{"images": 16, "ext": ".png"}` | **typed by the person** |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/GFPGAN/datasets/faces/validation/input) | `layout` | `{"images": 16, "ext": ".png"}` | not asked: the wizard was sure and used what it detected |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/GFPGAN/datasets/faces/validation/reference) | `layout` | `{"images": 16, "ext": ".png"}` | not asked: the wizard was sure and used what it detected |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `512` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"gt"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"lq"` | not asked: the wizard was sure and used what it detected |
+| — | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/GFPGAN/datasets/ffhq/ffhq_512": "gt"}` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/gfpgan/results/created.wizard.txt):
+  /path/to/GFPGAN/datasets/faces/validation/input (stand-in files added)
+  /path/to/GFPGAN/datasets/faces/validation/reference (stand-in files added)
+  /path/to/GFPGAN/datasets/ffhq/ffhq_512 (stand-in files added)
+  /path/to/GFPGAN/experiments/train_GFPGANv1_512_archived_20261103_144043
+  /path/to/GFPGAN/options/.ddc_wizard_train_gfpgan_v1.yml
+  /path/to/GFPGAN/tb_logger/train_GFPGANv1_512_archived_20261103_144043
+used without asking (see the answers file): layout:/path/to/GFPGAN/datasets/faces/validation/input, layout:/path/to/GFPGAN/datasets/faces/validation/reference, min_frame_size, target_key, input_key
+options/train_gfpgan_v1.yml: datasets.train.out_size changed to 256: the delivery does not follow (observed [{'stored': 'stream fixture', 'delivered': [512, 512]}, {'stored': [480, 854], 'delivered': [480, 854]}, {'stored': [480, 640], 'delivered': [480, 640]}, {'stored': [480, 480], 'delivered': [480, 480]}, {'stored': [640, 480], 'delivered': [640, 480]}, {'stored': [854, 480], 'delivered': [854, 480]}])
+3 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/GFPGAN/datasets/faces/validation/reference, /path/to/GFPGAN/datasets/faces/validation/input, /path/to/GFPGAN/datasets/ffhq/ffhq_512)
+options/train_gfpgan_v1.yml: datasets.train.use_hflip switched to False: changes the delivery
+FAIL  patch: declared 512 (options/train_gfpgan_v1.yml: datasets.train.out_size); stored [480, 854] delivered [480, 854]; stored [480, 640] delivered [480, 640]; stored [480, 480] delivered [480, 480]; stored [640, 480] delivered [640, 480]; stored [854, 480] delivered [854, 480]
+FAIL  options/train_gfpgan_v1.yml: datasets.train.out_size changed to 256: the delivery does not follow (observed [{'stored': 'stream fixture', 'delivered': [512, 512]}, {'stored': [480, 854], 'delivered': [480, 854]}, {'stored': [480, 640], 'delivered': [480, 640]}, {'stored': [480, 480], 'delivered': [480, 480]}, {'stored': [640, 480], 'delivered': [640, 480]}, {'stored': [854, 480], 'delivered': [854, 480]}])
+```
+
+
+#### What it wrote
+
+Certificate: ❌ FAIL (2 FAIL); 13.3 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -66,6 +120,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

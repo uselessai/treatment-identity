@@ -1,0 +1,3 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zMgfrOFR/datasets/OldFilmRestoration/train/REDS/train_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zMgfrOFR/datasets/OldFilmRestoration/val/miniREDS/GT/val_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zMgfrOFR/datasets/OldFilmRestoration/val/miniREDS/LQ/val_sharp_degraded (stand-in files added)

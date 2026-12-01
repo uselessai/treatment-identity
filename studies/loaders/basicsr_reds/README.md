@@ -45,6 +45,72 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 2 question(s): 0 answered by the person typing, 2 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| 1 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/BasicSR/datasets/REDS/train_sharp) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/BasicSR/datasets/REDS/train_sharp_bicubic/X4) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/BasicSR/datasets/REDS4/GT) | `layout` | `{"names": ["000", "001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "014", "015", "016", "017", "0…` | not asked: the wizard was sure and used what it detected |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/BasicSR/datasets/REDS4/sharp_bicubic) | `layout` | `{"names": ["000", "001", "002", "003", "004", "005", "006", "007", "008", "009", "010", "011", "012", "013", "014", "015", "016", "017", "0…` | not asked: the wizard was sure and used what it detected |
+| — | How many times smaller is the stored input than the target? | `lq_scale` | `4` | not asked: the wizard was sure and used what it detected |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `256` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"gt"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"lq"` | not asked: the wizard was sure and used what it detected |
+| — | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/BasicSR/datasets/REDS/train_sharp": "gt", "/path/to/BasicSR/datasets/REDS/train_sharp_bicubic/X4": "lq"}` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/basicsr_reds/results/created.wizard.txt):
+  /path/to/BasicSR/datasets/REDS/train_sharp (stand-in files added)
+  /path/to/BasicSR/datasets/REDS/train_sharp_bicubic/X4 (stand-in files added)
+  /path/to/BasicSR/datasets/REDS4/GT (stand-in files added)
+  /path/to/BasicSR/datasets/REDS4/sharp_bicubic (stand-in files added)
+  /path/to/BasicSR/experiments/BasicVSR_REDS_archived_20261103_143553
+  /path/to/BasicSR/tb_logger/BasicVSR_REDS_archived_20261103_143553
+used without asking (see the answers file): layout:/path/to/BasicSR/datasets/REDS4/GT, layout:/path/to/BasicSR/datasets/REDS4/sharp_bicubic, lq_scale, min_frame_size, target_key, input_key
+options/train/BasicVSR/train_BasicVSR_REDS.yml: scale changed to 2: the delivery follows
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.num_frame changed to 7: the delivery follows
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.gt_size changed to 128: the delivery follows
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_rot changed to False: the delivery follows
+4 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/BasicSR/datasets/REDS/train_sharp_bicubic/X4, /path/to/BasicSR/datasets/REDS4/sharp_bicubic, /path/to/BasicSR/datasets/REDS/train_sharp, /path/to/BasicSR/datasets/REDS4/GT)
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.test_mode switched to True: changes the delivery
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.random_reverse switched to True: changes the delivery
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_hflip switched to False: changes the delivery
+PASS  scale: declared 4 (options/train/BasicVSR/train_BasicVSR_REDS.yml: scale); target [256, 256], input [64, 64]
+PASS  input: declared 'stored' (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+PASS  frames: declared 15 (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.num_frame); 15 frame(s) per item
+PASS  patch: declared 256 (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256]
+PASS  rotation: declared 'allowed' (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_rot); 3 of 5 probes rotated
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: scale changed to 2: the delivery follows
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.num_frame changed to 7: the delivery follows
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.gt_size changed to 128: the delivery follows
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_rot changed to False: the delivery follows
+```
+
+
+#### What it wrote
+
+Certificate: ✅ PASS (9 PASS); 22.9 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -53,6 +119,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

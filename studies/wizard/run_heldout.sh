@@ -8,7 +8,7 @@
 # --dir_data its README says to set, since the default lies outside the
 # project), in one process and without the distributed launcher, since the
 # run has no GPU.
-# Answers a person gives come from oracle/; nothing else is prepared but the
+# Answers a person gives come from studies/loaders/<key>/person.wizard.json; nothing else is prepared but the
 # environment.
 cd "$(dirname "$0")/../.."
 H=/home/DATA/laura/02ImproveData/ddc_wizard_heldout
@@ -16,7 +16,7 @@ C=/home/laura/miniconda3/envs
 ENVS=/home/DATA/laura/02ImproveData/ddc_wizard_envs
 P=$C/ddc_ext/bin/python
 # No terminal for the wizard: its questions go to <key>.questions.json and the
-# answers a person gives to oracle/<key>.json, as in an unattended run. (Under
+# answers a person gives to studies/loaders/<key>/person.wizard.json, as in an unattended run. (Under
 # timeout a terminal question would stop the process without being shown.)
 t() { local k=$1 d=$2; shift 2; timeout 3600 "${PY_FOR:-$P}" studies/wizard/trial.py "$k" "$d" "$@" </dev/null 2>&1 | tail -1; }
 

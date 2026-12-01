@@ -35,6 +35,49 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 4 question(s): 3 answered by the person typing, 1 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Configuration values to set before the run (key path: value), such as the data folders | `set` | `{"train_data_loader.video_root": "datasets/youtube-vos/JPEGImages", "train_data_loader.flow_root": "datasets/youtube-vos/flows", "train_dat…` | written by the person before the run |
+| — | Python lines to run before the training command (such as a folder of extra packages) | `setup` | `["import sys; sys.path.insert(0, '/path/to/envpropainter')", "import torch; torch.cuda.device_count = lambda: 1  # the run divides its batc…` | written by the person before the run |
+| 1 | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/ProPainter/datasets/youtube-vos/JPEGImages": "gt"}` | **typed by the person** |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ProPainter/datasets/youtube-vos/JPEGImages) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 3 | Which entry of a dataset item is the target? | `target_key` | `0` | **typed by the person** |
+| 4 | Which entry of a dataset item is the model input? | `input_key` | `{"masked_by": 1}` | **typed by the person** |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `240` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/propainter/results/created.wizard.txt):
+  /path/to/ProPainter/configs/.ddc_wizard_train_propainter.json
+  /path/to/ProPainter/datasets/youtube-vos/JPEGImages (stand-in files added)
+0 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/ProPainter/datasets/youtube-vos/JPEGImages)
+```
+
+
+#### What it wrote
+
+Certificate: ➖ INCONCLUSIVE (); 24.6 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -43,6 +86,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

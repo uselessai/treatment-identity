@@ -51,39 +51,39 @@ VOCABULARY = {
 #: ``python -m treatment_identity requirements``; docs/CONTRACTS.md explains it.
 SPEC = {
     "frames": ("a whole number ≥ 1", "5",
-              "DDC stores a clip in which every pixel of frame i has the value i, asks the loader for items "
-              "and counts the frames in each: PASS if each item has this many",
+               "DDC stores a clip in which every pixel of frame i has the value i, asks the loader for items "
+               "and counts the frames in each: PASS if each item has this many",
                "adapter, wizard"),
     "window": ("moves | fixed", "moves",
-              "the same clip (frame i painted with the number i): DDC asks for 8 items and reads which "
-              "frames each one holds. 'moves' if the 8 items do not all hold the same frames, 'fixed' if "
-              "they all do. Not applicable (N/A) to loaders of single images",
+               "the same clip (frame i painted with the number i): DDC asks for 8 items and reads which "
+               "frames each one holds. 'moves' if the 8 items do not all hold the same frames, 'fixed' if "
+               "they all do. Not applicable (N/A) to loaders of single images",
                "adapter, wizard"),
     "patch": ("a whole number, or [height, width]", "256",
-             "DDC stores pictures of six sizes (a 512 x 512 square and five of other proportions) and "
-             "measures the ground truth that comes back: PASS if all six have this size",
+              "DDC stores pictures of six sizes (a 512 x 512 square and five of other proportions) and "
+              "measures the ground truth that comes back: PASS if all six have this size",
               "adapter, wizard"),
     "short_side": ("a whole number", "256",
-                  "the same six sizes: PASS if the shorter side of every delivered ground truth is this",
+                   "the same six sizes: PASS if the shorter side of every delivered ground truth is this",
                    "adapter, wizard"),
     "scale": ("a whole number ≥ 1", "4",
-             "the height of the delivered ground truth divided by the height of the delivered input",
+              "the height of the delivered ground truth divided by the height of the delivered input",
               "adapter, wizard"),
     "input": ("stored | made", "stored",
-             "DDC stores a checkerboard as the degraded input and a flat grey as the ground truth, and "
-             "asks for 8 items: 'stored' if the checkerboard arrives in all 8 (the input is read from "
-             "disk), 'made' if in none (the input is made from the ground truth)",
+              "DDC stores a checkerboard as the degraded input and a flat grey as the ground truth, and "
+              "asks for 8 items: 'stored' if the checkerboard arrives in all 8 (the input is read from "
+              "disk), 'made' if in none (the input is made from the ground truth)",
               "adapter, wizard"),
     "rotation": ("none | present | allowed", "none",
-                "DDC stores pictures of bars, asks for items and looks at whether the bars arrive at an "
-                "angle: 'none' requires that no item arrives turned, 'present' that at least one does, "
-                "'allowed' accepts either",
+                 "DDC stores pictures of bars, asks for items and looks at whether the bars arrive at an "
+                 "angle: 'none' requires that no item arrives turned, 'present' that at least one does, "
+                 "'allowed' accepts either",
                  "adapter, wizard"),
     "content": ("crop | rescale | reshape", "crop",
-               "DDC stores bars of known width in pictures of five proportions, asks for items and measures "
-               "the width of the bars in what comes back, across and down: unchanged both ways is 'crop' (a "
-               "piece is cut out), changed equally is 'rescale' (resized, shape kept), changed unequally is "
-               "'reshape' (stretched)",
+                "DDC stores bars of known width in pictures of five proportions, asks for items and measures "
+                "the width of the bars in what comes back, across and down: unchanged both ways is 'crop' (a "
+                "piece is cut out), changed equally is 'rescale' (resized, shape kept), changed unequally is "
+                "'reshape' (stretched)",
                 "adapter, wizard"),
     "value_range": ("[low, high]", "[0, 1]",
                     "DDC stores an image with pure black (0) and pure white (255) pixels, asks the loader for "
@@ -91,18 +91,18 @@ SPEC = {
                     "ground truth): PASS if both lie between low and high",
                     "adapter, wizard"),
     "channels": ("a whole number ≥ 1", "3",
-                "the number of channels of the delivered ground truth (of the input, when there is no ground "
-                "truth): 3 for colour, 1 for grey",
+                 "the number of channels of the delivered ground truth (of the input, when there is no ground "
+                 "truth): 3 for colour, 1 for grey",
                  "adapter, wizard"),
     "operator_order": ("fixed | random", "random",
-                      "DDC asks for 12 items and notes, for each one, the order in which the operations (blur, "
-                      "noise, compression, ...) ran: 'fixed' if the order was the same in all 12, 'random' if it "
-                      "changed. DDC sees the operations only if they are recorded: through the wizard always, "
-                      "through an adapter only those it wraps with a CallRecorder",
+                       "DDC asks for 12 items and notes, for each one, the order in which the operations (blur, "
+                       "noise, compression, ...) ran: 'fixed' if the order was the same in all 12, 'random' if it "
+                       "changed. DDC sees the operations only if they are recorded: through the wizard always, "
+                       "through an adapter only those it wraps with a CallRecorder",
                        "adapter with a CallRecorder, wizard"),
     "operations": ("{function: times per delivered frame}", "{sharpen: 1}",
-                  "in the same 12 items, how many times each named operation ran, divided by the frames "
-                  "delivered: PASS if it matches the number written ({sharpen: 1} is one sharpening per frame)",
+                   "in the same 12 items, how many times each named operation ran, divided by the frames "
+                   "delivered: PASS if it matches the number written ({sharpen: 1} is one sharpening per frame)",
                    "adapter with a CallRecorder, wizard"),
 }
 #: The keys a contract file can have at its top level.

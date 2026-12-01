@@ -1,0 +1,3 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/REDS/train_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/degraded (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/gt (stand-in files added)

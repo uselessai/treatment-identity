@@ -1,0 +1,6 @@
+/home/DATA/laura/02ImproveData/zRestormer/Deraining/Datasets/test/Rain100L/input (stand-in files added)
+/home/DATA/laura/02ImproveData/zRestormer/Deraining/Datasets/test/Rain100L/target (stand-in files added)
+/home/DATA/laura/02ImproveData/zRestormer/Deraining/Datasets/train/Rain13K/input (stand-in files added)
+/home/DATA/laura/02ImproveData/zRestormer/Deraining/Datasets/train/Rain13K/target (stand-in files added)
+/home/DATA/laura/02ImproveData/zRestormer/experiments/Deraining_Restormer_archived_20261103_144030
+/home/DATA/laura/02ImproveData/zRestormer/tb_logger/Deraining_Restormer_archived_20261103_144030

@@ -1,0 +1,6 @@
+/home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS/train_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS/train_sharp_bicubic/X4 (stand-in files added)
+/home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/GT (stand-in files added)
+/home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/sharp_bicubic (stand-in files added)
+/home/DATA/laura/02ImproveData/zBasicSR/experiments/BasicVSR_REDS_archived_20261103_143922
+/home/DATA/laura/02ImproveData/zBasicSR/tb_logger/BasicVSR_REDS_archived_20261103_143922

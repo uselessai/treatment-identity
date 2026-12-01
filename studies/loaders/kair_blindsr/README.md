@@ -59,6 +59,54 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 2 question(s): 2 answered by the person typing, 0 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| 1 | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/KAIR/trainsets/trainH": "gt"}` | **typed by the person** |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/KAIR/trainsets/trainH) | `layout` | `{"images": 16, "ext": ".png"}` | **typed by the person** |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `320` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"H"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"L"` | not asked: the wizard was sure and used what it detected |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/kair_blindsr/results/created.wizard.txt):
+  /path/to/KAIR/trainsets/trainH (stand-in files added)
+used without asking (see the answers file): min_frame_size, target_key, input_key
+options/train_bsrgan_x4_psnr.json: scale changed to 2: the delivery follows
+options/train_bsrgan_x4_psnr.json: datasets.train.H_size changed to 240: the run failed: ValueError: img size (240X240) is too small!
+2 true/false setting(s) in the loader's part of the configuration (data folders: /home/laura/KAIR/trainsets/trainH)
+options/train_bsrgan_x4_psnr.json: datasets.train.use_sharp switched to True: changes nothing in the delivery
+PASS  scale: declared 4 (options/train_bsrgan_x4_psnr.json: scale); target [288, 288], input [72, 72]
+FAIL  patch: declared 320 (options/train_bsrgan_x4_psnr.json: datasets.train.H_size); stored stream fixture delivered [288, 288]; stored [480, 854] delivered [288, 288]; stored [480, 640] delivered [288, 288]; stored [480, 480] delivered [288, 288]; stored [640, 480] delivered [288, 288]; stored [854, 480] delivered [288, 288]
+PASS  options/train_bsrgan_x4_psnr.json: scale changed to 2: the delivery follows
+SKIP  options/train_bsrgan_x4_psnr.json: datasets.train.H_size changed to 240: the run failed: ValueError: img size (240X240) is too small!
+```
+
+
+#### What it wrote
+
+Certificate: ❌ FAIL (1 FAIL, 2 PASS, 1 SKIP); 13.1 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -67,6 +115,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

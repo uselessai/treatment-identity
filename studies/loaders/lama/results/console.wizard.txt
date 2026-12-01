@@ -1,0 +1,570 @@
+_g): ReLU(inplace=True)
+      )
+      (conv2): FFC_BN_ACT(
+        (ffc): FFC(
+          (convl2l): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convl2g): Conv2d(128, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2l): Conv2d(384, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2g): SpectralTransform(
+            (downsample): Identity()
+            (conv1): Sequential(
+              (0): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (fu): FourierUnit(
+              (conv_layer): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (bn): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (relu): ReLU(inplace=True)
+            )
+            (conv2): Conv2d(192, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          )
+          (gate): Identity()
+        )
+        (bn_l): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (bn_g): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (act_l): ReLU(inplace=True)
+        (act_g): ReLU(inplace=True)
+      )
+    )
+    (12): FFCResnetBlock(
+      (conv1): FFC_BN_ACT(
+        (ffc): FFC(
+          (convl2l): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convl2g): Conv2d(128, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2l): Conv2d(384, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2g): SpectralTransform(
+            (downsample): Identity()
+            (conv1): Sequential(
+              (0): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (fu): FourierUnit(
+              (conv_layer): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (bn): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (relu): ReLU(inplace=True)
+            )
+            (conv2): Conv2d(192, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          )
+          (gate): Identity()
+        )
+        (bn_l): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (bn_g): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (act_l): ReLU(inplace=True)
+        (act_g): ReLU(inplace=True)
+      )
+      (conv2): FFC_BN_ACT(
+        (ffc): FFC(
+          (convl2l): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convl2g): Conv2d(128, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2l): Conv2d(384, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2g): SpectralTransform(
+            (downsample): Identity()
+            (conv1): Sequential(
+              (0): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (fu): FourierUnit(
+              (conv_layer): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (bn): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (relu): ReLU(inplace=True)
+            )
+            (conv2): Conv2d(192, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          )
+          (gate): Identity()
+        )
+        (bn_l): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (bn_g): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (act_l): ReLU(inplace=True)
+        (act_g): ReLU(inplace=True)
+      )
+    )
+    (13): FFCResnetBlock(
+      (conv1): FFC_BN_ACT(
+        (ffc): FFC(
+          (convl2l): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convl2g): Conv2d(128, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2l): Conv2d(384, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2g): SpectralTransform(
+            (downsample): Identity()
+            (conv1): Sequential(
+              (0): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (fu): FourierUnit(
+              (conv_layer): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (bn): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (relu): ReLU(inplace=True)
+            )
+            (conv2): Conv2d(192, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          )
+          (gate): Identity()
+        )
+        (bn_l): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (bn_g): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (act_l): ReLU(inplace=True)
+        (act_g): ReLU(inplace=True)
+      )
+      (conv2): FFC_BN_ACT(
+        (ffc): FFC(
+          (convl2l): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convl2g): Conv2d(128, 384, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2l): Conv2d(384, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False, padding_mode=reflect)
+          (convg2g): SpectralTransform(
+            (downsample): Identity()
+            (conv1): Sequential(
+              (0): Conv2d(384, 192, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (1): BatchNorm2d(192, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (2): ReLU(inplace=True)
+            )
+            (fu): FourierUnit(
+              (conv_layer): Conv2d(384, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+              (bn): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              (relu): ReLU(inplace=True)
+            )
+            (conv2): Conv2d(192, 384, kernel_size=(1, 1), stride=(1, 1), bias=False)
+          )
+          (gate): Identity()
+        )
+        (bn_l): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (bn_g): BatchNorm2d(384, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (act_l): ReLU(inplace=True)
+        (act_g): ReLU(inplace=True)
+      )
+    )
+    (14): ConcatTupleLayer()
+    (15): ConvTranspose2d(512, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1))
+    (16): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (17): ReLU(inplace=True)
+    (18): ConvTranspose2d(256, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1))
+    (19): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (20): ReLU(inplace=True)
+    (21): ConvTranspose2d(128, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), output_padding=(1, 1))
+    (22): BatchNorm2d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (23): ReLU(inplace=True)
+    (24): ReflectionPad2d((3, 3, 3, 3))
+    (25): Conv2d(64, 3, kernel_size=(7, 7), stride=(1, 1))
+    (26): Sigmoid()
+  )
+)
+[2026-11-03 14:59:33,121][root][INFO] - Make discriminator pix2pixhd_nlayer
+[2026-11-03 14:59:33,144][root][INFO] - Make visualizer directory
+[2026-11-03 14:59:33,145][root][INFO] - Make evaluator default
+[2026-11-03 14:59:38,102][saicinpainting.evaluation.losses.base_loss][INFO] - FIDscore init called
+[2026-11-03 14:59:38,102][saicinpainting.evaluation.losses.fid.inception][INFO] - fid_inception_v3 called
+[2026-11-03 14:59:38,319][saicinpainting.evaluation.losses.fid.inception][INFO] - models.inception_v3 done
+[2026-11-03 14:59:38,375][saicinpainting.evaluation.losses.fid.inception][INFO] - fid_inception_v3 patching done
+[2026-11-03 14:59:39,082][saicinpainting.evaluation.losses.fid.inception][INFO] - fid_inception_v3 weights downloaded
+[2026-11-03 14:59:39,106][saicinpainting.evaluation.losses.fid.inception][INFO] - fid_inception_v3 weights loaded into model
+[2026-11-03 14:59:39,108][saicinpainting.evaluation.losses.base_loss][INFO] - FIDscore init done
+[2026-11-03 14:59:39,109][saicinpainting.evaluation.evaluator][INFO] - <class 'saicinpainting.evaluation.evaluator.InpaintingEvaluatorOnline'> init called
+[2026-11-03 14:59:39,110][saicinpainting.evaluation.evaluator][INFO] - <class 'saicinpainting.evaluation.evaluator.InpaintingEvaluatorOnline'> init done
+[2026-11-03 14:59:39,110][root][INFO] - Make evaluator default
+[2026-11-03 14:59:39,742][saicinpainting.evaluation.losses.base_loss][INFO] - FIDscore init called
+[2026-11-03 14:59:39,743][saicinpainting.evaluation.losses.base_loss][INFO] - FIDscore init done
+[2026-11-03 14:59:39,743][saicinpainting.evaluation.evaluator][INFO] - <class 'saicinpainting.evaluation.evaluator.InpaintingEvaluatorOnline'> init called
+[2026-11-03 14:59:39,744][saicinpainting.evaluation.evaluator][INFO] - <class 'saicinpainting.evaluation.evaluator.InpaintingEvaluatorOnline'> init done
+[2026-11-03 14:59:39,744][saicinpainting.training.trainers.base][INFO] - Discriminator
+NLayerDiscriminator(
+  (model0): Sequential(
+    (0): Conv2d(3, 64, kernel_size=(4, 4), stride=(2, 2), padding=(2, 2))
+    (1): LeakyReLU(negative_slope=0.2, inplace=True)
+  )
+  (model1): Sequential(
+    (0): Conv2d(64, 128, kernel_size=(4, 4), stride=(2, 2), padding=(2, 2))
+    (1): BatchNorm2d(128, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): LeakyReLU(negative_slope=0.2, inplace=True)
+  )
+  (model2): Sequential(
+    (0): Conv2d(128, 256, kernel_size=(4, 4), stride=(2, 2), padding=(2, 2))
+    (1): BatchNorm2d(256, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): LeakyReLU(negative_slope=0.2, inplace=True)
+  )
+  (model3): Sequential(
+    (0): Conv2d(256, 512, kernel_size=(4, 4), stride=(2, 2), padding=(2, 2))
+    (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): LeakyReLU(negative_slope=0.2, inplace=True)
+  )
+  (model4): Sequential(
+    (0): Conv2d(512, 512, kernel_size=(4, 4), stride=(1, 1), padding=(2, 2))
+    (1): BatchNorm2d(512, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+    (2): LeakyReLU(negative_slope=0.2, inplace=True)
+  )
+  (model5): Sequential(
+    (0): Conv2d(512, 1, kernel_size=(4, 4), stride=(1, 1), padding=(2, 2))
+  )
+)
+Loading weights for net_encoder
+[2026-11-03 14:59:40,331][saicinpainting.training.trainers.base][INFO] - BaseInpaintingTrainingModule init done
+[2026-11-03 14:59:40,379][saicinpainting.training.data.datasets][INFO] - Make train dataloader default from /home/laura/02ImproveData/zLaMa/celeba-hq-dataset//train_256. Using mask generator=mixed
+[2026-11-03 14:59:40,426][__main__][CRITICAL] - Training failed due to dataset captured:
+Traceback (most recent call last):
+  File "bin/train.py", line 64, in main
+    trainer.fit(training_model)
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/trainer/trainer.py", line 499, in fit
+    self.dispatch()
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/trainer/trainer.py", line 546, in dispatch
+    self.accelerator.start_training(self)
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/accelerators/accelerator.py", line 73, in start_training
+    self.training_type_plugin.start_training(trainer)
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/plugins/training_type/training_type_plugin.py", line 114, in start_training
+    self._results = trainer.run_train()
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/trainer/trainer.py", line 620, in run_train
+    self.train_loop.reset_train_val_dataloaders(model)
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/trainer/training_loop.py", line 218, in reset_train_val_dataloaders
+    self.trainer.reset_train_dataloader(model)
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/trainer/data_loading.py", line 198, in reset_train_dataloader
+    self.train_dataloader = self.request_dataloader(model.train_dataloader)
+  File "/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/pytorch_lightning/trainer/data_loading.py", line 398, in request_dataloader
+    dataloader = dataloader_fx()
+  File "/home/DATA/laura/02ImproveData/zLaMa/saicinpainting/training/trainers/base.py", line 130, in train_dataloader
+    dataloader = make_default_train_dataloader(**self.config.data.train)
+  File "/home/DATA/laura/02ImproveData/zLaMa/saicinpainting/training/data/datasets.py", line 245, in make_default_train_dataloader
+    dataloader = DataLoader(dataset, **dataloader_kwargs)
+  File "/home/DATA/laura/02ImproveData/github/treatment-identity/treatment_identity/wizard.py", line 365, in stop
+    raise Captured(dataset)
+treatment_identity.wizard.Captured: dataset captured
+
+{
+  "loader": "InpaintingTrainDataset",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        3,
+        512,
+        512
+      ],
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        3,
+        512,
+        512
+      ],
+      "shape": [
+        512,
+        512,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": true,
+    "recorded": "every call of the project's code",
+    "draws": 12,
+    "frames": 12,
+    "operations": {
+      "albumentations.core.composition.__call__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "enum.__call__": {
+        "per_frame": 0.333,
+        "draws": 4
+      },
+      "numpy.core.overrides.clip": {
+        "per_frame": 7.167,
+        "draws": 4
+      },
+      "numpy.core.overrides.transpose": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.issubdtype": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.choice": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.randint": {
+        "per_frame": 22.25,
+        "draws": 12
+      },
+      "numpy.zeros": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "saicinpainting/training/data/datasets.py:InpaintingTrainDataset.__getitem__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "saicinpainting/training/data/datasets.py:InpaintingTrainDataset.__len__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "saicinpainting/training/data/masks.py:MixedMaskGenerator.__call__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "saicinpainting/training/data/masks.py:RandomIrregularMaskGenerator.__call__": {
+        "per_frame": 0.333,
+        "draws": 4
+      },
+      "saicinpainting/training/data/masks.py:RandomRectangleMaskGenerator.__call__": {
+        "per_frame": 0.667,
+        "draws": 8
+      },
+      "saicinpainting/training/data/masks.py:make_random_irregular_mask": {
+        "per_frame": 0.333,
+        "draws": 4
+      },
+      "saicinpainting/training/data/masks.py:make_random_rectangle_mask": {
+        "per_frame": 0.667,
+        "draws": 8
+      }
+    },
+    "order": "fixed",
+    "callers": 3,
+    "changing": {},
+    "note": "each of 3 functions made its calls in the same order in every draw"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          480,
+          854
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          480,
+          640
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          480,
+          480
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          640,
+          480
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          854,
+          480
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0016,
+          "scale_y": 1.0,
+          "delivered_aspect": 1.7821,
+          "anisotropy": 0.0016
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0044,
+          "scale_y": 1.0,
+          "delivered_aspect": 1.3392,
+          "anisotropy": 0.0044
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0,
+          "scale_y": 1.0,
+          "delivered_aspect": 1.0,
+          "anisotropy": 0.0
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0,
+          "scale_y": 1.0,
+          "delivered_aspect": 0.75,
+          "anisotropy": 0.0
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0,
+          "scale_y": 1.0026,
+          "delivered_aspect": 0.5606,
+          "anisotropy": 0.0026
+        }
+      ],
+      "max_anisotropy": 0.0044,
+      "at_source_aspect": 1.3333,
+      "mean_scale": 1.0012,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 1,
+    "draws": 8,
+    "distinct_windows": null,
+    "digest": "6ff7086e26ca1d6f",
+    "note": "1 frame(s) per item; single image: there is no window to move"
+  },
+  "input_source": {
+    "source": "manufactures its input",
+    "draws": 8,
+    "read_votes": 0,
+    "checkerboard_scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "the stored checkerboard was delivered in none of 8 draws"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    },
+    {
+      "setting": "configs/training/data/abl-04-256-mh-dist-celeba.yaml: train.dataloader_kwargs.shuffle",
+      "effect": "not switched",
+      "note": "the order in which the DataLoader draws items; DDC asks the dataset for items by index and does not see it"
+    }
+  ]
+}
+
+--- stderr ---
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'hydra/overrides': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'trainer/any_gpu_large_ssim_ddp_final_celeba': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'evaluator/default_inpainted': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'visualizer/directory': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'optimizers/default_optimizers': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'discriminator/pix2pixhd_nlayer': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'generator/ffc_resnet_075': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'data/abl-04-256-mh-dist-celeba': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/hydra/core/default_element.py:122: UserWarning: In 'location/celeba_example': Usage of deprecated keyword in package header '# @package _group_'.
+See https://hydra.cc/docs/next/upgrades/1.0_to_1.1/changes_to_package_header for more information
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_envs/envlama/omegaconf/resolvers/__init__.py:12: UserWarning: The `env` resolver is deprecated, see https://github.com/omry/omegaconf/issues/573
+  warnings.warn(
+/home/laura/miniconda3/envs/open-mmlab/lib/python3.8/site-packages/torchvision/models/_utils.py:208: UserWarning: The parameter 'pretrained' is deprecated since 0.13 and may be removed in the future, please use 'weights' instead.
+  warnings.warn(
+/home/laura/miniconda3/envs/open-mmlab/lib/python3.8/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=VGG16_Weights.IMAGENET1K_V1`. You can also use `weights=VGG16_Weights.DEFAULT` to get the most up-to-date weights.
+  warnings.warn(msg)
+/home/laura/miniconda3/envs/open-mmlab/lib/python3.8/site-packages/torchvision/models/_utils.py:223: UserWarning: Arguments other than a weight enum or `None` for 'weights' are deprecated since 0.13 and may be removed in the future. The current behavior is equivalent to passing `weights=None`.
+  warnings.warn(msg)
+/home/laura/miniconda3/envs/open-mmlab/lib/python3.8/site-packages/torchvision/models/inception.py:43: FutureWarning: The default weight initialization of inception_v3 will be changed in future releases of torchvision. If you wish to keep the old behavior (which leads to long initialization times due to scipy/scipy#11299), please set init_weights=True.
+  warnings.warn(
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+
+  | Name           | Type                      | Params
+-------------------------------------------------------------
+0 | generator      | FFCResNetGenerator        | 27.0 M
+1 | discriminator  | NLayerDiscriminator       | 7.0 M 
+2 | val_evaluator  | InpaintingEvaluatorOnline | 36.5 M
+3 | test_evaluator | InpaintingEvaluatorOnline | 36.5 M
+4 | loss_l1        | L1Loss                    | 0     
+5 | loss_resnet_pl | ResNetPL                  | 23.6 M
+-------------------------------------------------------------
+34.0 M    Trainable params
+74.8 M    Non-trainable params
+108 M     Total params
+435.444   Total estimated model params size (MB)
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/lama.created.txt):
+  /home/DATA/laura/02ImproveData/zLaMa/experiments/laura_2026-11-03_14-59-32_train_lama-fourier-celeba_
+  /home/DATA/laura/02ImproveData/zLaMa/tb_logs/laura_2026-11-03_14-59-32_train_lama-fourier-celeba_
+  /home/laura/02ImproveData/zLaMa/celeba-hq-dataset/train_256 (stand-in files added)
+  /home/laura/02ImproveData/zLaMa/celeba-hq-dataset/val_256 (stand-in files added)
+used without asking (see the answers file): layout:/home/laura/02ImproveData/zLaMa/celeba-hq-dataset/val_256, min_frame_size, target_key, input_key
+configs/training/data/abl-04-256-mh-dist-celeba.yaml: train.out_size changed to 128: the delivery does not follow (observed [{'stored': 'stream fixture', 'delivered': [512, 512]}, {'stored': [480, 854], 'delivered': [480, 854]}, {'stored': [480, 640], 'delivered': [480, 640]}, {'stored': [480, 480], 'delivered': [480, 480]}, {'stored': [640, 480], 'delivered': [640, 480]}, {'stored': [854, 480], 'delivered': [854, 480]}])
+1 true/false setting(s) in the loader's part of the configuration (data folders: /home/DATA/laura/02ImproveData/zLaMa/celeba-hq-dataset/train_256, /home/DATA/laura/02ImproveData/zLaMa/celeba-hq-dataset/val_256)
+FAIL  patch: declared 256 (configs/training/data/abl-04-256-mh-dist-celeba.yaml: train.out_size); stored stream fixture delivered [512, 512]; stored [480, 854] delivered [480, 854]; stored [480, 640] delivered [480, 640]; stored [480, 480] delivered [480, 480]; stored [640, 480] delivered [640, 480]; stored [854, 480] delivered [854, 480]
+FAIL  configs/training/data/abl-04-256-mh-dist-celeba.yaml: train.out_size changed to 128: the delivery does not follow (observed [{'stored': 'stream fixture', 'delivered': [512, 512]}, {'stored': [480, 854], 'delivered': [480, 854]}, {'stored': [480, 640], 'delivered': [480, 640]}, {'stored': [480, 480], 'delivered': [480, 480]}, {'stored': [640, 480], 'delivered': [640, 480]}, {'stored': [854, 480], 'delivered': [854, 480]}])

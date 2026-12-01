@@ -41,6 +41,57 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 3 question(s): 3 answered by the person typing, 0 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Files to write in the project before the run | `files` | `{"data/REDS/meta_info_reds4_train.txt": "000 100 (720,1280,3)\n001 100 (720,1280,3)\n"}` | written by the person before the run |
+| 1 | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/mmagic/data/REDS/train_sharp": "gt", "/path/to/mmagic/data/REDS/train_sharp_bicubic/X4": "lq"}` | **typed by the person** |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/mmagic/data/REDS/train_sharp) | `layout` | `{"names": ["000", "001"], "frames": 100, "ext": ".png", "template": "{:08d}"}` | **typed by the person** |
+| 3 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/mmagic/data/REDS/train_sharp_bicubic/X4) | `layout` | `{"names": ["000", "001"], "frames": 100, "ext": ".png", "template": "{:08d}"}` | **typed by the person** |
+| — | How many times smaller is the stored input than the target? | `lq_scale` | `4` | not asked: the wizard was sure and used what it detected |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `256` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"data_samples.gt_img"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"inputs"` | not asked: the wizard was sure and used what it detected |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/mmagic/results/created.wizard.txt):
+  /path/to/mmagic/data/REDS/train_sharp (stand-in files added)
+  /path/to/mmagic/data/REDS/train_sharp_bicubic/X4 (stand-in files added)
+used without asking (see the answers file): lq_scale, min_frame_size, target_key, input_key
+configs/basicvsr/basicvsr_2xb4_reds4.py: scale changed to 2: the delivery follows
+configs/basicvsr/basicvsr_2xb4_reds4.py: gt_patch_size changed to 128: the delivery follows
+0 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/mmagic/data/REDS/train_sharp_bicubic/X4, /path/to/mmagic/data/REDS/train_sharp)
+PASS  scale: declared 4 (configs/basicvsr/basicvsr_2xb4_reds4.py: scale); target [256, 256], input [64, 64]
+PASS  patch: declared 256 (configs/basicvsr/basicvsr_2xb4_reds4.py: gt_patch_size); all 6 stored sizes delivered as [256, 256]
+PASS  configs/basicvsr/basicvsr_2xb4_reds4.py: scale changed to 2: the delivery follows
+PASS  configs/basicvsr/basicvsr_2xb4_reds4.py: gt_patch_size changed to 128: the delivery follows
+```
+
+
+#### What it wrote
+
+Certificate: ✅ PASS (4 PASS); 23.4 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -49,6 +100,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

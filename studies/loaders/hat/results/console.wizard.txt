@@ -1,0 +1,415 @@
+Disable distributed.
+Path already exists. Rename it to /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch_archived_20261103_154312
+Path already exists. Rename it to /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/tb_logger/train_HAT_SRx2_from_scratch_archived_20261103_154312
+{
+  "loader": "PairedImageDataset",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        3,
+        64,
+        64
+      ],
+      "shape": [
+        64,
+        64,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        3,
+        128,
+        128
+      ],
+      "shape": [
+        128,
+        128,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": false,
+    "note": "no operator calls were seen"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          128,
+          128
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole; 3 of 5 probes arrive rotated (by 90, 90, 90 degrees)",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 1.7894,
+          "anisotropy": 0.0057,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0106,
+          "scale_y": 0.9867,
+          "delivered_aspect": 1.3657,
+          "anisotropy": 0.0237
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 1.0058,
+          "anisotropy": 0.0057,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0113,
+          "scale_y": 0.9861,
+          "delivered_aspect": 0.7691,
+          "anisotropy": 0.0249
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 0.5653,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        }
+      ],
+      "max_anisotropy": 0.0249,
+      "at_source_aspect": 0.75,
+      "mean_scale": 1.0058,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5,
+      "rotated_probes": 3,
+      "rotation_deg": [
+        90.0,
+        90.0,
+        90.0
+      ]
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 1,
+    "draws": 8,
+    "distinct_windows": null,
+    "digest": "53e28fd620e3c72e",
+    "note": "1 frame(s) per item; single image: there is no window to move"
+  },
+  "input_source": {
+    "source": "reads a pre-rendered input",
+    "draws": 8,
+    "read_votes": 8,
+    "checkerboard_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "the stored checkerboard was delivered in all 8 draws"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    },
+    {
+      "setting": "options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_hflip",
+      "from": true,
+      "to": false,
+      "effect": "changes the delivery",
+      "changes": {
+        "rotated probes": {
+          "before": 3,
+          "after": 2
+        },
+        "delivered values": {
+          "before": "53e28fd620e3c72e",
+          "after": "3800e1696083fa0a"
+        }
+      },
+      "error": null
+    },
+    {
+      "setting": "options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_shuffle",
+      "effect": "not switched",
+      "note": "the order in which the DataLoader draws items; DDC asks the dataset for items by index and does not see it"
+    }
+  ]
+}
+
+--- stderr ---
+/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/site-packages/torchvision/transforms/functional_tensor.py:5: UserWarning: The torchvision.transforms.functional_tensor module is deprecated in 0.15 and will be **removed in 0.17**. Please don't rely on it. You probably just need to use APIs in torchvision.transforms.functional or in torchvision.transforms.v2.functional.
+  warnings.warn(
+2026-11-03 15:43:12,761 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.4.2
+	PyTorch: 2.1.2
+	TorchVision: 0.16.2
+2026-11-03 15:43:12,761 INFO: 
+  name: train_HAT_SRx2_from_scratch
+  model_type: HATModel
+  scale: 2
+  num_gpu: 0
+  manual_seed: 0
+  datasets:[
+    train:[
+      name: DF2K
+      type: PairedImageDataset
+      dataroot_gt: datasets/DF2K/DF2K_HR_sub
+      dataroot_lq: datasets/DF2K/DF2K_bicx2_sub
+      meta_info_file: hat/data/meta_info/meta_info_DF2Ksub_GT.txt
+      io_backend:[
+        type: disk
+      ]
+      gt_size: 128
+      use_hflip: True
+      use_rot: True
+      use_shuffle: True
+      num_worker_per_gpu: 6
+      batch_size_per_gpu: 4
+      dataset_enlarge_ratio: 1
+      prefetch_mode: None
+      phase: train
+      scale: 2
+    ]
+    val_1:[
+      name: Set5
+      type: PairedImageDataset
+      dataroot_gt: ./datasets/Set5/GTmod2
+      dataroot_lq: ./datasets/Set5/LRbicx2
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 2
+    ]
+    val_2:[
+      name: Set14
+      type: PairedImageDataset
+      dataroot_gt: ./datasets/Set14/GTmod2
+      dataroot_lq: ./datasets/Set14/LRbicx2
+      io_backend:[
+        type: disk
+      ]
+      phase: val
+      scale: 2
+    ]
+  ]
+  network_g:[
+    type: HAT
+    upscale: 2
+    in_chans: 3
+    img_size: 64
+    window_size: 16
+    compress_ratio: 3
+    squeeze_factor: 30
+    conv_scale: 0.01
+    overlap_ratio: 0.5
+    img_range: 1.0
+    depths: [6, 6, 6, 6, 6, 6]
+    embed_dim: 180
+    num_heads: [6, 6, 6, 6, 6, 6]
+    mlp_ratio: 2
+    upsampler: pixelshuffle
+    resi_connection: 1conv
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    experiments_root: /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch
+    models: /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch/models
+    training_states: /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch/training_states
+    log: /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch
+    visualization: /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch/visualization
+  ]
+  train:[
+    ema_decay: 0.999
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      weight_decay: 0
+      betas: [0.9, 0.99]
+    ]
+    scheduler:[
+      type: MultiStepLR
+      milestones: [250000, 400000, 450000, 475000]
+      gamma: 0.5
+    ]
+    total_iter: 500000
+    warmup_iter: -1
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1.0
+      reduction: mean
+    ]
+  ]
+  val:[
+    val_freq: 5000.0
+    save_img: False
+    pbar: False
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 2
+        test_y_channel: True
+        better: higher
+      ]
+      ssim:[
+        type: calculate_ssim
+        crop_border: 2
+        test_y_channel: True
+        better: higher
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 100
+    save_checkpoint_freq: 5000.0
+    use_tb_logger: True
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  dist: False
+  rank: 0
+  world_size: 1
+  auto_resume: False
+  is_train: True
+  root_path: /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT
+
+2026-11-03 15:43:13,040 INFO: Dataset [PairedImageDataset] - DF2K is built.
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/hat.created.txt):
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_HR_sub (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_bicx2_sub (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2 (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2 (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2 (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2 (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch_archived_20261103_154312
+  /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/tb_logger/train_HAT_SRx2_from_scratch_archived_20261103_154312
+used without asking (see the answers file): layout:/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2, layout:/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2, layout:/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2, layout:/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2, lq_scale, min_frame_size, target_key, input_key
+options/train/train_HAT_SRx2_from_scratch.yml: scale changed to 4: the delivery follows
+options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot changed to False: the delivery follows
+3 true/false setting(s) in the loader's part of the configuration (data folders: /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_bicx2_sub, /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_HR_sub, /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2, /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2, /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2, /home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2)
+options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_hflip switched to False: changes the delivery
+PASS  scale: declared 2 (options/train/train_HAT_SRx2_from_scratch.yml: scale); target [128, 128], input [64, 64]
+PASS  input: declared 'stored' (options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+PASS  rotation: declared 'allowed' (options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot); 3 of 5 probes rotated
+PASS  options/train/train_HAT_SRx2_from_scratch.yml: scale changed to 4: the delivery follows
+PASS  options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_rot changed to False: the delivery follows
+not required: the configuration states patch more than once, differently: [{'declared': 128, 'source': 'options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.gt_size'}, {'declared': 64, 'source': 'options/train/train_HAT_SRx2_from_scratch.yml: network_g.img_size'}]

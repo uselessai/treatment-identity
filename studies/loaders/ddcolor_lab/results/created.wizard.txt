@@ -1,0 +1,3 @@
+/home/DATA/laura/02ImproveData/zDDColor/.ddc_wizard_imagenet (stand-in files added)
+/home/DATA/laura/02ImproveData/zDDColor/experiments/train_ddcolor_l_archived_20261103_144358
+/home/DATA/laura/02ImproveData/zDDColor/tb_logger/train_ddcolor_l_archived_20261103_144358

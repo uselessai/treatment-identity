@@ -1,0 +1,713 @@
+tmpl='{:04d}.png',
+                interval_list=[
+                    1,
+                ],
+                type='GenerateSegmentIndices'),
+            dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+            dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+            dict(type='PackInputs'),
+        ],
+        type='BasicFramesDataset'),
+    num_workers=1,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+udm10_evaluator = [
+    dict(convert_to='Y', prefix='UDM10-BDx4-Y', type='PSNR'),
+    dict(convert_to='Y', prefix='UDM10-BDx4-Y', type='SSIM'),
+]
+udm10_pipeline = [
+    dict(
+        filename_tmpl='{:04d}.png',
+        interval_list=[
+            1,
+        ],
+        type='GenerateSegmentIndices'),
+    dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+    dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+    dict(type='PackInputs'),
+]
+val_cfg = dict(type='MultiValLoop')
+val_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file='meta_info_reds4_val.txt',
+        data_prefix=dict(gt='train_sharp', img='train_sharp_bicubic/X4'),
+        data_root='data/REDS',
+        depth=1,
+        fixed_seq_len=100,
+        metainfo=dict(dataset_type='reds_reds4', task_name='vsr'),
+        num_input_frames=100,
+        pipeline=[
+            dict(interval_list=[
+                1,
+            ], type='GenerateSegmentIndices'),
+            dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+            dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+            dict(type='PackInputs'),
+        ],
+        type='BasicFramesDataset'),
+    num_workers=1,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+val_evaluator = dict(
+    metrics=[
+        dict(type='PSNR'),
+        dict(type='SSIM'),
+    ], type='Evaluator')
+val_pipeline = [
+    dict(interval_list=[
+        1,
+    ], type='GenerateSegmentIndices'),
+    dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+    dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+    dict(type='PackInputs'),
+]
+vid4_bd_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file='meta_info_Vid4_GT.txt',
+        data_prefix=dict(gt='GT', img='BDx4'),
+        data_root='data/Vid4',
+        depth=1,
+        metainfo=dict(dataset_type='vid4', task_name='vsr'),
+        pipeline=[
+            dict(interval_list=[
+                1,
+            ], type='GenerateSegmentIndices'),
+            dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+            dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+            dict(type='PackInputs'),
+        ],
+        type='BasicFramesDataset'),
+    num_workers=1,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+vid4_bd_evaluator = [
+    dict(convert_to='Y', prefix='VID4-BDx4-Y', type='PSNR'),
+    dict(convert_to='Y', prefix='VID4-BDx4-Y', type='SSIM'),
+]
+vid4_bi_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file='meta_info_Vid4_GT.txt',
+        data_prefix=dict(gt='GT', img='BIx4'),
+        data_root='data/Vid4',
+        depth=1,
+        metainfo=dict(dataset_type='vid4', task_name='vsr'),
+        pipeline=[
+            dict(interval_list=[
+                1,
+            ], type='GenerateSegmentIndices'),
+            dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+            dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+            dict(type='PackInputs'),
+        ],
+        type='BasicFramesDataset'),
+    num_workers=1,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+vid4_bi_evaluator = [
+    dict(convert_to='Y', prefix='VID4-BIx4-Y', type='PSNR'),
+    dict(convert_to='Y', prefix='VID4-BIx4-Y', type='SSIM'),
+]
+vid4_data_root = 'data/Vid4'
+vid4_pipeline = [
+    dict(interval_list=[
+        1,
+    ], type='GenerateSegmentIndices'),
+    dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+    dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+    dict(type='PackInputs'),
+]
+vimeo_90k_bd_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file='meta_info_Vimeo90K_test_GT.txt',
+        data_prefix=dict(gt='GT', img='BDx4'),
+        data_root='data/vimeo90k',
+        depth=2,
+        fixed_seq_len=7,
+        load_frames_list=dict(
+            gt=[
+                'im4.png',
+            ],
+            img=[
+                'im1.png',
+                'im2.png',
+                'im3.png',
+                'im4.png',
+                'im5.png',
+                'im6.png',
+                'im7.png',
+            ]),
+        metainfo=dict(dataset_type='vimeo90k_seq', task_name='vsr'),
+        num_input_frames=7,
+        pipeline=[
+            dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+            dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+            dict(keys=[
+                'img',
+            ], type='MirrorSequence'),
+            dict(type='PackInputs'),
+        ],
+        type='BasicFramesDataset'),
+    num_workers=1,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+vimeo_90k_bd_evaluator = [
+    dict(convert_to='Y', prefix='Vimeo-90K-T-BDx4-Y', type='PSNR'),
+    dict(convert_to='Y', prefix='Vimeo-90K-T-BDx4-Y', type='SSIM'),
+]
+vimeo_90k_bi_dataloader = dict(
+    batch_size=1,
+    dataset=dict(
+        ann_file='meta_info_Vimeo90K_test_GT.txt',
+        data_prefix=dict(gt='GT', img='BIx4'),
+        data_root='data/vimeo90k',
+        depth=2,
+        fixed_seq_len=7,
+        load_frames_list=dict(
+            gt=[
+                'im4.png',
+            ],
+            img=[
+                'im1.png',
+                'im2.png',
+                'im3.png',
+                'im4.png',
+                'im5.png',
+                'im6.png',
+                'im7.png',
+            ]),
+        metainfo=dict(dataset_type='vimeo90k_seq', task_name='vsr'),
+        num_input_frames=7,
+        pipeline=[
+            dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+            dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+            dict(keys=[
+                'img',
+            ], type='MirrorSequence'),
+            dict(type='PackInputs'),
+        ],
+        type='BasicFramesDataset'),
+    num_workers=1,
+    persistent_workers=False,
+    sampler=dict(shuffle=False, type='DefaultSampler'))
+vimeo_90k_bi_evaluator = [
+    dict(convert_to='Y', prefix='Vimeo-90K-T-BIx4-Y', type='PSNR'),
+    dict(convert_to='Y', prefix='Vimeo-90K-T-BIx4-Y', type='SSIM'),
+]
+vimeo_90k_data_root = 'data/vimeo90k'
+vimeo_90k_file_list = [
+    'im1.png',
+    'im2.png',
+    'im3.png',
+    'im4.png',
+    'im5.png',
+    'im6.png',
+    'im7.png',
+]
+vimeo_90k_pipeline = [
+    dict(channel_order='rgb', key='img', type='LoadImageFromFile'),
+    dict(channel_order='rgb', key='gt', type='LoadImageFromFile'),
+    dict(keys=[
+        'img',
+    ], type='MirrorSequence'),
+    dict(type='PackInputs'),
+]
+vis_backends = [
+    dict(type='LocalVisBackend'),
+]
+visualizer = dict(
+    bgr2rgb=True,
+    fn_key='gt_path',
+    img_keys=[
+        'gt_img',
+        'input',
+        'pred_img',
+    ],
+    type='ConcatImageVisualizer',
+    vis_backends=[
+        dict(type='LocalVisBackend'),
+    ])
+work_dir = './work_dirs/basicvsr_2xb4_reds4'
+
+11/03 14:57:20 - mmengine - INFO - Loads checkpoint by http backend from path: https://download.openmmlab.com/mmediting/restorers/basicvsr/spynet_20210409-c6c1bd09.pth
+11/03 14:57:21 - mmengine - INFO - Distributed training is not used, all SyncBatchNorm (SyncBN) layers in the model will be automatically reverted to BatchNormXd layers if they are used.
+11/03 14:57:21 - mmengine - INFO - Hooks will be executed in the following order:
+before_run:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+before_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_train_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) DistSamplerSeedHook                
+ -------------------- 
+before_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_train_iter:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) BasicVisualizationHook             
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_train_epoch:
+(NORMAL      ) IterTimerHook                      
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_val_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_val_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_val_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) BasicVisualizationHook             
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_val_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+(LOW         ) ParamSchedulerHook                 
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+after_val:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_train:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(VERY_LOW    ) CheckpointHook                     
+ -------------------- 
+before_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+before_test_epoch:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+before_test_iter:
+(NORMAL      ) IterTimerHook                      
+ -------------------- 
+after_test_iter:
+(NORMAL      ) IterTimerHook                      
+(NORMAL      ) BasicVisualizationHook             
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test_epoch:
+(VERY_HIGH   ) RuntimeInfoHook                    
+(NORMAL      ) IterTimerHook                      
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+after_test:
+(VERY_HIGH   ) RuntimeInfoHook                    
+ -------------------- 
+after_run:
+(BELOW_NORMAL) LoggerHook                         
+ -------------------- 
+11/03 14:57:21 - mmengine - INFO - Working directory: ./work_dirs/basicvsr_2xb4_reds4
+11/03 14:57:21 - mmengine - INFO - Log directory: /home/DATA/laura/02ImproveData/zmmagic/work_dirs/basicvsr_2xb4_reds4/20261103_145709
+11/03 14:57:21 - mmengine - WARNING - reds_reds4 is not a meta file, simply parsed as meta information
+11/03 14:57:21 - mmengine - WARNING - vsr is not a meta file, simply parsed as meta information
+{
+  "loader": "BasicFramesDataset",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        15,
+        3,
+        64,
+        64
+      ],
+      "shape": [
+        64,
+        64,
+        3
+      ],
+      "frames": 15,
+      "range": [
+        151.0,
+        255.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        15,
+        3,
+        256,
+        256
+      ],
+      "shape": [
+        256,
+        256,
+        3
+      ],
+      "frames": 15,
+      "range": [
+        0.0,
+        255.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": true,
+    "recorded": "every call of the project's code",
+    "draws": 12,
+    "frames": 180,
+    "operations": {
+      "copy.deepcopy": {
+        "per_frame": 0.072,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/aug_shape.py:<listcomp>": {
+        "per_frame": 0.056,
+        "draws": 5
+      },
+      "mmagic/datasets/transforms/aug_shape.py:Flip.transform": {
+        "per_frame": 0.133,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/aug_shape.py:RandomTransposeHW.transform": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/crop.py:<listcomp>": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/crop.py:PairedRandomCrop.<listcomp>": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/crop.py:PairedRandomCrop.transform": {
+        "per_frame": 0.072,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/formatting.py:PackInputs.<dictcomp>": {
+        "per_frame": 0.2,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/formatting.py:PackInputs.transform": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/generate_frame_indices.py:GenerateSegmentIndices.<listcomp>": {
+        "per_frame": 0.217,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/generate_frame_indices.py:GenerateSegmentIndices.transform": {
+        "per_frame": 0.072,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/loading.py:<listcomp>": {
+        "per_frame": 0.144,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/loading.py:LoadImageFromFile._convert": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/loading.py:LoadImageFromFile._load_image": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/loading.py:LoadImageFromFile.transform": {
+        "per_frame": 0.144,
+        "draws": 12
+      },
+      "mmagic/datasets/transforms/values.py:SetValues.transform": {
+        "per_frame": 0.072,
+        "draws": 12
+      },
+      "mmagic/structures/data_sample.py:DataSample.<dictcomp>": {
+        "per_frame": 0.133,
+        "draws": 12
+      },
+      "mmagic/structures/data_sample.py:DataSample.set_predefined_data": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "mmagic/structures/data_sample.py:DataSample.set_tensor_data": {
+        "per_frame": 0.133,
+        "draws": 12
+      },
+      "mmagic/utils/img_utils.py:<listcomp>": {
+        "per_frame": 0.267,
+        "draws": 12
+      },
+      "mmagic/utils/img_utils.py:all_to_tensor": {
+        "per_frame": 0.133,
+        "draws": 12
+      },
+      "mmagic/utils/img_utils.py:can_convert_to_image": {
+        "per_frame": 2.133,
+        "draws": 12
+      },
+      "mmagic/utils/img_utils.py:image_to_tensor": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "mmcv.imflip_": {
+        "per_frame": 1.5,
+        "draws": 9
+      },
+      "mmcv.imfrombytes": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "mmcv.to_tensor": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "mmengine.fileio.backends.local_backend.get": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "mmengine.structures.base_data_element.set_field": {
+        "per_frame": 0.067,
+        "draws": 12
+      },
+      "mmengine.structures.base_data_element.set_metainfo": {
+        "per_frame": 0.133,
+        "draws": 12
+      },
+      "numpy.ascontiguousarray": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "numpy.ndarray.transpose": {
+        "per_frame": 0.833,
+        "draws": 5
+      },
+      "numpy.prod": {
+        "per_frame": 0.072,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.choice": {
+        "per_frame": 0.072,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.randint": {
+        "per_frame": 0.206,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.random": {
+        "per_frame": 0.2,
+        "draws": 12
+      },
+      "posixpath.join": {
+        "per_frame": 2.167,
+        "draws": 12
+      },
+      "torch.Tensor.contiguous": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.Tensor.permute": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.stack": {
+        "per_frame": 0.133,
+        "draws": 12
+      }
+    },
+    "order": "fixed",
+    "callers": 8,
+    "changing": {},
+    "note": "each of 8 functions made its calls in the same order in every draw"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          256,
+          256
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole; 2 of 5 probes arrive rotated (by 90, 90 degrees)",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 1.7895,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 1.3411,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0107,
+          "scale_y": 0.9863,
+          "delivered_aspect": 1.0247,
+          "anisotropy": 0.0241
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0113,
+          "scale_y": 0.9869,
+          "delivered_aspect": 0.7685,
+          "anisotropy": 0.0241
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0113,
+          "scale_y": 0.9863,
+          "delivered_aspect": 0.5763,
+          "anisotropy": 0.0248
+        }
+      ],
+      "max_anisotropy": 0.0248,
+      "at_source_aspect": 0.5621,
+      "mean_scale": 1.0076,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5,
+      "rotated_probes": 2,
+      "rotation_deg": [
+        90.0,
+        90.0
+      ]
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 15,
+    "draws": 8,
+    "distinct_windows": 8,
+    "digest": "e55bbb3a9a2bcd1e",
+    "note": "15 frame(s) per item; 8 distinct windows over 8 draws"
+  },
+  "input_source": {
+    "source": "reads a pre-rendered input",
+    "draws": 8,
+    "read_votes": 8,
+    "checkerboard_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "the stored checkerboard was delivered in all 8 draws"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    }
+  ]
+}
+
+--- stderr ---
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/mmagic.created.txt):
+  /home/DATA/laura/02ImproveData/zmmagic/data/REDS/train_sharp (stand-in files added)
+  /home/DATA/laura/02ImproveData/zmmagic/data/REDS/train_sharp_bicubic/X4 (stand-in files added)
+used without asking (see the answers file): lq_scale, min_frame_size, target_key, input_key
+configs/basicvsr/basicvsr_2xb4_reds4.py: scale changed to 2: the delivery follows
+configs/basicvsr/basicvsr_2xb4_reds4.py: gt_patch_size changed to 128: the delivery follows
+0 true/false setting(s) in the loader's part of the configuration (data folders: /home/DATA/laura/02ImproveData/zmmagic/data/REDS/train_sharp_bicubic/X4, /home/DATA/laura/02ImproveData/zmmagic/data/REDS/train_sharp)
+PASS  scale: declared 4 (configs/basicvsr/basicvsr_2xb4_reds4.py: scale); target [256, 256], input [64, 64]
+PASS  patch: declared 256 (configs/basicvsr/basicvsr_2xb4_reds4.py: gt_patch_size); all 6 stored sizes delivered as [256, 256]
+PASS  configs/basicvsr/basicvsr_2xb4_reds4.py: scale changed to 2: the delivery follows
+PASS  configs/basicvsr/basicvsr_2xb4_reds4.py: gt_patch_size changed to 128: the delivery follows

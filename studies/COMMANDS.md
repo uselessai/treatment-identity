@@ -8,6 +8,7 @@ The command lines that check each loader of the article, through its adapter (St
 - Run DDC in the environment where the project runs, with DDC installed in it (`pip install "git+https://github.com/uselessai/treatment-identity.git"`). The adapter commands are run from a clone of this repository, which holds the adapters and the contracts.
 - Every command writes `<out>/<name>.json`, its report `<name>.md` and `<name>.trace.md`; every command has `--help`. See [docs/COMMAND_LINE.md](../docs/COMMAND_LINE.md); how to write a contract: [docs/CONTRACTS.md](../docs/CONTRACTS.md).
 - The `--answers` files of the study hold the absolute paths of the study machine. Copy one and change its paths, or start with a new file name: the wizard then asks what it needs and keeps your answers.
+- What the wizard asked on each project, how it was answered, what it printed and wrote: [wizard/README.md](wizard/README.md).
 - The study ran each command on one CPU core with no GPU (`taskset -c 4`, `OMP_NUM_THREADS=1`, `CUDA_VISIBLE_DEVICES=`).
 
 **Checked.** On 1 December 2026, with release 1.17.0, every adapter command of this page was run on clones of the projects at the commits given: the 16 profiles of Study 3 are equal to those of the study (content, window, input source, shapes), and the seven checks give the verdicts of Study 4 (sample size not delivered for KAIR BlindSR, GFPGAN and LaMa; a window that never moves for RTN, MambaOFR and MgfrOFR and one that moves for RRTN; one order of operations for all four).

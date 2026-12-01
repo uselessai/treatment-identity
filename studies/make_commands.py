@@ -229,6 +229,8 @@ def main() -> int:
           "[docs/CONTRACTS.md](../docs/CONTRACTS.md).",
           "- The `--answers` files of the study hold the absolute paths of the study machine. Copy one and change "
           "its paths, or start with a new file name: the wizard then asks what it needs and keeps your answers.",
+          "- What the wizard asked on each project, how it was answered, what it printed and wrote: "
+          "[wizard/README.md](wizard/README.md).",
           "- The study ran each command on one CPU core with no GPU (`taskset -c 4`, `OMP_NUM_THREADS=1`, "
           "`CUDA_VISIBLE_DEVICES=`).\n",
           "**Checked.** On 1 December 2026, with release 1.17.0, every adapter command of this page was run on "

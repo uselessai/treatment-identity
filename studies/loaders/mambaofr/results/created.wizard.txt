@@ -1,0 +1,3 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/MambaOFR/OUTPUT/RNN_Swin_4_archived_20261103_153659
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/MambaOFR/datasets/REDS/train_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/MambaOFR/datasets/old_film_val (stand-in files added)

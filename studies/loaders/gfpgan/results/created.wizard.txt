@@ -1,0 +1,6 @@
+/home/DATA/laura/02ImproveData/zGFPGAN/datasets/faces/validation/input (stand-in files added)
+/home/DATA/laura/02ImproveData/zGFPGAN/datasets/faces/validation/reference (stand-in files added)
+/home/DATA/laura/02ImproveData/zGFPGAN/datasets/ffhq/ffhq_512 (stand-in files added)
+/home/DATA/laura/02ImproveData/zGFPGAN/experiments/train_GFPGANv1_512_archived_20261103_144138
+/home/DATA/laura/02ImproveData/zGFPGAN/options/.ddc_wizard_train_gfpgan_v1.yml
+/home/DATA/laura/02ImproveData/zGFPGAN/tb_logger/train_GFPGANv1_512_archived_20261103_144138

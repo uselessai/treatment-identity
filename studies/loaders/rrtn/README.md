@@ -62,6 +62,68 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 2 question(s): 0 answered by the person typing, 2 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Configuration values to set before the run (key path: value), such as the data folders | `set` | `{"datasets.train.dataroot_gt": "datasets/REDS/train_sharp", "datasets.train.dataroot_lq": "datasets/REDS/train_sharp", "datasets.val.dataro…` | written by the person before the run |
+| 1 | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/RRTN-old-film-restoration/datasets/REDS/train_sharp) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/RRTN-old-film-restoration/datasets/old_film_val) | `layout` | `{"clips": 4, "frames": 100, "ext": ".png", "template": "{:08d}"}` | not asked: the wizard was sure and used what it detected |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `640` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"gt"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"lq"` | not asked: the wizard was sure and used what it detected |
+| — | The same, in a named configuration file | `set_in` | `{"/path/to/RRTN-old-film-restoration/configs/rrtn.yaml:datasets.train.dataroot_gt": "datasets/REDS/train_sharp", "/path/to/RRTN-old-film-re…` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/rrtn/results/created.wizard.txt):
+  /path/to/RRTN-old-film-restoration/OUTPUT/rrtn_archived_20261103_152216
+  /path/to/RRTN-old-film-restoration/datasets/REDS/train_sharp (stand-in files added)
+  /path/to/RRTN-old-film-restoration/datasets/old_film_val (stand-in files added)
+used without asking (see the answers file): layout:/path/to/RRTN-old-film-restoration/datasets/old_film_val, min_frame_size, target_key, input_key
+configs/rrtn.yaml: datasets.train.num_frame changed to 3: the delivery follows
+configs/rrtn.yaml: datasets.train.use_rot changed to False: the delivery follows
+configs/rrtn.yaml: datasets.train.gt_size changed to [64, 64]: the delivery follows
+6 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/RRTN-old-film-restoration/datasets/REDS/train_sharp, /path/to/RRTN-old-film-restoration/datasets/old_film_val)
+configs/rrtn.yaml: datasets.train.is_train switched to False: changes the delivery
+configs/rrtn.yaml: datasets.train.random_reverse switched to True: changes the delivery
+configs/rrtn.yaml: datasets.train.use_flip switched to False: changes the delivery
+configs/rrtn.yaml: datasets.train.normalizing switched to False: changes nothing the profile measures
+PASS  frames: declared 7 (configs/rrtn.yaml: datasets.train.num_frame); 7 frame(s) per item
+PASS  scale: declared 1 (configs/rrtn.yaml: datasets.train.scale); target [128, 128], input [128, 128]
+PASS  rotation: declared 'allowed' (configs/rrtn.yaml: datasets.train.use_rot); 2 of 5 probes rotated
+PASS  patch: declared [128, 128] (configs/rrtn.yaml: datasets.train.gt_size); all 6 stored sizes delivered as [128, 128]
+PASS  window: declared 'moves' (studies/loaders/rrtn/contract.yml); 7 frame(s) per item; 7 distinct windows over 8 draws
+FAIL  operator_order: declared 'random' (studies/loaders/rrtn/contract.yml); each of 28 functions made its calls in the same order in every draw
+PASS  configs/rrtn.yaml: datasets.train.num_frame changed to 3: the delivery follows
+PASS  configs/rrtn.yaml: datasets.train.use_rot changed to False: the delivery follows
+PASS  configs/rrtn.yaml: datasets.train.gt_size changed to [64, 64]: the delivery follows
+```
+
+
+#### What it wrote
+
+Certificate: ❌ FAIL (1 FAIL, 8 PASS); 26.8 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -70,6 +132,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the wizard):

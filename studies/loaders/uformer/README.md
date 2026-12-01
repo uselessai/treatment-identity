@@ -43,6 +43,55 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 4 question(s): 4 answered by the person typing, 0 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Python lines to run before the training command (such as a folder of extra packages) | `setup` | `["import sys; sys.path.insert(0, '/path/to/envextra')"]` | written by the person before the run |
+| 1 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/datasets/denoising/sidd/train/groundtruth) | `layout` | `{"images": 16, "ext": ".png"}` | **typed by the person** |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/datasets/denoising/sidd/train/input) | `layout` | `{"images": 16, "ext": ".png"}` | **typed by the person** |
+| 3 | Which entry of a dataset item is the target? | `target_key` | `0` | **typed by the person** |
+| 4 | Which entry of a dataset item is the model input? | `input_key` | `1` | **typed by the person** |
+| — | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/datasets/denoising/sidd/train/groundtruth": "gt", "/path/to/datasets/denoising/sidd/train/input": "lq"}` | not asked: found by the wizard and written to the answers file |
+| — | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/datasets/denoising/sidd/val) | `layout` | `{"images": 16, "ext": ".png"}` | not asked: found by the wizard and written to the answers file |
+| — | How many times smaller is the stored input than the target? | `lq_scale` | `1` | not asked: found by the wizard and written to the answers file |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `128` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/uformer/results/created.wizard.txt):
+  /path/to/datasets/denoising/sidd/train/groundtruth (stand-in files added)
+  /path/to/datasets/denoising/sidd/train/input (stand-in files added)
+  /path/to/datasets/denoising/sidd/val (stand-in files added)
+command line: train_ps changed to 64: the delivery follows
+0 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/datasets/denoising/sidd/train/groundtruth, /path/to/datasets/denoising/sidd/train/input, /path/to/datasets/denoising/sidd/val)
+PASS  patch: declared 128 (command line: train_ps); all 6 stored sizes delivered as [128, 128]
+PASS  command line: train_ps changed to 64: the delivery follows
+```
+
+
+#### What it wrote
+
+Certificate: ✅ PASS (2 PASS); 11.1 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -51,6 +100,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

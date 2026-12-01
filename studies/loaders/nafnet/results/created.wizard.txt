@@ -1,0 +1,5 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_blur_jpeg (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/NAFNet/experiments/NAFNet-REDS-width64_archived_20261103_153849
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/NAFNet/options/train/REDS/.ddc_wizard_NAFNet-width64.yml
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/NAFNet/tb_logger/NAFNet-REDS-width64_archived_20261103_153849

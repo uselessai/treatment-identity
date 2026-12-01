@@ -16,16 +16,21 @@ studies/
   loaders/<loader>/       ONE FOLDER PER ARCHITECTURE (start at loaders/README.md)
     README.md             its page: what it must deliver, how DDC was connected, the commands, the results
     contract.yml          what it must deliver (when a contract was written)
-    answers.wizard.json   the answers the wizard used (Study 5)
+    person.wizard.json    the answers the person gave the wizard (Study 5)
+    answers.wizard.json   every answer the wizard used: the person's, the proposals accepted,
+                          what it found without asking
     results/              what DDC wrote: profile.adapter, certificate.adapter (Study 4),
                           profile.wizard, certificate.wizard, questions.wizard; each JSON
-                          with its report (.md) and, for a certificate, its checks (.checks.csv)
+                          with its report (.md) and, for a certificate, its checks (.checks.csv);
+                          console.wizard.txt (what the wizard printed), created.wizard.txt
+                          (what it created in the project)
   data_1.14.0/            the tables of each study: M_* (Studies 1, 2), P_* (Study 3),
                           W_* (Study 5), comparison/ (Study 6); index in data_1.14.0/README.md
   adapters/               the adapters of the sixteen loaders of Study 3
   old_film/               the adapter and audit of the old-film systems (Study 4),
                           the documents inspected, and the repeated draws
-  wizard/                 how Study 5 ran the wizard: commands, trials, summary
+  wizard/                 how Study 5 ran the wizard; wizard/README.md: every project, its call,
+                          what had to be answered, what it printed and wrote
   COMMANDS.md             the command lines of every loader, in one page
 ```
 
@@ -47,6 +52,10 @@ draw the article's figures from the released loaders. Results of earlier
 releases are in the history of this repository and in their Zenodo archives.
 
 ## Command lines of every project
+
+The wizard on every project, step by step (the call, every question and how it
+was answered, what it printed, the files it wrote):
+[`wizard/README.md`](wizard/README.md).
 
 [`COMMANDS.md`](COMMANDS.md), written by `make_commands.py`, gives for every
 loader the DDC command lines: `profile` through its adapter, `check` against
@@ -110,9 +119,9 @@ and 4); `certificate.adapter.json` for the old-film systems (Study 4); and from
 Study 5 `profile.wizard.json`, `certificate.wizard.json` (the requirements the
 configuration states, the configured values changed and the true/false
 settings switched) and `questions.wizard.json` (every question and how it was
-answered); `answers.wizard.json` is beside the contract.
+answered), `console.wizard.txt` and `created.wizard.txt`; `answers.wizard.json` and
+`person.wizard.json` are beside the contract.
 `data_1.14.0/comparison_adapter_wizard.csv` sets the two profiles of each
-loader side by side, field by field. `wizard/oracle/` holds the answers a person gave
-in Study 5. `run_trials.sh` gives each project's training command and the
+loader side by side, field by field. `run_trials.sh` gives each project's training command and the
 environment it runs in; packages an environment lacked were installed beside
 it, in the folder that `ENVS` names.

@@ -43,6 +43,59 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 1 question(s): 0 answered by the person typing, 1 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Python lines to run before the training command (such as a folder of extra packages) | `setup` | `["import numpy as np; np.int = int", "import sys, types; v = types.ModuleType('basicsr.version'); v.__version__ = v.__gitsha__ = 'unknown';…` | written by the person before the run |
+| 1 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/DDColor/.ddc_wizard_imagenet) | `layout` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `256` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"gt"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"lq"` | not asked: the wizard was sure and used what it detected |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/ddcolor_lab/results/created.wizard.txt):
+  /path/to/DDColor/.ddc_wizard_imagenet (stand-in files added)
+  /path/to/DDColor/experiments/train_ddcolor_l_archived_20261103_144153
+  /path/to/DDColor/tb_logger/train_ddcolor_l_archived_20261103_144153
+used without asking (see the answers file): min_frame_size, target_key, input_key
+options/train/train_ddcolor.yml: datasets.train.gt_size changed to 128: the delivery follows
+options/train/train_ddcolor.yml: datasets.train.use_rot changed to True: the delivery does not follow (observed '0 of 5 probes rotated')
+5 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/DDColor/.ddc_wizard_imagenet, /path/to/DDColor/data_list/imagenet.txt)
+options/train/train_ddcolor.yml: datasets.train.use_hflip switched to False: changes nothing in the delivery
+options/train/train_ddcolor.yml: datasets.train.do_cutmix switched to True: changes the delivery
+options/train/train_ddcolor.yml: datasets.train.do_fmix switched to True: changes the delivery
+PASS  scale: declared 1 (options/train/train_ddcolor.yml: scale); target [256, 256], input [256, 256]
+PASS  patch: declared 256 (options/train/train_ddcolor.yml: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256]
+PASS  rotation: declared 'none' (options/train/train_ddcolor.yml: datasets.train.use_rot); 0 of 5 probes rotated
+PASS  options/train/train_ddcolor.yml: datasets.train.gt_size changed to 128: the delivery follows
+FAIL  options/train/train_ddcolor.yml: datasets.train.use_rot changed to True: the delivery does not follow (observed '0 of 5 probes rotated')
+```
+
+
+#### What it wrote
+
+Certificate: ❌ FAIL (1 FAIL, 4 PASS); 17.8 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -51,6 +104,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the adapter):

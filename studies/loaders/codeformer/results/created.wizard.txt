@@ -1,0 +1,3 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/CodeFormer/datasets/ffhq/ffhq_512 (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/CodeFormer/experiments/20261103_154152_VQGAN-512-ds32-nearest-stage1
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/CodeFormer/tb_logger/20261103_154152_VQGAN-512-ds32-nearest-stage1

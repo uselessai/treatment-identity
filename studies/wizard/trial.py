@@ -7,7 +7,12 @@ Every run judges the requirements the project's configuration states, and
 those of ``studies/loaders/<key>/contract.yml`` when it exists, and changes each configured
 value to check that the delivery follows it (``--follow-config``).
 
-The answers a person gives are taken from ``oracle/<key>.json``. The run starts
+Everything goes into ``studies/loaders/<key>/``: the answers a person gives are
+taken from ``person.wizard.json``, the answers used are kept in
+``answers.wizard.json``, and ``results/`` receives the profile, the certificate,
+every question and how it was answered (``questions.wizard.json``), what the
+run printed (``console.wizard.txt``) and what it created in the project
+(``created.wizard.txt``). The run starts
 from those of them that are written up front (``setup``, ``set``, ``files``);
 the others are given only when the wizard asks. Without an oracle the run
 stops at the first question the wizard cannot propose an answer for.
@@ -29,6 +34,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+LOADERS = HERE.parent / "loaders"
 UP_FRONT = ("setup", "set", "files")
 REPO = HERE.parents[1]
 
@@ -38,11 +44,14 @@ def main() -> int:
     split = sys.argv.index("--")
     command = sys.argv[split + 1:]
     variables = dict(a.split("=", 1) for a in sys.argv[3:split])
-    answers = HERE / f"{key}.json"
-    log = HERE / f"{key}.log.json"
+    folder = LOADERS / key
+    results = folder / "results"
+    results.mkdir(parents=True, exist_ok=True)
+    answers = folder / "answers.wizard.json"
+    log = results / "questions.wizard.json"
     history = json.loads(log.read_text()) if log.exists() else []
-    contract = HERE.parent / "loaders" / key / "contract.yml"
-    oracle_file = HERE / "oracle" / f"{key}.json"
+    contract = folder / "contract.yml"
+    oracle_file = folder / "person.wizard.json"
     oracle = json.loads(oracle_file.read_text()) if oracle_file.exists() else None
     if oracle is not None:
         up_front = {k: oracle[k] for k in UP_FRONT if k in oracle}
@@ -57,11 +66,15 @@ def main() -> int:
     for _ in range(12):
         run = subprocess.run(
             ["taskset", "-c", "4", python, "-m", "treatment_identity.wizard", "--cwd", str(cwd),
-             "--answers", str(answers), "--profile", str(HERE / f"{key}.profile.json"),
-             "--certificate", str(HERE / f"{key}.certificate.json"), "--follow-config",
+             "--answers", str(answers), "--profile", str(results / "profile.wizard.json"),
+             "--certificate", str(results / "certificate.wizard.json"), "--follow-config",
              *(["--contract", str(contract)] if contract.exists() else []), "--", *command],
             cwd=cwd, env=env, capture_output=True, text=True)
-        (HERE / f"{key}.out.txt").write_text(run.stdout[-20000:] + "\n--- stderr ---\n" + run.stderr[-20000:])
+        (results / "console.wizard.txt").write_text(run.stdout[-20000:] + "\n--- stderr ---\n"
+                                                    + run.stderr[-20000:])
+        created = answers.with_suffix(".created.txt")      # written by the wizard beside the answers
+        if created.exists():
+            created.replace(results / "created.wizard.txt")
         if run.returncode == 0:
             detected = re.search(r"used without asking .*?: (.*)", run.stderr)
             # one more run with every answer in place and nothing changed: the

@@ -1,0 +1,2 @@
+/home/DATA/laura/02ImproveData/zmmagic/data/REDS/train_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/zmmagic/data/REDS/train_sharp_bicubic/X4 (stand-in files added)

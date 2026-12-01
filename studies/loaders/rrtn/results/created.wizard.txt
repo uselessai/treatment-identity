@@ -1,0 +1,3 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/RRTN-old-film-restoration/OUTPUT/rrtn_archived_20261103_152822
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/RRTN-old-film-restoration/datasets/REDS/train_sharp (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/RRTN-old-film-restoration/datasets/old_film_val (stand-in files added)

@@ -1,0 +1,3 @@
+/home/DATA/laura/02ImproveData/datasets/denoising/sidd/train/groundtruth (stand-in files added)
+/home/DATA/laura/02ImproveData/datasets/denoising/sidd/train/input (stand-in files added)
+/home/DATA/laura/02ImproveData/datasets/denoising/sidd/val (stand-in files added)

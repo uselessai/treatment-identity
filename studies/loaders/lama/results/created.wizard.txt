@@ -1,0 +1,4 @@
+/home/DATA/laura/02ImproveData/zLaMa/experiments/laura_2026-11-03_15-00-21_train_lama-fourier-celeba_
+/home/DATA/laura/02ImproveData/zLaMa/tb_logs/laura_2026-11-03_15-00-21_train_lama-fourier-celeba_
+/home/laura/02ImproveData/zLaMa/celeba-hq-dataset/train_256 (stand-in files added)
+/home/laura/02ImproveData/zLaMa/celeba-hq-dataset/val_256 (stand-in files added)

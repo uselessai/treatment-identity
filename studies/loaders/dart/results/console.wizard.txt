@@ -1,0 +1,617 @@
+: 0.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.distort": {
+              "per_frame": 0.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/crop_step.py:CropStep._resolve_coords": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/crop_step.py:CropStep.distort": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/crop_step.py:CropStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/downsample_step.py:DownsampleStep.apply_to_mask": {
+              "per_frame": 1.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/downsample_step.py:DownsampleStep.distort": {
+              "per_frame": 1.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/downsample_step.py:DownsampleStep.rebuild": {
+              "per_frame": 0.286,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/downsample_step.py:DownsampleStep.scale_factor": {
+              "per_frame": 1.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/film_gain_step.py:FilmGrainStep._apply_film_grain": {
+              "per_frame": 0.774,
+              "draws": 10
+            },
+            "absolute_degradation/distortions/steps/film_gain_step.py:FilmGrainStep._apply_gaussian_noise": {
+              "per_frame": 0.357,
+              "draws": 4
+            },
+            "absolute_degradation/distortions/steps/film_gain_step.py:FilmGrainStep._apply_speckle_noise": {
+              "per_frame": 0.369,
+              "draws": 5
+            },
+            "absolute_degradation/distortions/steps/film_gain_step.py:FilmGrainStep.distort": {
+              "per_frame": 1.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/film_gain_step.py:FilmGrainStep.noise_std": {
+              "per_frame": 0.726,
+              "draws": 8
+            },
+            "absolute_degradation/distortions/steps/film_gain_step.py:FilmGrainStep.rebuild": {
+              "per_frame": 0.286,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/gamma_correction_step.py:GammaCorrectionStep.distort": {
+              "per_frame": 1.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/gamma_correction_step.py:GammaCorrectionStep.gamma": {
+              "per_frame": 1.5,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/gamma_correction_step.py:GammaCorrectionStep.rebuild": {
+              "per_frame": 0.286,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/ground_truth_sharpen_step.py:GroundTruthSharpenStep.distort": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/ground_truth_sharpen_step.py:GroundTruthSharpenStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/ground_truth_sharpen_step.py:_add_sharpening": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/jpeg_step.py:JpegStep._sample_quality_for_frame": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/jpeg_step.py:JpegStep.apply_to_mask": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/jpeg_step.py:JpegStep.distort": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/jpeg_step.py:JpegStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:XAxisMotionStep.apply_to_mask": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:XAxisMotionStep.distort": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:XAxisMotionStep.get_shift": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:XAxisMotionStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:YAxisMotionStep.apply_to_mask": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:YAxisMotionStep.distort": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:YAxisMotionStep.get_shift": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:YAxisMotionStep.get_theta": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:YAxisMotionStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/motion_step.py:_scale_crop": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/quantization_step.py:QuantizationStep.distort": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/quantization_step.py:QuantizationStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/size_matching_step.py:SizeMatchingStep.apply_to_mask": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/size_matching_step.py:SizeMatchingStep.distort": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/distortions/steps/size_matching_step.py:SizeMatchingStep.rebuild": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/scratches/film_scratch_generator.py:FilmScratchGenerator._create_scratch_instance": {
+              "per_frame": 0.107,
+              "draws": 3
+            },
+            "absolute_degradation/scratches/film_scratch_generator.py:FilmScratchGenerator._generate_spatial_path": {
+              "per_frame": 0.5,
+              "draws": 3
+            },
+            "absolute_degradation/scratches/film_scratch_generator.py:FilmScratchGenerator._generate_temporal_drift": {
+              "per_frame": 0.214,
+              "draws": 3
+            },
+            "absolute_degradation/scratches/film_scratch_generator.py:FilmScratchGenerator._get_noise_slice": {
+              "per_frame": 1.893,
+              "draws": 3
+            },
+            "absolute_degradation/scratches/film_scratch_generator.py:FilmScratchGenerator._reset_noise_buffer": {
+              "per_frame": 0.036,
+              "draws": 3
+            },
+            "absolute_degradation/scratches/film_scratch_generator.py:FilmScratchGenerator.apply_vertical_scratches": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "absolute_degradation/textures/blending/blend_mode.py:random_mode": {
+              "per_frame": 0.857,
+              "draws": 12
+            },
+            "absolute_degradation/textures/blending/blend_models.py:_compose_alpha": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "absolute_degradation/textures/blending/blend_models.py:addition": {
+              "per_frame": 0.821,
+              "draws": 12
+            },
+            "absolute_degradation/textures/blending/blend_models.py:multiply": {
+              "per_frame": 0.69,
+              "draws": 12
+            },
+            "absolute_degradation/textures/blending/blend_models.py:subtract": {
+              "per_frame": 0.405,
+              "draws": 9
+            },
+            "absolute_degradation/textures/blending/texture_blender.py:apply_blending": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "absolute_degradation/textures/blending/texture_blender.py:moving_line_texture_blending": {
+              "per_frame": 0.5,
+              "draws": 6
+            },
+            "absolute_degradation/textures/blending/texture_blender.py:texture_blending": {
+              "per_frame": 1.417,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture.py:Texture.__init__": {
+              "per_frame": 1.44,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture.py:Texture._load_texture": {
+              "per_frame": 1.44,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture.py:Texture.copy": {
+              "per_frame": 1.869,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture.py:Texture.crop": {
+              "per_frame": 0.071,
+              "draws": 6
+            },
+            "absolute_degradation/textures/texture.py:Texture.image_to_rgba": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture.py:Texture.resize": {
+              "per_frame": 0.071,
+              "draws": 6
+            },
+            "absolute_degradation/textures/texture.py:Texture.resolution": {
+              "per_frame": 0.071,
+              "draws": 6
+            },
+            "absolute_degradation/textures/texture.py:Texture.should_erode": {
+              "per_frame": 1.369,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture.py:Texture.should_skip_resize": {
+              "per_frame": 1.095,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:center_crop": {
+              "per_frame": 1.095,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:enhance_contrast_pil_like": {
+              "per_frame": 0.845,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:ensure_min_size": {
+              "per_frame": 2.464,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:moving_line_texture_generator": {
+              "per_frame": 0.5,
+              "draws": 6
+            },
+            "absolute_degradation/textures/texture_augmentation.py:offset_crop": {
+              "per_frame": 1.702,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:resize": {
+              "per_frame": 0.405,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:rotate": {
+              "per_frame": 1.095,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:rotated_rect_with_max_area": {
+              "per_frame": 1.095,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_augmentation.py:texture_generator": {
+              "per_frame": 1.369,
+              "draws": 12
+            },
+            "absolute_degradation/textures/texture_type.py:from_path": {
+              "per_frame": 1.44,
+              "draws": 12
+            },
+            "absolute_degradation/utils/image_utils.py:rgb2gray": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "absolute_degradation/utils/io_utils.py:read_texture": {
+              "per_frame": 1.44,
+              "draws": 12
+            },
+            "albumentations.core.composition.__call__": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "albumentations.core.transforms_interface.__call__": {
+              "per_frame": 0.476,
+              "draws": 12
+            },
+            "copy.deepcopy": {
+              "per_frame": 1.869,
+              "draws": 12
+            },
+            "enum.<genexpr>": {
+              "per_frame": 4.857,
+              "draws": 12
+            },
+            "math.ceil": {
+              "per_frame": 0.667,
+              "draws": 11
+            },
+            "math.cos": {
+              "per_frame": 1.095,
+              "draws": 12
+            },
+            "math.radians": {
+              "per_frame": 1.095,
+              "draws": 12
+            },
+            "math.sin": {
+              "per_frame": 1.095,
+              "draws": 12
+            },
+            "numpy.all": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "numpy.arange": {
+              "per_frame": 6.714,
+              "draws": 12
+            },
+            "numpy.array": {
+              "per_frame": 3.952,
+              "draws": 10
+            },
+            "numpy.asarray": {
+              "per_frame": 0.262,
+              "draws": 12
+            },
+            "numpy.ascontiguousarray": {
+              "per_frame": 0.429,
+              "draws": 12
+            },
+            "numpy.clip": {
+              "per_frame": 31.464,
+              "draws": 12
+            },
+            "numpy.convolve": {
+              "per_frame": 0.393,
+              "draws": 3
+            },
+            "numpy.cumsum": {
+              "per_frame": 0.5,
+              "draws": 3
+            },
+            "numpy.dstack": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "numpy.eye": {
+              "per_frame": 1.762,
+              "draws": 9
+            },
+            "numpy.linspace": {
+              "per_frame": 0.321,
+              "draws": 3
+            },
+            "numpy.max": {
+              "per_frame": 0.5,
+              "draws": 3
+            },
+            "numpy.mean": {
+              "per_frame": 2.762,
+              "draws": 12
+            },
+            "numpy.meshgrid": {
+              "per_frame": 3.0,
+              "draws": 12
+            },
+            "numpy.min": {
+              "per_frame": 0.5,
+              "draws": 3
+            },
+            "numpy.nan_to_num": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 34.429,
+              "draws": 12
+            },
+            "numpy.ndarray.clip": {
+              "per_frame": 6.405,
+              "draws": 12
+            },
+            "numpy.ndarray.copy": {
+              "per_frame": 6.012,
+              "draws": 12
+            },
+            "numpy.ndarray.fill": {
+              "per_frame": 0.25,
+              "draws": 3
+            },
+            "numpy.ndarray.max": {
+              "per_frame": 2.512,
+              "draws": 11
+            },
+            "numpy.ndarray.mean": {
+              "per_frame": 0.774,
+              "draws": 10
+            },
+            "numpy.ndarray.min": {
+              "per_frame": 1.774,
+              "draws": 10
+            },
+            "numpy.ndarray.std": {
+              "per_frame": 0.774,
+              "draws": 10
+            },
+            "numpy.ndarray.sum": {
+              "per_frame": 1.238,
+              "draws": 8
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 0.286,
+              "draws": 12
+            },
+            "numpy.ones": {
+              "per_frame": 0.512,
+              "draws": 8
+            },
+            "numpy.repeat": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "numpy.reshape": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "numpy.roll": {
+              "per_frame": 1.202,
+              "draws": 12
+            },
+            "numpy.seterr": {
+              "per_frame": 1.917,
+              "draws": 12
+            },
+            "numpy.stack": {
+              "per_frame": 2.19,
+              "draws": 12
+            },
+            "numpy.sum": {
+              "per_frame": 1.762,
+              "draws": 9
+            },
+            "numpy.zeros": {
+              "per_frame": 1.786,
+              "draws": 12
+            },
+            "pathlib.exists": {
+              "per_frame": 1.44,
+              "draws": 12
+            },
+            "pathlib.name": {
+              "per_frame": 6.143,
+              "draws": 12
+            },
+            "pathlib.parent": {
+              "per_frame": 6.286,
+              "draws": 12
+            },
+            "pathlib.relative_to": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 1.714,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 5.083,
+              "draws": 12
+            },
+            "random.choices": {
+              "per_frame": 0.429,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 4.357,
+              "draws": 12
+            },
+            "random.shuffle": {
+              "per_frame": 0.286,
+              "draws": 12
+            },
+            "random.uniform": {
+              "per_frame": 10.286,
+              "draws": 12
+            },
+            "src/data/degradation_connector.py:OnlineDegradationFn.__call__": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "src/data/degradation_connector.py:_grayscale_to_desired_channels": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "src/data/degradation_connector.py:_to_desired_channels": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "src/data/degradation_connector.py:_to_float_mask_2d": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "src/data/degradation_connector.py:_to_grayscale_stream": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "src/data/utils.py:load_rgb": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "src/data/video_frame_sequence_dataset.py:VideoFrameSequenceDataset.__getitem__": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "src/data/video_frame_sequence_dataset.py:VideoFrameSequenceDataset.__len__": {
+              "per_frame": 0.143,
+              "draws": 12
+            },
+            "src/data/video_frame_sequence_dataset.py:VideoFrameSequenceDataset._get_frame": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "src/data/video_frame_sequence_dataset.py:VideoFrameSequenceDataset._load_frame": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 0.429,
+              "draws": 12
+            }
+          },
+          "after": null
+        }
+      },
+      "error": null
+    }
+  ]
+}
+
+--- stderr ---
+Seed set to 3000
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/.venv/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2346: UnsupportedFieldAttributeWarning: The 'repr' attribute with value False was provided to the `Field()` function, which has no effect in the context it was used. 'repr' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/.venv/lib/python3.12/site-packages/pydantic/_internal/_generate_schema.py:2346: UnsupportedFieldAttributeWarning: The 'frozen' attribute with value True was provided to the `Field()` function, which has no effect in the context it was used. 'frozen' is field-specific metadata, and can only be attached to a model field using `Annotated` metadata or by assignment. This may have happened because an `Annotated` type alias using the `type` statement was used, or if the `Field()` function was attached to a single member of a union type.
+  warnings.warn(
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/.venv/lib/python3.12/site-packages/pytorch_lightning/utilities/parsing.py:210: Attribute 'net' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['net'])`.
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/.venv/lib/python3.12/site-packages/pytorch_lightning/utilities/parsing.py:210: Attribute 'adversarial_loss' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['adversarial_loss'])`.
+/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/.venv/lib/python3.12/site-packages/pytorch_lightning/utilities/parsing.py:210: Attribute 'loss' is an instance of `nn.Module` and is already saved during checkpointing. It is recommended to ignore them using `self.save_hyperparameters(ignore=['loss'])`.
+2026-11-03 15:06:46,155 INFO: Network [PSNR] is created.
+2026-11-03 15:06:46,155 INFO: Metric [PSNR] is created.
+2026-11-03 15:06:46,212 INFO: Network [SSIM] is created.
+2026-11-03 15:06:46,212 INFO: Metric [SSIM] is created.
+2026-11-03 15:06:47,958 INFO: Network [LPIPS] is created.
+2026-11-03 15:06:47,959 INFO: Metric [LPIPS] is created.
+2026-11-03 15:06:48,008 INFO: Network [BRISQUE] is created.
+2026-11-03 15:06:48,008 INFO: Metric [BRISQUE] is created.
+2026-11-03 15:06:48,455 INFO: Network [NIQE] is created.
+2026-11-03 15:06:48,455 INFO: Metric [NIQE] is created.
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+`Trainer(val_check_interval=1.0)` was configured so validation will run at the end of the training epoch..
+
+  | Name             | Type              | Params | Mode 
+---------------------------------------------------------------
+0 | metrics_handler  | MetricsHandler    | 2.5 M  | train
+1 | discriminator    | Discriminator3D   | 4.3 M  | train
+2 | denormalizer     | Denormalizer      | 0      | train
+3 | net              | VideoBackbone     | 6.6 M  | train
+4 | criterion        | WeightedMultiLoss | 12.9 M | train
+5 | adversarial_loss | AdversarialLoss   | 0      | train
+---------------------------------------------------------------
+5.6 M     Trainable params
+20.7 M    Non-trainable params
+26.3 M    Total params
+105.252   Total estimated model params size (MB)
+375       Modules in train mode
+205       Modules in eval mode
+Error executing job with overrides: ['+trainer.num_sanity_val_steps=0', '~logger']
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/dart.created.txt):
+  /home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/REDS/train_sharp (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/degraded (stand-in files added)
+  /home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/gt (stand-in files added)
+used without asking (see the answers file): layout:/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/degraded, layout:/home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/gt, min_frame_size, target_key, input_key
+configs/train.yaml: data.crop_size changed to 128: the delivery follows
+configs/train.yaml: data.num_frames changed to 3: the delivery follows
+1 true/false setting(s) in the loader's part of the configuration (data folders: /home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/degraded, /home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/synthetic_eval/gt, /home/DATA/laura/02ImproveData/ddc_wizard_projects/zDART/repo/data/REDS/train_sharp)
+configs/train.yaml: data.preload switched to True: not observable: with this value the dataset loaded its data when it was built
+PASS  patch: declared 256 (configs/train.yaml: data.crop_size); all 6 stored sizes delivered as [256, 256]
+PASS  frames: declared 7 (configs/train.yaml: data.num_frames); 7 frame(s) per item
+PASS  configs/train.yaml: data.crop_size changed to 128: the delivery follows
+PASS  configs/train.yaml: data.num_frames changed to 3: the delivery follows

@@ -33,6 +33,63 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 
 
 
+### The wizard on this project, step by step
+
+#### What had to be answered
+
+The wizard asked 3 question(s): 2 answered by the person typing, 1 by pressing Enter to accept its proposal. The table also lists what was written before the run and what the wizard found without asking. All the answers are kept in [answers.wizard.json](answers.wizard.json); the person's own answers in [person.wizard.json](person.wizard.json).
+
+| # | The wizard asks | Key | Answer | How it was answered |
+|---|---|---|---|---|
+| — | Python lines to run before the training command (such as a folder of extra packages) | `setup` | `["import sys, types, os; m = types.ModuleType('basicsr'); m.__path__ = [os.path.abspath('basicsr')]; sys.modules['basicsr'] = m"]` | written by the person before the run |
+| 1 | The data are read from LMDB: which configuration values should change to read folders? | `set_lmdb` | its proposal | **Enter**: the person accepted what the wizard proposed |
+| 2 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_sharp) | `layout` | `{"images": 16, "ext": ".png"}` | **typed by the person** |
+| 3 | This data folder does not exist here: what is its layout (clips, frames per clip, extension), or how many images does it hold? (/path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_blur_jpeg) | `layout` | `{"images": 16, "ext": ".png"}` | **typed by the person** |
+| — | How many times smaller is the stored input than the target? | `lq_scale` | `1` | not asked: the wizard was sure and used what it detected |
+| — | The smallest picture side the loader accepts (the patch it crops), in target pixels | `min_frame_size` | `256` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the target? | `target_key` | `"gt"` | not asked: the wizard was sure and used what it detected |
+| — | Which entry of a dataset item is the model input? | `input_key` | `"lq"` | not asked: the wizard was sure and used what it detected |
+| — | Which folders hold the training data, and which stream does each hold ("gt" the target, "lq" a stored input)? | `data_roots` | `{"/path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_sharp": "gt", "/path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_…` | not asked: found by the wizard and written to the answers file |
+
+
+#### What it printed at the end
+
+What DDC printed after the project's own start-up messages (Python warnings left out; the whole output, with the profile, is in [console.wizard.txt](results/console.wizard.txt)):
+
+```
+created by this run (not removed; listed in studies/loaders/nafnet/results/created.wizard.txt):
+  /path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_blur_jpeg (stand-in files added)
+  /path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_sharp (stand-in files added)
+  /path/to/ddc_wizard_heldout/NAFNet/experiments/NAFNet-REDS-width64_archived_20261103_153748
+  /path/to/ddc_wizard_heldout/NAFNet/options/train/REDS/.ddc_wizard_NAFNet-width64.yml
+  /path/to/ddc_wizard_heldout/NAFNet/tb_logger/NAFNet-REDS-width64_archived_20261103_153748
+used without asking (see the answers file): lq_scale, min_frame_size, target_key, input_key
+options/train/REDS/NAFNet-width64.yml: datasets.train.gt_size changed to 128: the delivery follows
+options/train/REDS/NAFNet-width64.yml: datasets.train.use_rot changed to False: the delivery follows
+0 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_blur_jpeg, /path/to/ddc_wizard_heldout/NAFNet/datasets/REDS/train/train_sharp)
+PASS  scale: declared 1 (options/train/REDS/NAFNet-width64.yml: scale); target [256, 256], input [256, 256]
+PASS  input: declared 'stored' (options/train/REDS/NAFNet-width64.yml: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+PASS  patch: declared 256 (options/train/REDS/NAFNet-width64.yml: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256]
+PASS  rotation: declared 'allowed' (options/train/REDS/NAFNet-width64.yml: datasets.train.use_rot); 3 of 5 probes rotated
+PASS  options/train/REDS/NAFNet-width64.yml: datasets.train.gt_size changed to 128: the delivery follows
+PASS  options/train/REDS/NAFNet-width64.yml: datasets.train.use_rot changed to False: the delivery follows
+```
+
+
+#### What it wrote
+
+Certificate: ✅ PASS (6 PASS); 15.2 s per run of the wizard.
+
+| File | What it holds |
+|---|---|
+| [profile.wizard.md](results/profile.wizard.md) | what the loader delivers (readable) |
+| [certificate.wizard.md](results/certificate.wizard.md) | the verdicts: configuration, contract, values changed, switches (readable) |
+| [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) | one row per verdict |
+| [questions.wizard.json](results/questions.wizard.json) | every question and how it was answered |
+| [console.wizard.txt](results/console.wizard.txt) | everything the run printed |
+| [created.wizard.txt](results/created.wizard.txt) | what the run created in the project (stand-in data, copies); nothing was deleted |
+
+
 ## 3. Results
 
 | Result | What it holds | Readable report |
@@ -40,6 +97,8 @@ The answers of the study: [answers.wizard.json](answers.wizard.json).
 | [profile.wizard.json](results/profile.wizard.json) | profile through the training command (Study 5) | [profile.wizard.md](results/profile.wizard.md) |
 | [certificate.wizard.json](results/certificate.wizard.json) | requirements of the configuration and of the contract, values followed, switches (Study 5) | [certificate.wizard.md](results/certificate.wizard.md) · [certificate.wizard.checks.csv](results/certificate.wizard.checks.csv) |
 | [questions.wizard.json](results/questions.wizard.json) | every question the wizard asked, and how it was answered |  |
+| [console.wizard.txt](results/console.wizard.txt) | everything the wizard printed |  |
+| [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
 **What it delivers** (profile through the wizard):

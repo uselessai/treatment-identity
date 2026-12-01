@@ -1,0 +1,8 @@
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_HR_sub (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/DF2K/DF2K_bicx2_sub (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/GTmod2 (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set14/LRbicx2 (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/GTmod2 (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/datasets/Set5/LRbicx2 (stand-in files added)
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/experiments/train_HAT_SRx2_from_scratch_archived_20261103_154412
+/home/DATA/laura/02ImproveData/ddc_wizard_heldout/HAT/tb_logger/train_HAT_SRx2_from_scratch_archived_20261103_154412

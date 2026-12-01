@@ -12,6 +12,7 @@
 | know whether the checks themselves can be trusted | [`docs/VALIDATING_DDC.md`](docs/VALIDATING_DDC.md) |
 | understand the fixtures, the adapter and how the output is collected | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) |
 | see the command lines of every project of the article (adapter and training command) | [`studies/COMMANDS.md`](studies/COMMANDS.md) |
+| see the wizard on every project of the article: the call, what had to be answered, what it printed and wrote | [`studies/wizard/README.md`](studies/wizard/README.md) |
 | see each architecture of the article: its contract, its results and reports, its commands | [`studies/loaders/`](studies/loaders/README.md), and the tables of the studies in [`studies/data_1.14.0/`](studies/data_1.14.0/README.md) |
 
 > **Release 1.17.0 (2026-12-01).** A command line: `python -m treatment_identity

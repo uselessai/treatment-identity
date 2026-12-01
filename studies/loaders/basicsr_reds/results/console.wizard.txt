@@ -1,0 +1,850 @@
+ its original scale: the loader crops it or passes it through whole; 3 of 5 probes arrive rotated (by 90, 90, 90 degrees)",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0107,
+          "scale_y": 0.9863,
+          "delivered_aspect": 1.8232,
+          "anisotropy": 0.0241
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 1.3411,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0107,
+          "scale_y": 0.9869,
+          "delivered_aspect": 1.024,
+          "anisotropy": 0.0235
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 0.7544,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0024,
+          "scale_y": 0.9966,
+          "delivered_aspect": 0.5653,
+          "anisotropy": 0.0058,
+          "rotation_deg": 90.0
+        }
+      ],
+      "max_anisotropy": 0.0241,
+      "at_source_aspect": 1.7792,
+      "mean_scale": 1.0057,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5,
+      "rotated_probes": 3,
+      "rotation_deg": [
+        90.0,
+        90.0,
+        90.0
+      ]
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 15,
+    "draws": 8,
+    "distinct_windows": 8,
+    "digest": "82918f42c0a3c177",
+    "note": "15 frame(s) per item; 8 distinct windows over 8 draws"
+  },
+  "input_source": {
+    "source": "reads a pre-rendered input",
+    "draws": 8,
+    "read_votes": 8,
+    "checkerboard_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "note": "the stored checkerboard was delivered in all 8 draws"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    },
+    {
+      "setting": "options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.test_mode",
+      "from": false,
+      "to": true,
+      "effect": "changes the delivery",
+      "changes": {
+        "rotated probes": {
+          "before": 3,
+          "after": 0
+        },
+        "operations": {
+          "before": {
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__getitem__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__len__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:<listcomp>": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:augment": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:paired_random_crop": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:<listcomp>": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:img2tensor": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.333,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.133,
+              "draws": 12
+            }
+          },
+          "after": {
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__getitem__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__len__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:<listcomp>": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:augment": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:paired_random_crop": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:<listcomp>": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:img2tensor": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.133,
+              "draws": 12
+            }
+          }
+        },
+        "delivered values": {
+          "before": "82918f42c0a3c177",
+          "after": "3ebbf7fb44b75b8e"
+        }
+      },
+      "error": null
+    },
+    {
+      "setting": "options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.random_reverse",
+      "from": false,
+      "to": true,
+      "effect": "changes the delivery",
+      "changes": {
+        "rotated probes": {
+          "before": 3,
+          "after": 0
+        },
+        "operations": {
+          "before": {
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__getitem__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__len__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:<listcomp>": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:augment": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:paired_random_crop": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:<listcomp>": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:img2tensor": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.333,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.133,
+              "draws": 12
+            }
+          },
+          "after": {
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__getitem__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__len__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:<listcomp>": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:augment": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:paired_random_crop": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:<listcomp>": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:img2tensor": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.139,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.133,
+              "draws": 12
+            }
+          }
+        },
+        "delivered values": {
+          "before": "82918f42c0a3c177",
+          "after": "4c86a5fe098b2c99"
+        }
+      },
+      "error": null
+    },
+    {
+      "setting": "options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_hflip",
+      "from": true,
+      "to": false,
+      "effect": "changes the delivery",
+      "changes": {
+        "rotated probes": {
+          "before": 3,
+          "after": 0
+        },
+        "operations": {
+          "before": {
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__getitem__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__len__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:<listcomp>": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:augment": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:paired_random_crop": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:<listcomp>": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:img2tensor": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.333,
+              "draws": 12
+            },
+            "random.Random.random": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.133,
+              "draws": 12
+            }
+          },
+          "after": {
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__getitem__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/reds_dataset.py:REDSRecurrentDataset.__len__": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:<listcomp>": {
+              "per_frame": 0.2,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:_augment": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:augment": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/data/transforms.py:paired_random_crop": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:FileClient.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/file_client.py:HardDiskBackend.get": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:<listcomp>": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:_totensor": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:imfrombytes": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "basicsr/utils/img_util.py:img2tensor": {
+              "per_frame": 0.067,
+              "draws": 12
+            },
+            "numpy.frombuffer": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.astype": {
+              "per_frame": 2.167,
+              "draws": 12
+            },
+            "numpy.ndarray.transpose": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "random.randint": {
+              "per_frame": 0.133,
+              "draws": 12
+            },
+            "torch.Tensor.float": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.from_numpy": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "torch.is_tensor": {
+              "per_frame": 0.072,
+              "draws": 12
+            },
+            "torch.stack": {
+              "per_frame": 0.133,
+              "draws": 12
+            }
+          }
+        },
+        "delivered values": {
+          "before": "82918f42c0a3c177",
+          "after": "ca0e89889605b17f"
+        }
+      },
+      "error": null
+    }
+  ]
+}
+
+--- stderr ---
+2026-11-03 14:35:53,188 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 0.0.0+audit
+	PyTorch: 2.1.2
+	TorchVision: 0.16.2
+2026-11-03 14:35:53,188 INFO: 
+  name: BasicVSR_REDS
+  model_type: VideoRecurrentModel
+  scale: 4
+  num_gpu: 0
+  manual_seed: 0
+  datasets:[
+    train:[
+      name: REDS
+      type: REDSRecurrentDataset
+      dataroot_gt: datasets/REDS/train_sharp
+      dataroot_lq: datasets/REDS/train_sharp_bicubic/X4
+      meta_info_file: basicsr/data/meta_info/meta_info_REDS_GT.txt
+      val_partition: REDS4
+      test_mode: False
+      io_backend:[
+        type: disk
+      ]
+      num_frame: 15
+      gt_size: 256
+      interval_list: [1]
+      random_reverse: False
+      use_hflip: True
+      use_rot: True
+      num_worker_per_gpu: 6
+      batch_size_per_gpu: 4
+      dataset_enlarge_ratio: 200
+      prefetch_mode: None
+      phase: train
+      scale: 4
+    ]
+    val:[
+      name: REDS4
+      type: VideoRecurrentTestDataset
+      dataroot_gt: datasets/REDS4/GT
+      dataroot_lq: datasets/REDS4/sharp_bicubic
+      cache_data: True
+      io_backend:[
+        type: disk
+      ]
+      num_frame: -1
+      phase: val
+      scale: 4
+    ]
+  ]
+  network_g:[
+    type: BasicVSR
+    num_feat: 64
+    num_block: 30
+    spynet_path: experiments/pretrained_models/flownet/spynet_sintel_final-3d2a1287.pth
+  ]
+  path:[
+    pretrain_network_g: None
+    strict_load_g: True
+    resume_state: None
+    experiments_root: /home/DATA/laura/02ImproveData/zBasicSR/experiments/BasicVSR_REDS
+    models: /home/DATA/laura/02ImproveData/zBasicSR/experiments/BasicVSR_REDS/models
+    training_states: /home/DATA/laura/02ImproveData/zBasicSR/experiments/BasicVSR_REDS/training_states
+    log: /home/DATA/laura/02ImproveData/zBasicSR/experiments/BasicVSR_REDS
+    visualization: /home/DATA/laura/02ImproveData/zBasicSR/experiments/BasicVSR_REDS/visualization
+  ]
+  train:[
+    ema_decay: 0.999
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      weight_decay: 0
+      betas: [0.9, 0.99]
+    ]
+    scheduler:[
+      type: CosineAnnealingRestartLR
+      periods: [300000]
+      restart_weights: [1]
+      eta_min: 1e-07
+    ]
+    total_iter: 300000
+    warmup_iter: -1
+    fix_flow: 5000
+    flow_lr_mul: 0.125
+    pixel_opt:[
+      type: CharbonnierLoss
+      loss_weight: 1.0
+      reduction: mean
+    ]
+  ]
+  val:[
+    val_freq: 5000.0
+    save_img: False
+    metrics:[
+      psnr:[
+        type: calculate_psnr
+        crop_border: 0
+        test_y_channel: False
+      ]
+    ]
+  ]
+  logger:[
+    print_freq: 100
+    save_checkpoint_freq: 5000.0
+    use_tb_logger: True
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  find_unused_parameters: True
+  dist: False
+  rank: 0
+  world_size: 1
+  auto_resume: False
+  is_train: True
+  root_path: /home/DATA/laura/02ImproveData/zBasicSR
+
+2026-11-03 14:35:56,989 INFO: Temporal augmentation interval list: [1]; random reverse is False.
+2026-11-03 14:35:56,989 INFO: Dataset [REDSRecurrentDataset] - REDS is built.
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/wizard/basicsr_reds.created.txt):
+  /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS/train_sharp (stand-in files added)
+  /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS/train_sharp_bicubic/X4 (stand-in files added)
+  /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/GT (stand-in files added)
+  /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/sharp_bicubic (stand-in files added)
+  /home/DATA/laura/02ImproveData/zBasicSR/experiments/BasicVSR_REDS_archived_20261103_143553
+  /home/DATA/laura/02ImproveData/zBasicSR/tb_logger/BasicVSR_REDS_archived_20261103_143553
+used without asking (see the answers file): layout:/home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/GT, layout:/home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/sharp_bicubic, lq_scale, min_frame_size, target_key, input_key
+options/train/BasicVSR/train_BasicVSR_REDS.yml: scale changed to 2: the delivery follows
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.num_frame changed to 7: the delivery follows
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.gt_size changed to 128: the delivery follows
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_rot changed to False: the delivery follows
+4 true/false setting(s) in the loader's part of the configuration (data folders: /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS/train_sharp_bicubic/X4, /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/sharp_bicubic, /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS/train_sharp, /home/DATA/laura/02ImproveData/zBasicSR/datasets/REDS4/GT)
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.test_mode switched to True: changes the delivery
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.random_reverse switched to True: changes the delivery
+options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_hflip switched to False: changes the delivery
+PASS  scale: declared 4 (options/train/BasicVSR/train_BasicVSR_REDS.yml: scale); target [256, 256], input [64, 64]
+PASS  input: declared 'stored' (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.dataroot_lq); the stored checkerboard was delivered in all 8 draws
+PASS  frames: declared 15 (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.num_frame); 15 frame(s) per item
+PASS  patch: declared 256 (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.gt_size); all 6 stored sizes delivered as [256, 256]
+PASS  rotation: declared 'allowed' (options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_rot); 3 of 5 probes rotated
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: scale changed to 2: the delivery follows
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.num_frame changed to 7: the delivery follows
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.gt_size changed to 128: the delivery follows
+PASS  options/train/BasicVSR/train_BasicVSR_REDS.yml: datasets.train.use_rot changed to False: the delivery follows
