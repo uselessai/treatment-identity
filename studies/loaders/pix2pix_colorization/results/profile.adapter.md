@@ -6,51 +6,80 @@
 |---|---|
 | subject_commit | 2a7afba2895d |
 | seconds | 8.1 |
-| report written by | treatment_identity 1.17.0 |
+| report written by | treatment_identity 1.17.1 |
 
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.0 (git bce58e162ed5)
+- **DDC that wrote this report:** 1.17.1
 
 ## What the loader delivered (profile)
 
-### Streams: what the model receives
+### In short
 
-| Stream | One frame (H × W × C) | Frames per item | Value range | Channels | Identical channels |
-|---|---|---|---|---|---|
-| input (`lq`) | 256 × 256 × 1 | 1 | [-0.615, 0.818] | 1 | None |
-| ground truth (`gt`) | 256 × 256 × 2 | 1 | [-0.917, 0.832] | 2 | False |
+|  | What DDC found |
+|---|---|
+| Frames per item | **1** (single images) |
+| Same frames every time? | does not apply: the loader delivers single images |
+| Size of one frame | input 256 × 256; ground truth 256 × 256 |
+| Values (from a pure black and a pure white) | input from -0.615 to 0.818; ground truth from -0.917 to 0.832: the −1…1 convention |
+| Colour | input: 1 channel: grey; ground truth: 2 channels (as the two colour channels of Lab) |
+| Degraded input | **made from the ground truth** while training |
+| The picture | **stretched** (reshape): resized differently across and down |
+| Turned | no picture arrived turned |
+| Operations | the adapter exposes no operator instrumentation |
 
-### Frame window
+### What the model receives
+
+DDC stored a 512 × 512 picture with pure black and pure white pixels and a different pattern in each colour channel, asked the loader for one item, and read it.
+
+|  | One frame (height × width × channels) | Frames per item | Values | Colour |
+|---|---|---|---|---|
+| input (`lq`) | 256 × 256 × 1 | 1 | -0.615 to 0.818 | 1 channel: grey |
+| ground truth (`gt`) | 256 × 256 × 2 | 1 | -0.917 to 0.832 | 2 channels (as the two colour channels of Lab) |
+
+### Which frames each item holds
+
+DDC stored a clip of 128 frames in which every pixel of frame *i* has the value *i*, asked the loader for items and read the number of every frame it delivered.
 
 1 frame(s) per item; single image: there is no window to move.
 
-### Input source: read from disk, or made by the loader?
+### Where the degraded input comes from
+
+DDC stored a checkerboard as the degraded input and a flat grey as the ground truth, and asked for items: if the checkerboard comes back, the input is read from disk; if not, the loader made it from the ground truth.
 
 **manufactures its input**: the stored checkerboard was delivered in none of 8 draws.
 
-Score of the stored checkerboard in each draw (1 = it came back): `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]`
+| Item | Checkerboard came back? (1 = yes, 0 = no) |
+|---|---|
+| 1 | 0.0 |
+| 2 | 0.0 |
+| 3 | 0.0 |
+| 4 | 0.0 |
+| 5 | 0.0 |
+| 6 | 0.0 |
+| 7 | 0.0 |
+| 8 | 0.0 |
 
-### Content scale: crop, rescale, reshape or turn?
+### Is the picture cut, resized or stretched?
+
+DDC drew bars of known width in pictures of five proportions and measured their width in what came back: unchanged both ways is a crop, changed equally a resize, changed unequally a stretch.
 
 **reshape**: the loader reshapes the picture: its two axes are scaled differently, by 43.2% at source aspect 0.562, and the delivered proportions are the same whatever the source is, so they come from the loader and not from the data.
 
-One row per fixture of known proportions. Scale = period of the pattern measured in the delivery ÷ period drawn: 1 and 1 is a crop, equal values a rescale, different values a reshape.
-
-| Stored (H, W) | Delivered (H, W) | Scale across | Scale down | Difference between axes | Turned (°) |
-|---|---|---|---|---|---|
-| [480, 854] | [256, 256] | 0.3334 | 0.5844 | 0.4294 |  |
-| [480, 640] | [256, 256] | 0.4446 | 0.5853 | 0.2403 |  |
-| [480, 480] | [256, 256] | 0.593 | 0.5989 | 0.0098 |  |
-| [640, 480] | [256, 256] | 0.593 | 0.4432 | 0.2526 |  |
-| [854, 480] | [256, 256] | 0.593 | 0.3365 | 0.4325 |  |
+| Stored (height, width) | Delivered (height, width) | Bar width across (1 = unchanged) | Bar width down (1 = unchanged) | Turned |
+|---|---|---|---|---|
+| [480, 854] | [256, 256] | 0.3334 | 0.5844 | no |
+| [480, 640] | [256, 256] | 0.4446 | 0.5853 | no |
+| [480, 480] | [256, 256] | 0.593 | 0.5989 | no |
+| [640, 480] | [256, 256] | 0.593 | 0.4432 | no |
+| [854, 480] | [256, 256] | 0.593 | 0.3365 | no |
 
 Item by item: every one of the 40 items read arrives with the same proportions, so the loader imposes them: reshape (8 items whose source already had those proportions were only rescaled).
 
 ### Operations
 
-the adapter exposes no operator instrumentation.
+DDC asked for 12 items and noted, in each one, which functions ran and in what order. the adapter exposes no operator instrumentation.
 
 ### How the profile was taken
 

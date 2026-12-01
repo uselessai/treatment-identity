@@ -7,7 +7,7 @@
 | expected_treatment | the requirements of the project's configuration |
 | created_utc | 2026-11-03T15:11:24.558559+00:00 |
 | schema | treatment-certificate/1.3 |
-| report written by | treatment_identity 1.17.0 |
+| report written by | treatment_identity 1.17.1 |
 
 ## Result: ✅ PASS
 
@@ -16,7 +16,7 @@ Every declared requirement was met. 4 checks: 4 PASS.
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.0 (git bce58e162ed5)
+- **DDC that wrote this report:** 1.17.1
 
 ## Verdicts
 
@@ -231,50 +231,82 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 ## What the loader delivered (profile)
 
-### Streams: what the model receives
+### In short
 
-| Stream | One frame (H × W × C) | Frames per item | Value range | Channels | Identical channels |
-|---|---|---|---|---|---|
-| input (`lq`) | 256 × 256 × 3 | 7 | [-0.365, 0.906] | 3 | True |
-| ground truth (`gt`) | 256 × 256 × 3 | 7 | [-1.0, 1.0] | 3 | True |
+|  | What DDC found |
+|---|---|
+| Frames per item | **7** |
+| Same frames every time? | **no**: 8 different windows in 8 items: the window moves |
+| Size of one frame | input 256 × 256; ground truth 256 × 256 |
+| Values (from a pure black and a pure white) | input from -0.365 to 0.906; ground truth from -1 to 1: the −1…1 convention |
+| Colour | input: 3 channels, all identical: the colour is lost (one grey image copied three times); ground truth: 3 channels, all identical: the colour is lost (one grey image copied three times) |
+| Degraded input | **made from the ground truth** while training |
+| The picture | **cut out** (crop): the picture keeps its scale |
+| Turned | 1 of 5 pictures arrived turned |
+| Operations | 188 functions recorded; their order: **random** |
+| True/false settings switched | 1; 0 change what is delivered |
 
-### Frame window
+### What the model receives
+
+DDC stored a 512 × 512 picture with pure black and pure white pixels and a different pattern in each colour channel, asked the loader for one item, and read it.
+
+|  | One frame (height × width × channels) | Frames per item | Values | Colour |
+|---|---|---|---|---|
+| input (`lq`) | 256 × 256 × 3 | 7 | -0.365 to 0.906 | 3 channels, all identical: the colour is lost (one grey image copied three times) |
+| ground truth (`gt`) | 256 × 256 × 3 | 7 | -1 to 1 | 3 channels, all identical: the colour is lost (one grey image copied three times) |
+
+### Which frames each item holds
+
+DDC stored a clip of 128 frames in which every pixel of frame *i* has the value *i*, asked the loader for items and read the number of every frame it delivered.
 
 7 frame(s) per item; 8 distinct windows over 8 draws.
 
-### Input source: read from disk, or made by the loader?
+This record does not keep the frame numbers item by item (records written before version 1.17.1 do not); the `.trace.md` of a run lists them.
+
+### Where the degraded input comes from
+
+DDC stored a checkerboard as the degraded input and a flat grey as the ground truth, and asked for items: if the checkerboard comes back, the input is read from disk; if not, the loader made it from the ground truth.
 
 **manufactures its input**: the stored checkerboard was delivered in none of 8 draws.
 
-Score of the stored checkerboard in each draw (1 = it came back): `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]`
+| Item | Checkerboard came back? (1 = yes, 0 = no) |
+|---|---|
+| 1 | 0.0 |
+| 2 | 0.0 |
+| 3 | 0.0 |
+| 4 | 0.0 |
+| 5 | 0.0 |
+| 6 | 0.0 |
+| 7 | 0.0 |
+| 8 | 0.0 |
 
-### Content scale: crop, rescale, reshape or turn?
+### Is the picture cut, resized or stretched?
+
+DDC drew bars of known width in pictures of five proportions and measured their width in what came back: unchanged both ways is a crop, changed equally a resize, changed unequally a stretch.
 
 **crop**: the content arrives at its original scale: the loader crops it or passes it through whole; 1 of 5 probes arrive rotated (by 90 degrees).
 
-One row per fixture of known proportions. Scale = period of the pattern measured in the delivery ÷ period drawn: 1 and 1 is a crop, equal values a rescale, different values a reshape.
-
-| Stored (H, W) | Delivered (H, W) | Scale across | Scale down | Difference between axes | Turned (°) |
-|---|---|---|---|---|---|
-| [480, 854] | [256, 256] | 1.0108 | 0.9871 | 0.0235 |  |
-| [480, 640] | [256, 256] | 1.0107 | 0.9864 | 0.024 |  |
-| [480, 480] | [256, 256] | 1.0106 | 0.9871 | 0.0233 |  |
-| [640, 480] | [256, 256] | 1.0024 | 0.9966 | 0.0058 | 90.0 |
-| [854, 480] | [256, 256] | 1.0108 | 0.9876 | 0.0229 |  |
+| Stored (height, width) | Delivered (height, width) | Bar width across (1 = unchanged) | Bar width down (1 = unchanged) | Turned |
+|---|---|---|---|---|
+| [480, 854] | [256, 256] | 1.0108 | 0.9871 | no |
+| [480, 640] | [256, 256] | 1.0107 | 0.9864 | no |
+| [480, 480] | [256, 256] | 1.0106 | 0.9871 | no |
+| [640, 480] | [256, 256] | 1.0024 | 0.9966 | 90° |
+| [854, 480] | [256, 256] | 1.0108 | 0.9876 | no |
 
 Item by item: every one of the 40 items read was delivered the same way: crop.
 
 ### Operations
 
-the calls made by 6 of 51 functions ran in different orders: absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.apply_to_mask, absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.distort, absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.rebuild, absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.apply_to_mask, absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.distort, absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.rebuild (recorded: every call of the project's code).
+DDC asked for 12 items and noted, in each one, which functions ran and in what order (every call of the project's code). the calls made by 6 of 51 functions ran in different orders: absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.apply_to_mask, absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.distort, absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.rebuild, absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.apply_to_mask, absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.distort, absolute_degradation/distortions/steps/compose_step.py:ComposeNegativeStep.rebuild.
 
 Order: **random**.
 
-Functions whose calls changed order between draws: `{"absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.apply_to_mask": {"pairs": 61, "example": ["absolute_degradation/distortions/steps/abstract_distort_step.py:DownsampleStep.was_applied_last_call", "absolute_degradation/distortions/steps/abstract_distort_step.py:FilmGrainStep.was_applied_last_call"], "calls": ["absolute_degradation/distortions/steps/abstract_distort_step.py:XAxisMotionStep.was_applied_last_call", "absolute_degradation/distortions/steps/motion_step.py:XAxisMotionStep.apply_to_mask", "absolute_degradation/distortions/steps/abstract_distort_step.py:Downsa…`
+Functions whose calls changed order between items: `{"absolute_degradation/distortions/steps/compose_step.py:ComposeDistortStep.apply_to_mask": {"pairs": 61, "example": ["absolute_degradation/distortions/steps/abstract_distort_step.py:DownsampleStep.was_applied_last_call", "absolute_degradation/distortions/steps/abstract_distort_step.py:FilmGrainStep.was_applied_last_call"], "calls": ["absolute_degradation/distortions/steps/abstract_distort_step.py:XAxisMotionStep.was_applied_last_call", "absolute_degradation/distortions/steps/motion_step.py:XAxisMotionStep.apply_to_mask", "absolute_degradation/distortions/steps/abstract_distort_step.py:Downsa…`
 
-<details><summary>188 operations: how many times each ran per delivered frame</summary>
+<details><summary>The 188 functions: how many times each ran per delivered frame</summary>
 
-| Function | Calls per delivered frame | Draws in which it ran (of 12) |
+| Function | Times per delivered frame | Items in which it ran (of 12) |
 |---|---|---|
 | `absolute_degradation/distortions/degradation_pipeline.py:DegradationPipeline.__call__` | 0.143 | 12 |
 | `absolute_degradation/distortions/degradation_pipeline.py:DegradationPipeline.sample_degradation_degree` | 0.143 | 12 |
@@ -469,11 +501,11 @@ Functions whose calls changed order between draws: `{"absolute_degradation/disto
 
 ### True/false settings switched (wizard)
 
-{"delivery repeats under the fixed seed": false}
+The wizard switched, one at a time, each true/false setting of the loader's part of the configuration, and looked at whether what is delivered changes. The loader does not deliver the same thing twice with the same seed, so a change below may not be caused by the switch.
 
 | Setting | Switched | Effect | What changed |
 |---|---|---|---|
-| `configs/train.yaml: data.preload` | False → True | not observable: with this value the dataset loaded its data when it was built | frames: 7 → ; window: 8 → ; target shape: [256, 256, 3] → ; input shape: [256, 256, 3] → ; content: crop → ; rotated probes: 1 → 0; input: manufactures its input →  |
+| `configs/train.yaml: data.preload` | False → True | not observable: with this value the dataset loaded its data when it was built | frames per item: 7 → nothing delivered; frames per item, read on the window clip: 8 → nothing delivered; size of the ground truth: [256, 256, 3] → nothing delivered; size of the input: [256, 256, 3] … |
 
 ### How the profile was taken
 

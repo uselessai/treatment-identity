@@ -5,11 +5,11 @@
 |  |  |
 |---|---|
 | expected_treatment | contract.yml, and distinct colour channels |
-| created_utc | 2026-12-01T16:40:39.648051+00:00 |
+| created_utc | 2026-12-01T16:46:06.143985+00:00 |
 | schema | treatment-certificate/1.3 |
 | note 1 | command: python 03_mutants.py |
 | note 2 | run from: <treatment-identity>/examples |
-| report written by | treatment_identity 1.17.0 |
+| report written by | treatment_identity 1.17.1 |
 
 ## Result: ❌ FAIL
 
@@ -18,8 +18,8 @@ At least one declared requirement was contradicted by the delivery. 7 checks: 1 
 Failed: `requirement:content`  
 ## This run
 
-- **DDC that wrote the record:** 1.17.0 (git bce58e162ed5)
-- **DDC that wrote this report:** 1.17.0 (git bce58e162ed5)
+- **DDC that wrote the record:** 1.17.1
+- **DDC that wrote this report:** 1.17.1
 - **Step by step:** [certificate.trace.md](certificate.trace.md) records everything DDC did in this run, in order: every fixture, every call to the loader and what it returned (with a thumbnail), what DDC read, every change it made to the execution and every verdict.
 
 ## Verdicts
@@ -206,42 +206,82 @@ Open one to follow it from the requirement to the status: where the requirement 
 
 ## What the loader delivered (profile)
 
-### Streams: what the model receives
+### In short
 
-| Stream | One frame (H × W × C) | Frames per item | Value range | Channels | Identical channels |
-|---|---|---|---|---|---|
-| input (`lq`) | 128 × 128 × 3 | 5 | [0.502, 1.0] | 3 | False |
-| ground truth (`gt`) | 128 × 128 × 3 | 5 | [0.502, 1.0] | 3 | False |
+|  | What DDC found |
+|---|---|
+| Frames per item | **5** |
+| Same frames every time? | **no**: 8 different windows in 8 items: the window moves |
+| Size of one frame | input 128 × 128; ground truth 128 × 128 |
+| Values (from a pure black and a pure white) | input from 0.502 to 1; ground truth from 0.502 to 1: the 0–1 convention |
+| Colour | input: 3 channels, each different: colour kept; ground truth: 3 channels, each different: colour kept |
+| Degraded input | **read from disk** (stored pairs) |
+| The picture | **stretched** (reshape): resized differently across and down |
+| Turned | no picture arrived turned |
+| Operations | the adapter exposes no operator instrumentation |
 
-### Frame window
+### What the model receives
+
+DDC stored a 512 × 512 picture with pure black and pure white pixels and a different pattern in each colour channel, asked the loader for one item, and read it.
+
+|  | One frame (height × width × channels) | Frames per item | Values | Colour |
+|---|---|---|---|---|
+| input (`lq`) | 128 × 128 × 3 | 5 | 0.502 to 1 | 3 channels, each different: colour kept |
+| ground truth (`gt`) | 128 × 128 × 3 | 5 | 0.502 to 1 | 3 channels, each different: colour kept |
+
+### Which frames each item holds
+
+DDC stored a clip of 128 frames in which every pixel of frame *i* has the value *i*, asked the loader for items and read the number of every frame it delivered.
 
 5 frame(s) per item; 8 distinct windows over 8 draws.
 
-### Input source: read from disk, or made by the loader?
+| Item | Frames delivered |
+|---|---|
+| 1 | frames 108–112 |
+| 2 | frames 123–127 |
+| 3 | frames 106–110 |
+| 4 | frames 114–118 |
+| 5 | frames 96–100 |
+| 6 | frames 68–72 |
+| 7 | frames 9–13 |
+| 8 | frames 45–49 |
+
+### Where the degraded input comes from
+
+DDC stored a checkerboard as the degraded input and a flat grey as the ground truth, and asked for items: if the checkerboard comes back, the input is read from disk; if not, the loader made it from the ground truth.
 
 **reads a pre-rendered input**: the stored checkerboard was delivered in all 8 draws.
 
-Score of the stored checkerboard in each draw (1 = it came back): `[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]`
+| Item | Checkerboard came back? (1 = yes, 0 = no) |
+|---|---|
+| 1 | 1.0 |
+| 2 | 1.0 |
+| 3 | 1.0 |
+| 4 | 1.0 |
+| 5 | 1.0 |
+| 6 | 1.0 |
+| 7 | 1.0 |
+| 8 | 1.0 |
 
-### Content scale: crop, rescale, reshape or turn?
+### Is the picture cut, resized or stretched?
+
+DDC drew bars of known width in pictures of five proportions and measured their width in what came back: unchanged both ways is a crop, changed equally a resize, changed unequally a stretch.
 
 **reshape**: the loader reshapes the picture: its two axes are scaled differently, by 43.1% at source aspect 1.779, and the delivered proportions are the same whatever the source is, so they come from the loader and not from the data.
 
-One row per fixture of known proportions. Scale = period of the pattern measured in the delivery ÷ period drawn: 1 and 1 is a crop, equal values a rescale, different values a reshape.
-
-| Stored (H, W) | Delivered (H, W) | Scale across | Scale down | Difference between axes | Turned (°) |
-|---|---|---|---|---|---|
-| [480, 854] | [128, 128] | 0.1517 | 0.2667 | 0.4312 |  |
-| [480, 640] | [128, 128] | 0.2 | 0.2667 | 0.25 |  |
-| [480, 480] | [128, 128] | 0.2667 | 0.2667 | 0.0 |  |
-| [640, 480] | [128, 128] | 0.2667 | 0.2 | 0.25 |  |
-| [854, 480] | [128, 128] | 0.2667 | 0.1518 | 0.4307 |  |
+| Stored (height, width) | Delivered (height, width) | Bar width across (1 = unchanged) | Bar width down (1 = unchanged) | Turned |
+|---|---|---|---|---|
+| [480, 854] | [128, 128] | 0.1517 | 0.2667 | no |
+| [480, 640] | [128, 128] | 0.2 | 0.2667 | no |
+| [480, 480] | [128, 128] | 0.2667 | 0.2667 | no |
+| [640, 480] | [128, 128] | 0.2667 | 0.2 | no |
+| [854, 480] | [128, 128] | 0.2667 | 0.1518 | no |
 
 Item by item: every one of the 40 items read arrives with the same proportions, so the loader imposes them: reshape (8 items whose source already had those proportions were only rescaled).
 
 ### Operations
 
-the adapter exposes no operator instrumentation.
+DDC asked for 12 items and noted, in each one, which functions ran and in what order. the adapter exposes no operator instrumentation.
 
 ### How the profile was taken
 
@@ -269,7 +309,7 @@ the adapter exposes no operator instrumentation.
 | scipy | 1.14.1 |
 | Pillow | 9.5.0 |
 | scikit-image | 0.24.0 |
-| treatment-identity | 1.17.0 (git bce58e162ed5) |
+| treatment-identity | 1.17.1 (git 63debf166953) |
 
 ## How to run this again
 
@@ -279,7 +319,7 @@ From the folder `<treatment-identity>/examples`:
 python 03_mutants.py
 ```
 
-With the same version of DDC: `pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.0"`.
+With the same version of DDC: `pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.1"`.
 Every command has `--help` with examples (`python -m treatment_identity --help`).
 
 ## How to read the statuses

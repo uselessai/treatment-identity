@@ -4,60 +4,90 @@
 
 |  |  |
 |---|---|
-| report written by | treatment_identity 1.17.0 |
+| report written by | treatment_identity 1.17.1 |
 
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.0 (git bce58e162ed5)
+- **DDC that wrote this report:** 1.17.1
 
 ## What the loader delivered (profile)
 
-### Streams: what the model receives
+### In short
 
-| Stream | One frame (H × W × C) | Frames per item | Value range | Channels | Identical channels |
-|---|---|---|---|---|---|
-| input (`lq`) | 64 × 64 × 3 | 1 | [0.0, 1.0] | 3 | False |
-| ground truth (`gt`) | 128 × 128 × 3 | 1 | [0.0, 1.0] | 3 | False |
+|  | What DDC found |
+|---|---|
+| Frames per item | **1** (single images) |
+| Same frames every time? | does not apply: the loader delivers single images |
+| Size of one frame | input 64 × 64; ground truth 128 × 128 (the ground truth is 2 times the input: super-resolution) |
+| Values (from a pure black and a pure white) | input from 0 to 1; ground truth from 0 to 1: the 0–1 convention |
+| Colour | input: 3 channels, each different: colour kept; ground truth: 3 channels, each different: colour kept |
+| Degraded input | **read from disk** (stored pairs) |
+| The picture | **cut out** (crop): the picture keeps its scale |
+| Turned | 3 of 5 pictures arrived turned |
+| Operations | no operator calls were seen |
+| True/false settings switched | 2; 1 change what is delivered |
 
-### Frame window
+### What the model receives
+
+DDC stored a 512 × 512 picture with pure black and pure white pixels and a different pattern in each colour channel, asked the loader for one item, and read it.
+
+|  | One frame (height × width × channels) | Frames per item | Values | Colour |
+|---|---|---|---|---|
+| input (`lq`) | 64 × 64 × 3 | 1 | 0 to 1 | 3 channels, each different: colour kept |
+| ground truth (`gt`) | 128 × 128 × 3 | 1 | 0 to 1 | 3 channels, each different: colour kept |
+
+### Which frames each item holds
+
+DDC stored a clip of 128 frames in which every pixel of frame *i* has the value *i*, asked the loader for items and read the number of every frame it delivered.
 
 1 frame(s) per item; single image: there is no window to move.
 
-### Input source: read from disk, or made by the loader?
+### Where the degraded input comes from
+
+DDC stored a checkerboard as the degraded input and a flat grey as the ground truth, and asked for items: if the checkerboard comes back, the input is read from disk; if not, the loader made it from the ground truth.
 
 **reads a pre-rendered input**: the stored checkerboard was delivered in all 8 draws.
 
-Score of the stored checkerboard in each draw (1 = it came back): `[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]`
+| Item | Checkerboard came back? (1 = yes, 0 = no) |
+|---|---|
+| 1 | 1.0 |
+| 2 | 1.0 |
+| 3 | 1.0 |
+| 4 | 1.0 |
+| 5 | 1.0 |
+| 6 | 1.0 |
+| 7 | 1.0 |
+| 8 | 1.0 |
 
-### Content scale: crop, rescale, reshape or turn?
+### Is the picture cut, resized or stretched?
+
+DDC drew bars of known width in pictures of five proportions and measured their width in what came back: unchanged both ways is a crop, changed equally a resize, changed unequally a stretch.
 
 **crop**: the content arrives at its original scale: the loader crops it or passes it through whole; 3 of 5 probes arrive rotated (by 90, 90, 90 degrees).
 
-One row per fixture of known proportions. Scale = period of the pattern measured in the delivery ÷ period drawn: 1 and 1 is a crop, equal values a rescale, different values a reshape.
-
-| Stored (H, W) | Delivered (H, W) | Scale across | Scale down | Difference between axes | Turned (°) |
-|---|---|---|---|---|---|
-| [480, 854] | [128, 128] | 1.0024 | 0.9966 | 0.0057 | 90.0 |
-| [480, 640] | [128, 128] | 1.0106 | 0.9867 | 0.0237 |  |
-| [480, 480] | [128, 128] | 1.0024 | 0.9966 | 0.0057 | 90.0 |
-| [640, 480] | [128, 128] | 1.0113 | 0.9861 | 0.0249 |  |
-| [854, 480] | [128, 128] | 1.0024 | 0.9966 | 0.0058 | 90.0 |
+| Stored (height, width) | Delivered (height, width) | Bar width across (1 = unchanged) | Bar width down (1 = unchanged) | Turned |
+|---|---|---|---|---|
+| [480, 854] | [128, 128] | 1.0024 | 0.9966 | 90° |
+| [480, 640] | [128, 128] | 1.0106 | 0.9867 | no |
+| [480, 480] | [128, 128] | 1.0024 | 0.9966 | 90° |
+| [640, 480] | [128, 128] | 1.0113 | 0.9861 | no |
+| [854, 480] | [128, 128] | 1.0024 | 0.9966 | 90° |
 
 Item by item: every one of the 40 items read was delivered the same way: crop.
 
 ### Operations
 
-no operator calls were seen.
+DDC asked for 12 items and noted, in each one, which functions ran and in what order. no operator calls were seen.
 
 ### True/false settings switched (wizard)
 
-{"delivery repeats under the fixed seed": true}
+The wizard switched, one at a time, each true/false setting of the loader's part of the configuration, and looked at whether what is delivered changes. Before switching anything it checked that the loader delivers exactly the same thing twice with the same seed, so a change below is caused by the switch.
 
 | Setting | Switched | Effect | What changed |
 |---|---|---|---|
-| `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_hflip` | True → False | changes the delivery | rotated probes: 3 → 2; delivered values: 53e28fd620e3c72e → 3800e1696083fa0a |
-| `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_shuffle` | None → None | not switched |  |
+| `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_hflip` | True → False | changes the delivery | pictures turned (of 5): 3 → 2; the delivered images change |
+| `options/train/train_HAT_SRx2_from_scratch.yml: datasets.train.use_shuffle` | — | not switched |  |
 
 ### How the profile was taken
 

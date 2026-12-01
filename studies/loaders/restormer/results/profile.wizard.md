@@ -4,57 +4,87 @@
 
 |  |  |
 |---|---|
-| report written by | treatment_identity 1.17.0 |
+| report written by | treatment_identity 1.17.1 |
 
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.0 (git bce58e162ed5)
+- **DDC that wrote this report:** 1.17.1
 
 ## What the loader delivered (profile)
 
-### Streams: what the model receives
+### In short
 
-| Stream | One frame (H × W × C) | Frames per item | Value range | Channels | Identical channels |
-|---|---|---|---|---|---|
-| input (`lq`) | 384 × 384 × 3 | 1 | [0.0, 1.0] | 3 | False |
-| ground truth (`gt`) | 384 × 384 × 3 | 1 | [0.0, 1.0] | 3 | False |
+|  | What DDC found |
+|---|---|
+| Frames per item | **1** (single images) |
+| Same frames every time? | does not apply: the loader delivers single images |
+| Size of one frame | input 384 × 384; ground truth 384 × 384 |
+| Values (from a pure black and a pure white) | input from 0 to 1; ground truth from 0 to 1: the 0–1 convention |
+| Colour | input: 3 channels, each different: colour kept; ground truth: 3 channels, each different: colour kept |
+| Degraded input | **read from disk** (stored pairs) |
+| The picture | **cut out** (crop): the picture keeps its scale |
+| Turned | 5 of 5 pictures arrived turned |
+| Operations | 22 functions recorded; their order: **fixed** |
+| True/false settings switched | 2; 1 change what is delivered |
 
-### Frame window
+### What the model receives
+
+DDC stored a 512 × 512 picture with pure black and pure white pixels and a different pattern in each colour channel, asked the loader for one item, and read it.
+
+|  | One frame (height × width × channels) | Frames per item | Values | Colour |
+|---|---|---|---|---|
+| input (`lq`) | 384 × 384 × 3 | 1 | 0 to 1 | 3 channels, each different: colour kept |
+| ground truth (`gt`) | 384 × 384 × 3 | 1 | 0 to 1 | 3 channels, each different: colour kept |
+
+### Which frames each item holds
+
+DDC stored a clip of 128 frames in which every pixel of frame *i* has the value *i*, asked the loader for items and read the number of every frame it delivered.
 
 1 frame(s) per item; single image: there is no window to move.
 
-### Input source: read from disk, or made by the loader?
+### Where the degraded input comes from
+
+DDC stored a checkerboard as the degraded input and a flat grey as the ground truth, and asked for items: if the checkerboard comes back, the input is read from disk; if not, the loader made it from the ground truth.
 
 **reads a pre-rendered input**: the stored checkerboard was delivered in all 8 draws.
 
-Score of the stored checkerboard in each draw (1 = it came back): `[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]`
+| Item | Checkerboard came back? (1 = yes, 0 = no) |
+|---|---|
+| 1 | 1.0 |
+| 2 | 1.0 |
+| 3 | 1.0 |
+| 4 | 1.0 |
+| 5 | 1.0 |
+| 6 | 1.0 |
+| 7 | 1.0 |
+| 8 | 1.0 |
 
-### Content scale: crop, rescale, reshape or turn?
+### Is the picture cut, resized or stretched?
+
+DDC drew bars of known width in pictures of five proportions and measured their width in what came back: unchanged both ways is a crop, changed equally a resize, changed unequally a stretch.
 
 **crop**: the content arrives at its original scale: the loader crops it or passes it through whole; 5 of 5 probes arrive rotated (by 90, 90, 90, 90, 90 degrees).
 
-One row per fixture of known proportions. Scale = period of the pattern measured in the delivery ÷ period drawn: 1 and 1 is a crop, equal values a rescale, different values a reshape.
-
-| Stored (H, W) | Delivered (H, W) | Scale across | Scale down | Difference between axes | Turned (°) |
-|---|---|---|---|---|---|
-| [480, 854] | [384, 384] | 1.0 | 1.0011 | 0.0011 | 90.0 |
-| [480, 640] | [384, 384] | 1.0 | 1.0011 | 0.0011 | 90.0 |
-| [480, 480] | [384, 384] | 1.0 | 1.0011 | 0.0011 | 90.0 |
-| [640, 480] | [384, 384] | 1.0 | 1.0011 | 0.0011 | 90.0 |
-| [854, 480] | [384, 384] | 1.0 | 1.0011 | 0.0011 | 90.0 |
+| Stored (height, width) | Delivered (height, width) | Bar width across (1 = unchanged) | Bar width down (1 = unchanged) | Turned |
+|---|---|---|---|---|
+| [480, 854] | [384, 384] | 1.0 | 1.0011 | 90° |
+| [480, 640] | [384, 384] | 1.0 | 1.0011 | 90° |
+| [480, 480] | [384, 384] | 1.0 | 1.0011 | 90° |
+| [640, 480] | [384, 384] | 1.0 | 1.0011 | 90° |
+| [854, 480] | [384, 384] | 1.0 | 1.0011 | 90° |
 
 Item by item: every one of the 40 items read was delivered the same way: crop.
 
 ### Operations
 
-each of 4 functions made its calls in the same order in every draw (recorded: every call of the project's code).
+DDC asked for 12 items and noted, in each one, which functions ran and in what order (every call of the project's code). each of 4 functions made its calls in the same order in every draw.
 
 Order: **fixed**.
 
-<details><summary>22 operations: how many times each ran per delivered frame</summary>
+<details><summary>The 22 functions: how many times each ran per delivered frame</summary>
 
-| Function | Calls per delivered frame | Draws in which it ran (of 12) |
+| Function | Times per delivered frame | Items in which it ran (of 12) |
 |---|---|---|
 | `basicsr/data/paired_image_dataset.py:Dataset_PairedImage.__getitem__` | 1.0 | 12 |
 | `basicsr/data/paired_image_dataset.py:Dataset_PairedImage.__len__` | 1.0 | 12 |
@@ -83,12 +113,12 @@ Order: **fixed**.
 
 ### True/false settings switched (wizard)
 
-{"delivery repeats under the fixed seed": true}
+The wizard switched, one at a time, each true/false setting of the loader's part of the configuration, and looked at whether what is delivered changes. Before switching anything it checked that the loader delivers exactly the same thing twice with the same seed, so a change below is caused by the switch.
 
 | Setting | Switched | Effect | What changed |
 |---|---|---|---|
-| `Deraining/Options/Deraining_Restormer.yml: datasets.train.geometric_augs` | True → False | changes the delivery | rotated probes: 5 → 0; delivered values: 92ebbdb64a313c44 → 99685cd05fa1a0af |
-| `Deraining/Options/Deraining_Restormer.yml: datasets.train.use_shuffle` | None → None | not switched |  |
+| `Deraining/Options/Deraining_Restormer.yml: datasets.train.geometric_augs` | True → False | changes the delivery | pictures turned (of 5): 5 → 0; the operations that ran change; the delivered images change |
+| `Deraining/Options/Deraining_Restormer.yml: datasets.train.use_shuffle` | — | not switched |  |
 
 ### How the profile was taken
 

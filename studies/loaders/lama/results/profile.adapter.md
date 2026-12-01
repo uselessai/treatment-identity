@@ -6,57 +6,86 @@
 |---|---|
 | subject_commit | 786f5936b27f |
 | seconds | 5.8 |
-| report written by | treatment_identity 1.17.0 |
+| report written by | treatment_identity 1.17.1 |
 
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.0 (git bce58e162ed5)
+- **DDC that wrote this report:** 1.17.1
 
 ## What the loader delivered (profile)
 
-### Streams: what the model receives
+### In short
 
-| Stream | One frame (H × W × C) | Frames per item | Value range | Channels | Identical channels |
-|---|---|---|---|---|---|
-| input (`lq`) | 512 × 512 × 3 | 1 | [0.0, 1.0] | 3 | False |
-| ground truth (`gt`) | 512 × 512 × 3 | 1 | [0.0, 1.0] | 3 | False |
+|  | What DDC found |
+|---|---|
+| Frames per item | **1** (single images) |
+| Same frames every time? | does not apply: the loader delivers single images |
+| Size of one frame | input 512 × 512; ground truth 512 × 512 |
+| Values (from a pure black and a pure white) | input from 0 to 1; ground truth from 0 to 1: the 0–1 convention |
+| Colour | input: 3 channels, each different: colour kept; ground truth: 3 channels, each different: colour kept |
+| Degraded input | **made from the ground truth** while training |
+| The picture | **cut out** (crop): the picture keeps its scale |
+| Turned | no picture arrived turned |
+| Operations | 2 functions recorded; their order: **random** |
 
-### Frame window
+### What the model receives
+
+DDC stored a 512 × 512 picture with pure black and pure white pixels and a different pattern in each colour channel, asked the loader for one item, and read it.
+
+|  | One frame (height × width × channels) | Frames per item | Values | Colour |
+|---|---|---|---|---|
+| input (`lq`) | 512 × 512 × 3 | 1 | 0 to 1 | 3 channels, each different: colour kept |
+| ground truth (`gt`) | 512 × 512 × 3 | 1 | 0 to 1 | 3 channels, each different: colour kept |
+
+### Which frames each item holds
+
+DDC stored a clip of 128 frames in which every pixel of frame *i* has the value *i*, asked the loader for items and read the number of every frame it delivered.
 
 1 frame(s) per item; single image: there is no window to move.
 
-### Input source: read from disk, or made by the loader?
+### Where the degraded input comes from
+
+DDC stored a checkerboard as the degraded input and a flat grey as the ground truth, and asked for items: if the checkerboard comes back, the input is read from disk; if not, the loader made it from the ground truth.
 
 **manufactures its input**: the stored checkerboard was delivered in none of 8 draws.
 
-Score of the stored checkerboard in each draw (1 = it came back): `[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]`
+| Item | Checkerboard came back? (1 = yes, 0 = no) |
+|---|---|
+| 1 | 0.0 |
+| 2 | 0.0 |
+| 3 | 0.0 |
+| 4 | 0.0 |
+| 5 | 0.0 |
+| 6 | 0.0 |
+| 7 | 0.0 |
+| 8 | 0.0 |
 
-### Content scale: crop, rescale, reshape or turn?
+### Is the picture cut, resized or stretched?
+
+DDC drew bars of known width in pictures of five proportions and measured their width in what came back: unchanged both ways is a crop, changed equally a resize, changed unequally a stretch.
 
 **crop**: the content arrives at its original scale: the loader crops it or passes it through whole.
 
-One row per fixture of known proportions. Scale = period of the pattern measured in the delivery ÷ period drawn: 1 and 1 is a crop, equal values a rescale, different values a reshape.
-
-| Stored (H, W) | Delivered (H, W) | Scale across | Scale down | Difference between axes | Turned (°) |
-|---|---|---|---|---|---|
-| [480, 854] | [480, 854] | 1.0016 | 1.0 | 0.0016 |  |
-| [480, 640] | [480, 640] | 1.0044 | 1.0 | 0.0044 |  |
-| [480, 480] | [480, 480] | 1.0 | 1.0 | 0.0 |  |
-| [640, 480] | [640, 480] | 1.0 | 1.0 | 0.0 |  |
-| [854, 480] | [854, 480] | 1.0 | 1.0026 | 0.0026 |  |
+| Stored (height, width) | Delivered (height, width) | Bar width across (1 = unchanged) | Bar width down (1 = unchanged) | Turned |
+|---|---|---|---|---|
+| [480, 854] | [480, 854] | 1.0016 | 1.0 | no |
+| [480, 640] | [480, 640] | 1.0044 | 1.0 | no |
+| [480, 480] | [480, 480] | 1.0 | 1.0 | no |
+| [640, 480] | [640, 480] | 1.0 | 1.0 | no |
+| [854, 480] | [854, 480] | 1.0 | 1.0026 | no |
 
 Item by item: every one of the 40 items read was delivered the same way: crop.
 
 ### Operations
 
-2 distinct orders over 12 draws.
+DDC asked for 12 items and noted, in each one, which functions ran and in what order. 2 distinct orders over 12 draws.
 
 Order seen: `rectangle`
 
-<details><summary>2 operations: how many times each ran per delivered frame</summary>
+<details><summary>The 2 functions: how many times each ran per delivered frame</summary>
 
-| Function | Calls per delivered frame | Draws in which it ran (of 12) |
+| Function | Times per delivered frame | Items in which it ran (of 12) |
 |---|---|---|
 | `irregular` | 0.333 | 4 |
 | `rectangle` | 0.667 | 8 |
