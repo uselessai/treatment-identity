@@ -1,0 +1,7 @@
+# A contract the toy loader does NOT meet, to see what a FAIL looks like:
+# the toy loader draws a random window and crops its patches.
+requirements:
+  frames: 5
+  window: fixed         # wrong on purpose: its window moves
+  content: reshape      # wrong on purpose: it crops
+  value_range: [0, 1]

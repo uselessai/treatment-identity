@@ -17,6 +17,7 @@ dependencies = [
 
 [project.scripts]
 treatment-identity-selftest = "selftest:main"
+treatment-identity = "treatment_identity.cli:main"
 
 [tool.setuptools]
 # The self-test is a top-level module and must ship, or an installed

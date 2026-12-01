@@ -126,6 +126,42 @@ def environment_fingerprint(packages: tuple[str, ...] = (
     }
 
 
+def command_line() -> str | None:
+    """The command that is running, as a person would type it again."""
+    import os
+    import shlex
+    if not sys.argv or not sys.argv[0]:
+        return None
+    first = Path(sys.argv[0])
+    package = Path(__file__).resolve().parent
+    try:
+        resolved = first.resolve()
+    except OSError:
+        resolved = first
+    if resolved.parent == package:                 # python -m treatment_identity[.module]
+        module = "treatment_identity" if resolved.stem == "__main__" else f"treatment_identity.{resolved.stem}"
+        head = ["python", "-m", module]
+    elif resolved.suffix == ".py":
+        try:
+            shown = os.path.relpath(resolved, Path.cwd())
+        except ValueError:
+            shown = str(resolved)
+        head = ["python", shown if not shown.startswith("../../..") else str(resolved)]
+    else:                                          # a console script such as treatment-identity
+        head = [first.name]
+    return " ".join(shlex.quote(a) for a in head + sys.argv[1:])
+
+
+def run_notes() -> list[str]:
+    """Notes that say how this record was made: the command and the folder it ran from."""
+    out = []
+    cmd = command_line()
+    if cmd:
+        out.append(f"command: {cmd}")
+        out.append(f"run from: {Path.cwd()}")
+    return out
+
+
 def ddc_version() -> str:
     """The version of DDC that is running, with its git commit when it runs from a clone."""
     from ._version import __version__
@@ -269,9 +305,9 @@ class Certificate:
         ``<stem>.checks.csv``; see :mod:`treatment_identity.report`).
         """
         path = Path(path)
-        command = "written by: " + " ".join([Path(sys.argv[0]).name] + sys.argv[1:]) if sys.argv and sys.argv[0] else None
-        if command and command not in self.notes:
-            self.notes.append(command)
+        for note in run_notes():
+            if note not in self.notes:
+                self.notes.append(note)
         document = self.to_dict()
         if validate:
             validate_certificate(document)

@@ -18,7 +18,7 @@ OpenCV, PyTorch and PyYAML:
 
 ```bash
 pip install -e .                 # DDC itself (or skip it: the examples find the package in the clone)
-bash examples/run_all.sh         # the five steps below, about two minutes on one CPU core
+bash examples/run_all.sh         # the six steps below, about three minutes on one CPU core
 ```
 
 or one step at a time:
@@ -30,6 +30,7 @@ or one step at a time:
 | 3 | `python examples/03_mutants.py` | **Validating the checks**: six copies of `data.py` with one line broken each; each must fail its own check and no other | `out/mutants.md` |
 | 4 | `python examples/04_inspect.py [--mutant frozen_window]` | **Looking for yourself**: the images the loader delivered on each fixture, next to the value DDC reads from them | `out/inspect/inspect.md` |
 | 5 | `bash examples/05_wizard.sh` | **No adapter**: DDC runs the project's own `python train.py -opt options.yml`, reads requirements from `options.yml`, and checks that the code follows each configured value | `out/wizard_certificate.md` |
+| 6 | `bash examples/06_command_line.sh` | **The command line**: the same with `python -m treatment_identity profile / check / report / selftest`, including a contract the loader does not meet (exit status 1) | `out/cli/` |
 
 ## The files
 
@@ -40,7 +41,8 @@ or one step at a time:
 | `TEMPLATE_adapter.py` | The same, as a template with four TODOs, to copy next to your own project. |
 | `contract.yml` | The requirements of the experiment, for step 2 and 3. |
 | `contract_wizard.yml` | The requirements the configuration does not state, for step 5. |
-| `01_profile.py` … `05_wizard.sh` | The steps above. |
+| `contract_wrong.yml` | Requirements the toy loader does not meet, to see a FAIL (step 6). |
+| `01_profile.py` … `06_command_line.sh` | The steps above; each has `--help`. |
 | `sample_output/` | The outputs of one run (absolute paths of the machine replaced by `<treatment-identity>`). |
 
 ## What to look at

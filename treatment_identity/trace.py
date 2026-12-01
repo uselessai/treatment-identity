@@ -316,7 +316,10 @@ def _markdown(events, json_path: Path, md_path: Path, jl_path: Path, title: str)
     n_fix = sum(e["kind"] == "fixture" for e in events)
     span = events[-1]["t"] - events[0]["t"] if len(events) > 1 else 0
     report = json_path.with_suffix(".md")
+    from .certificate import command_line
+    cmd = command_line()
     out = [f"# What DDC did, step by step: {title}\n",
+           *([f"Run with `{cmd}`, from `{Path.cwd()}`.\n"] if cmd else []),
            f"**Files:** [{report.name} (the report)]({report.name}) · [{json_path.name} (the record)]({json_path.name})"
            f" · [{jl_path.name} (these steps, one JSON object per line)]({jl_path.name})\n",
            f"DDC {ddc_version()}. {len(steps)} steps in {span:.1f} s: DDC wrote {n_fix} fixture(s), called your "

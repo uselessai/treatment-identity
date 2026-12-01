@@ -25,7 +25,7 @@ first: they show every step on a small project in about two minutes.
 In the environment where your project runs:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git@v1.16.0"
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.0"
 treatment-identity-selftest          # must end with "SELF-TEST PASSED"
 ```
 
@@ -154,7 +154,14 @@ What usually takes the lines of an adapter (from the article's 16 loaders):
 | a patch larger than a small fixture | ask for the largest patch the fixture holds (see `fitted` in `examples/toy_adapter.py`) |
 | an item that is a tuple | in `sample`, unpack it in the order your loader returns it |
 
-Then:
+Then, from the terminal ([COMMAND_LINE.md](COMMAND_LINE.md) has every option):
+
+```bash
+python -m treatment_identity profile --adapter my_adapter.py:MyAdapter --out out
+python -m treatment_identity check --adapter my_adapter.py:MyAdapter --contract contract.yml --out out
+```
+
+or in Python:
 
 ```python
 from treatment_identity.profile import describe_loader

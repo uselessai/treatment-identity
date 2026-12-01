@@ -59,7 +59,7 @@ python studies/campaign_M_seeded_defects.py --seeds 20 --out /tmp/m
 python studies/campaign_M2_multi_defect.py --seeds 5 --out /tmp/m
 ```
 
-| Result (release 1.14.0, rerun with 1.15.0 and 1.16.0: identical) | |
+| Result (release 1.14.0, rerun with 1.15.0, 1.16.0 and 1.17.0: identical) | |
 |---|---|
 | defects detected by their own check | 11 of 11 |
 | checks that failed without cause | 0 |

@@ -338,9 +338,38 @@ def _profile_md(p: dict) -> str:
 
 
 # ------------------------------------------------------------------ page
+def _again(doc: dict, fresh: bool, written_by: str | None = None) -> str:
+    """How to run this again: the command and folder of the record, or of this process."""
+    from .certificate import run_notes
+    notes = doc.get("notes") or []
+    cmd = next((n.split(": ", 1)[1] for n in notes if n.startswith("command: ")), None)
+    where = next((n.split(": ", 1)[1] for n in notes if n.startswith("run from: ")), None)
+    if cmd is None and fresh:
+        mine = run_notes()
+        if mine:
+            cmd, where = mine[0].split(": ", 1)[1], mine[1].split(": ", 1)[1]
+    out = ["## How to run this again\n"]
+    if cmd:
+        out.append(f"From the folder `{where}`:\n\n```bash\n{cmd}\n```\n")
+    else:
+        out.append("The record does not say which command wrote it (records written before version 1.17 do "
+                   "not). The command line of DDC is described in "
+                   "[docs/COMMAND_LINE.md](https://github.com/uselessai/treatment-identity/blob/main/docs/COMMAND_LINE.md).\n")
+    recorded = ((doc.get("environment") or {}).get("packages") or {}).get("treatment-identity")
+    version = __version__ if fresh else ((recorded or written_by or "").split() or [None])[0]
+    pip = "pip install \"git+https://github.com/uselessai/treatment-identity.git@v{}\""
+    if version and ".dev" not in version:
+        out.append(f"With the same version of DDC: `{pip.format(version)}`.")
+    else:
+        out.append(f"The record does not name the version of DDC that wrote it; this report was written with "
+                   f"{__version__}: `{pip.format(__version__.split('.dev')[0])}`.")
+    out.append("Every command has `--help` with examples (`python -m treatment_identity --help`).\n")
+    return "\n".join(out)
+
+
 def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
              links: dict[str, Path] | None = None, title: str | None = None,
-             selftest: bool = True, written_by: str | None = None) -> str:
+             selftest: bool = True, written_by: str | None = None, fresh: bool = False) -> str:
     """The report of one profile or certificate, with links relative to its folder."""
     base = Path(json_path).parent
     is_cert = "gates" in doc
@@ -406,6 +435,7 @@ def markdown(doc: dict, json_path: Path, *, csv_path: Path | None = None,
         env = doc["environment"]
         out.append("## Environment\n\n" + _table(["", ""], [["python", env.get("python", "")], ["platform", env.get("platform", "")]]
                                                + [[k, v] for k, v in (env.get("packages") or {}).items()]))
+    out.append(_again(doc, fresh, written_by))
     out.append("## How to read the statuses\n\n" + _table(["Status", "Meaning"], [[_mark(k), v] for k, v in STATUS_TEXT.items()]))
     return "\n".join(out)
 
@@ -415,6 +445,7 @@ def write_report(json_path: str | Path, doc: dict | None = None, *,
                  selftest: bool = True, written_by: str | None = None) -> list[Path]:
     """Write ``<stem>.md`` (and ``<stem>.checks.csv`` for a certificate) next to a JSON file."""
     json_path = Path(json_path)
+    fresh = doc is not None                 # written by this process, not read from an earlier file
     doc = doc if doc is not None else json.loads(json_path.read_text())
     written = []
     csv_path = None
@@ -435,7 +466,7 @@ def write_report(json_path: str | Path, doc: dict | None = None, *,
         written.append(csv_path)
     md_path = json_path.with_suffix(".md")
     md_path.write_text(markdown(doc, json_path, csv_path=csv_path, links=links, title=title,
-                                selftest=selftest, written_by=written_by), encoding="utf-8")
+                                selftest=selftest, written_by=written_by, fresh=fresh), encoding="utf-8")
     written.insert(0, md_path)
     return written
 

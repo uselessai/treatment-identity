@@ -12,6 +12,7 @@ Two kinds of checks are used, as in the article:
   * checks run through the adapter with their own fixtures, which keep more
     evidence (the frame indices of every draw, the value anchors, ...).
 """
+import argparse
 import sys
 import tempfile
 from pathlib import Path
@@ -26,12 +27,21 @@ from treatment_identity import (Certificate, ContentContract,            # noqa:
 from treatment_identity.profile import describe_loader                   # noqa: E402
 from treatment_identity.requirements import combine, judge, load_contract  # noqa: E402
 
-adapter = ToyAdapter()
-cert = Certificate(adapter.name, "the requirements of examples/contract.yml")
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                             epilog="the same from the command line of DDC:\n"
+                                    "  python -m treatment_identity check --adapter examples/toy_adapter.py "
+                                    "--contract examples/contract.yml --strict --out examples/out")
+ap.add_argument("--contract", type=Path, default=HERE / "contract.yml",
+                help="requirements file (default: examples/contract.yml)")
+ap.add_argument("--out", type=Path, default=HERE / "out", help="folder for the results (default: examples/out)")
+args = ap.parse_args()
 
-# 1. requirements of contract.yml, judged on the profile
+adapter = ToyAdapter()
+cert = Certificate(adapter.name, f"the requirements of {args.contract.name}")
+
+# 1. requirements of the contract, judged on the profile
 profile = describe_loader(adapter)
-requirements = combine({}, load_contract(HERE / "contract.yml"), "contract.yml")
+requirements = combine({}, load_contract(args.contract), args.contract.name)
 for result in judge(profile, requirements):
     cert.add(result)
 
@@ -46,6 +56,7 @@ cert.add(check_value_range(adapter, work, rgb01))
 cert.add(check_channel_content(adapter, work, rgb01))
 
 cert.profile = profile
-cert.write(HERE / "out" / "certificate.json")    # also writes certificate.md and certificate.checks.csv
+path = cert.write(args.out / "certificate.json")    # also writes .md, .checks.csv and .trace.md
 print(cert.summary())
-print("wrote out/certificate.json, out/certificate.md, out/certificate.checks.csv")
+print(f"wrote {path}, {path.with_suffix('.md')}, {path.with_suffix('.checks.csv')}, {path.with_suffix('')}.trace.md")
+sys.exit(1 if cert.status == "FAIL" else 0)

@@ -12,6 +12,7 @@
 # Writes examples/out/wizard_profile.json/.md and
 # examples/out/wizard_certificate.json/.md/.checks.csv.
 set -euo pipefail
+if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then sed -n '2,13p' "$0"; exit 0; fi
 HERE="$(cd "$(dirname "$0")" && pwd)"
 OUT="$HERE/out"
 PY="${PYTHON:-python}"

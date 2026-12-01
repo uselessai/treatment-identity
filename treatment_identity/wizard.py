@@ -1206,12 +1206,41 @@ def _snapshot(root: Path) -> set[Path]:
     return out
 
 
+WIZARD_EXAMPLES = """\
+after the options, -- and the training command exactly as you run it in the project's folder.
+
+examples:
+  # the profile, and the requirements the configuration states
+  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json \\
+      --profile out/profile.json --certificate out/certificate.json \\
+      -- python train.py -opt options/train.yml
+
+  # with a contract for what the configuration does not state, and checking that
+  # the delivery follows each configured value when it is changed
+  python -m treatment_identity wizard --cwd /path/to/project --answers ddc.json \\
+      --contract contract.yml --follow-config \\
+      --profile out/profile.json --certificate out/certificate.json \\
+      -- python train.py -opt options/train.yml
+
+  # a project configured on the command line
+  python -m treatment_identity wizard --cwd /path/to/Zero-DCE_code --answers zerodce.json \\
+      --profile out/zerodce.json -- python lowlight_train.py --lowlight_images_path data/train_data/
+
+questions: what the wizard cannot read it asks in the terminal (Enter accepts its proposal);
+without a terminal it stops with exit status 2 and prints the question: add the answer to
+the answers file ("detected" accepts the proposal) and run again.
+"""
+
+
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__,
+    ap = argparse.ArgumentParser(prog="python -m treatment_identity wizard", description=__doc__,
+                                 epilog=WIZARD_EXAMPLES,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--cwd", type=Path, required=True)
-    ap.add_argument("--answers", type=Path, default=Path("ddc_wizard.json"))
-    ap.add_argument("--profile", type=Path, help="write the loader profile here")
+    ap.add_argument("--cwd", type=Path, required=True, help="the project's folder (where you run its training)")
+    ap.add_argument("--answers", type=Path, default=Path("ddc_wizard.json"),
+                    help="file where the answers are kept, so that the next run asks nothing "
+                         "(default: ddc_wizard.json)")
+    ap.add_argument("--profile", type=Path, help="write the loader profile here (and its report next to it)")
     ap.add_argument("--contract", type=Path,
                     help="requirements to add to, or replace, those the configuration states")
     ap.add_argument("--certificate", type=Path,

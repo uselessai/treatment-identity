@@ -13,6 +13,7 @@ write the mutations that matter for your experiment.
 Writes examples/out/mutants.md (the table), mutants.csv, and for every copy
 out/mutants/<name>/data.py and its certificate with report.
 """
+import argparse
 import csv
 import importlib.util
 import sys
@@ -58,6 +59,13 @@ MUTANTS = {
         "channel_content", "turns every frame grey and copies it to three channels"),
 }
 
+ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
+                             epilog="examples:\n  python examples/03_mutants.py\n"
+                                    "  DDC_TRACE_IMAGES=0 python examples/03_mutants.py      # traces without thumbnails\n"
+                                    "  python examples/03_mutants.py --only frozen_window reshape")
+ap.add_argument("--only", nargs="+", metavar="COPY", help=f"run only these copies (and the original): {', '.join(MUTANTS)}")
+args = ap.parse_args()
+
 requirements = combine({}, load_contract(HERE / "contract.yml"), "contract.yml")
 distinct = ContentContract(lq=StreamContract(channels=3, require_distinct_channels=True),
                            gt=StreamContract(channels=3, require_distinct_channels=True))
@@ -83,7 +91,7 @@ def run(name: str, source: str) -> Certificate:
 
 rows = []
 copies = {"original": (None, None, None, "the loader as it is (control: everything must pass)")}
-copies.update(MUTANTS)
+copies.update({k: v for k, v in MUTANTS.items() if not args.only or k in args.only})
 for name, (line, new, target, what) in copies.items():
     if line is not None:
         assert ORIGINAL.count(line) == 1, f"{name}: the line to change is not in data.py"
