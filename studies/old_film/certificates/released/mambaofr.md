@@ -10,7 +10,7 @@
 | repository | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/MambaOFR |
 | commit | 0a53f6dc9379cc3adee9b01cb13d8b678637d808 |
 | working_tree_dirty | false |
-| report written by | treatment_identity 1.15.0 |
+| report written by | treatment_identity 1.16.0 |
 
 ## Result: ❌ FAIL
 
@@ -24,12 +24,13 @@ No requirement declared: `precomputed_input`, `target_transforms`, `separability
 How DDC itself is validated, and what was run with this report.
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with, from the name of the data folder; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.15.0 (git fe08fa19ec87)
+- **DDC that wrote this report:** 1.16.0 (git 16e0d4e05fe7)
 - **Record format:** validated against the JSON schema `treatment-certificate/1.3` when it was written.
 - **Self-test, run in this environment when this report was written:** ✅ PASSED (17 expected outcomes, 0 wrong, 0.9 s). A reference loader passes every delivery check, six loaders with one introduced defect each fail exactly their own check, and separability and geometry tell equal from different. Run it again with `treatment-identity-selftest`.
 - **Controlled validation (Studies 1 and 2 of the article):** eleven introduced defects, each detected by its own check and by no other; no false alarm in 140 runs of the defect-free loader; 34 pairs of defects, both detected in all 170 runs. Data: `studies/data_1.14.0/M_summary.json` in https://github.com/uselessai/treatment-identity.
 - **On your own loader:** change one line of a copy of it so that it breaks one property, and check that the matching check fails and no other (`examples/03_mutants.py`).
-- **By hand:** in the trace below, every verdict opens to show the requirement, its source, what DDC ran, what it observed and the rule it applied; the raw values are in the JSON.
+- **By hand:** below, every verdict opens to show the requirement, its source, what DDC ran, what it observed and the rule it applied; the raw values are in the JSON.
+- **Step by step:** the `.trace.md` file listed under *Files* records everything DDC did in this run, in order: every fixture, every call to the loader and what it returned (with a thumbnail), what DDC read, every change it made to the execution and every verdict.
 
 <details><summary>Self-test output</summary>
 
