@@ -6,11 +6,21 @@
 |---|---|
 | see DDC work end to end, in two minutes, on a small project | [`examples/`](examples/README.md) (`bash examples/run_all.sh`), and the outputs of one run in [`examples/sample_output/`](examples/sample_output/) |
 | put DDC into my own project | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) |
-| understand what the outputs say | [`docs/READING_THE_RESULTS.md`](docs/READING_THE_RESULTS.md) |
+| understand what the outputs say, and follow what DDC did step by step | [`docs/READING_THE_RESULTS.md`](docs/READING_THE_RESULTS.md) |
 | know whether the checks themselves can be trusted | [`docs/VALIDATING_DDC.md`](docs/VALIDATING_DDC.md) |
 | understand the fixtures, the adapter and how the output is collected | [`docs/HOW_IT_WORKS.md`](docs/HOW_IT_WORKS.md) |
 | see every result of the article, with readable reports | [`studies/data_1.14.0/README.md`](studies/data_1.14.0/README.md) |
 
+> **Release 1.16.0 (2026-12-01).** Next to every report DDC writes what it did,
+> step by step (`<name>.trace.md`, with `.trace.jsonl` and thumbnails): every
+> fixture it wrote, every call to the loader's `build` and `sample` with what
+> the loader returned (shape, type, range and a thumbnail), the files the
+> loader opened, the operations recorded, what DDC read from each item, every
+> change it made to the execution (functions wrapped, a generator replaced,
+> the training command stopped) and where each verdict was reached
+> (`treatment_identity/trace.py`). The results of the article's studies are
+> unchanged.
+>
 > **Release 1.15.0 (2026-11-30).** Every certificate is written with a
 > readable Markdown report next to it (`certificate.md`) and a CSV with one row
 > per check (`certificate.checks.csv`); the wizard writes one for its profile
@@ -84,7 +94,7 @@ runs on a CPU and trains nothing. Install it in the environment where the
 project you want to check already runs, since DDC builds that project's loader:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git@v1.15.0"
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.16.0"
 treatment-identity-selftest        # should end with "SELF-TEST PASSED"
 ```
 

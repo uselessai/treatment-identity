@@ -137,8 +137,9 @@ def selftest_result() -> dict:
                 raise
             sys.path.insert(0, str(root))
             import selftest
+        from . import trace
         buf, start = io.StringIO(), time.monotonic()
-        with contextlib.redirect_stdout(buf):
+        with contextlib.redirect_stdout(buf), trace.paused():
             code = selftest.main()
         text = buf.getvalue()
         _SELFTEST = {"ran": True, "passed": code == 0, "output": text,
@@ -175,8 +176,11 @@ def _trust(doc: dict, selftest: bool, written_by: str | None = None) -> str:
             "https://github.com/uselessai/treatment-identity.",
             "- **On your own loader:** change one line of a copy of it so that it breaks one property, and check that "
             "the matching check fails and no other (`examples/03_mutants.py`).",
-            "- **By hand:** in the trace below, every verdict opens to show the requirement, its source, what DDC ran, "
-            "what it observed and the rule it applied; the raw values are in the JSON."]
+            "- **By hand:** below, every verdict opens to show the requirement, its source, what DDC ran, "
+            "what it observed and the rule it applied; the raw values are in the JSON.",
+            "- **Step by step:** the `.trace.md` file listed under *Files* records everything DDC did in this run, "
+            "in order: every fixture, every call to the loader and what it returned (with a thumbnail), what DDC "
+            "read, every change it made to the execution and every verdict."]
     if selftest and _SELFTEST and _SELFTEST.get("ran"):
         out.append(f"\n<details><summary>Self-test output</summary>\n\n```\n{_SELFTEST['output'].strip()}\n```\n\n</details>\n")
     return "\n".join(out) + "\n"
@@ -414,6 +418,17 @@ def write_report(json_path: str | Path, doc: dict | None = None, *,
     doc = doc if doc is not None else json.loads(json_path.read_text())
     written = []
     csv_path = None
+    from . import trace
+    is_cert = "gates" in doc
+    name = title or (doc.get("pipeline") if is_cert else (doc.get("loader") or doc.get("subject"))) or json_path.stem
+    # run the self-test first, so that its own loaders are not in the trace
+    if selftest:
+        selftest_result()
+    steps = trace.write(json_path, "certificate" if is_cert else "profile", name)
+    if steps:
+        links = dict(links or {})
+        links[f"{steps[0].name} (what DDC did, step by step)"] = steps[0]
+        written += steps
     if "gates" in doc:
         csv_path = json_path.with_suffix(".checks.csv")
         csv_path.write_text(checks_csv(doc))

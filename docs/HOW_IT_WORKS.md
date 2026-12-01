@@ -212,7 +212,17 @@ The wizard needs no adapter because it builds one from your running script:
    the GT of the item by their names, and returns a `Sample`. Items are drawn
    from your project's folder, as in training.
 
-## 5. From observations to verdicts
+## 5. The trace: every step, recorded
+
+While DDC works, `treatment_identity.trace` notes each step: the fixtures it
+writes, the seeds, every call it makes to `build` and `sample` (it wraps the
+adapter's two methods, which still run unchanged), what each item delivered,
+what DDC read from it, every change it makes to the execution and every
+verdict. Next to each report it writes `<name>.trace.md` (readable, with a
+thumbnail of each item), `<name>.trace.jsonl` and the thumbnails. Set
+`DDC_TRACE=0` to record nothing, `DDC_TRACE_IMAGES=0` to keep no thumbnails.
+
+## 6. From observations to verdicts
 
 The profile only describes. A **requirement** (from a contract, from your
 configuration, or passed to a check) turns an observation into a verdict, with

@@ -24,6 +24,7 @@ from .checks import (check_content_scale, check_content_scale_by_item,
 from .fixtures import (SCALE_PROBE_SOURCES, decode_index, make_index_encoded,
                        make_pair, make_scale_grid)
 from .seeding import seed_all
+from . import trace
 
 __all__ = ["describe_loader", "PROBE_FRAMES", "PROBE_SEED"]
 
@@ -105,6 +106,10 @@ def observe_streams(adapter, workdir: Path) -> dict:
             "channels": int(a.shape[2]) if a.ndim == 3 else 1,
             "identical_channels": _identical_channels(a),
         }
+        trace.reading(f"{'input' if name == 'lq' else 'GT'}: one frame {out[name]['shape']}, "
+                      f"{out[name]['frames']} frame(s), values from {out[name]['range'][0]} to "
+                      f"{out[name]['range'][1]}, {out[name]['channels']} channel(s)"
+                      + (", channels identical" if out[name]["identical_channels"] else ""))
     return out
 
 
@@ -161,6 +166,10 @@ def _operators(adapter, loader, recorder, draws: int) -> dict:
         a = np.asarray(stream) if stream is not None else None
         frames += int(a.shape[0]) if a is not None and a.ndim == 4 else 1
         seen = list(recorder.calls) if hasattr(recorder, "calls") else []
+        if seen and not getattr(recorder, "nested", None):
+            trace.reading(f"draw {i + 1}: operations in this order: {' → '.join(seen)}")
+        elif seen:
+            trace.reading(f"draw {i + 1}: {len(seen)} calls recorded, {len(set(seen))} different functions")
         for name in seen:
             calls[name] = calls.get(name, 0) + 1
         for name in set(seen):
@@ -257,6 +266,9 @@ def observe_content(adapter, workdir: Path) -> dict:
                               "delivered": [int(v) for v in _hwc(stream).shape[:2]]})
             mx, my = measure_content_scale(stream)
             if mx is not None and my is not None:
+                trace.reading(f"source {sh}×{sw}, bars every {px}/{py} px: delivered "
+                              f"{sizes[-1]['delivered'][0]}×{sizes[-1]['delivered'][1]}, periods measured "
+                              f"{mx:.1f}/{my:.1f} px → scale across ×{mx / px:.2f}, down ×{my / py:.2f}")
                 probes.append((stream, px, py, sw / sh))
                 # The same fixture, further items. One reading says what the
                 # loader did to the item that was looked at; it does not say
@@ -326,6 +338,7 @@ def observe_window(adapter, workdir: Path,
             if idx is not None:
                 ids.append(idx)
         windows.append(tuple(ids))
+        trace.reading(f"draw {i + 1}: DDC read the frame numbers {ids} in the delivered frames")
     legible = [w for w in windows if w]
     if not legible:
         return {"frames": None,
@@ -369,6 +382,8 @@ def observe_input_source(adapter, workdir: Path) -> dict:
             continue
         has_target = item.gt is not None
         scores.append(_checkerboard_score(item.lq))
+        trace.reading(f"draw {i + 1}: share of pure black + pure white pixels in the input = "
+                      f"{scores[-1]:.2f} ({'the stored checkerboard came back' if scores[-1] >= 0.8 else 'not the checkerboard'})")
     if not scores:
         return {"source": None, "note": "no comparable pair was delivered"}
     if not has_target:
@@ -400,6 +415,27 @@ def observe_input_source(adapter, workdir: Path) -> dict:
                           f"{len(votes)} draws")}
 
 
+#: Each part of the profile as a step of the trace: its title, and what DDC does in it.
+STEP = {
+    "streams": ("Profile · streams: what the model receives",
+                "DDC writes a 512 × 512 fixture with pure 0 and 255 pixels and a different pattern in each "
+                "channel, asks for one item and reads the shape, value range and channels of the input and "
+                "the GT."),
+    "operators": ("Profile · operations",
+                  "DDC asks for 12 items while the functions named by the adapter (or, through the wizard, "
+                  "every call of the project's code) are noted, and compares the orders."),
+    "content": ("Profile · content scale",
+                "DDC writes bars of known period at five proportions and four bar sizes, asks for items, "
+                "measures the period of each axis in what comes back and divides it by the period drawn."),
+    "window": ("Profile · frame window",
+               "DDC writes a clip of 128 frames where every pixel of frame i is i, asks for 8 items of 5 "
+               "frames and reads back the number of every delivered frame."),
+    "input_source": ("Profile · input source",
+                     "DDC stores a checkerboard as the degraded input and a flat grey as the GT, asks for 8 "
+                     "items and checks whether the checkerboard comes back (read) or not (made from the GT)."),
+}
+
+
 def describe_loader(adapter) -> dict:
     """The profile of one loader: streams, operators, content, window, source.
 
@@ -416,6 +452,7 @@ def describe_loader(adapter) -> dict:
                      "stream_fixture": "100 frames, {}x{} signature".format(*STREAM_FIXTURE),
                      "content_sources": ["x".join(map(str, s))
                                          for _, s in SCALE_PROBE_SOURCES]}}
+    trace.attach(adapter)
     with tempfile.TemporaryDirectory() as td:
         base = Path(td)
         for name, fn, sub in (("streams", observe_streams, "s"),
@@ -423,10 +460,14 @@ def describe_loader(adapter) -> dict:
                               ("content", observe_content, "c"),
                               ("window", observe_window, "w"),
                               ("input_source", observe_input_source, "i")):
+            trace.section(*STEP[name])
             try:
                 out[name] = fn(adapter, base / sub)
             except Exception as exc:                              # noqa: BLE001
                 first = str(exc).strip().splitlines()[:1]
                 out[name] = {"note": f"not readable: {type(exc).__name__}"
                                      + (f": {first[0][:200]}" if first else "")}
+            part = out[name]
+            if isinstance(part, dict) and part.get("note"):
+                trace.note(f"profile, {name}: {part['note']}")
     return out

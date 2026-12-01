@@ -277,6 +277,11 @@ def _observe(name: str, declared, profile: dict):
 
 def judge(profile: dict, requirements: dict) -> list[CheckResult]:
     """One result per requirement, read from the profile."""
+    from . import trace
+    trace.section("Requirements judged on the profile",
+                  "Each declared requirement is compared with what the profile observed; no new call to the "
+                  "loader is made. " + "; ".join(f"{k} = {v['declared']!r} (from {v['source']})"
+                                                 for k, v in requirements.items()) + ".")
     out = []
     for name, req in requirements.items():
         observed, status, note = _observe(name, req["declared"], profile)

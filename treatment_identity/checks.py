@@ -20,6 +20,7 @@ from .adapter import (AdapterError, CallRecorder, ContentContract,
                       StreamContract)
 from . import fixtures as fx
 from .seeding import seed_all
+from . import trace
 
 __all__ = [
     "CheckResult",
@@ -320,6 +321,7 @@ def check_value_range(adapter: LoaderAdapter, workdir: Path,
                       seed: int = 0,
                       boundary: str = "loader_output") -> CheckResult:
     """Drive a content-signature fixture and assert its numerical convention."""
+    trace.begin_check("value_range", adapter)
     try:
         sample = _content_probe_sample(
             adapter, Path(workdir) / "g6_range", contract,
@@ -339,6 +341,7 @@ def check_channel_content(adapter: LoaderAdapter, workdir: Path,
                           seed: int = 0,
                           boundary: str = "loader_output") -> CheckResult:
     """Drive a colour-signature fixture and reject channel collapse."""
+    trace.begin_check("channel_content", adapter)
     try:
         sample = _content_probe_sample(
             adapter, Path(workdir) / "g7_channels", contract,
@@ -447,6 +450,7 @@ def check_precomputed_input(adapter: LoaderAdapter, workdir: Path,
     not an inference from documentary silence; its absence is ``N/A``: only a configuration that sets
     a flag the loader ignores is a divergence.
     """
+    trace.begin_check("precomputed_input", adapter)
     root = Path(workdir) / "g1"
     fx.make_pair(root, gt_kind="flat", lq_kind="checker", n_frames=clip_length)
     spec = LoaderSpec(gt_root=root / "GT", lq_root=root / "LQ",
@@ -464,6 +468,10 @@ def check_precomputed_input(adapter: LoaderAdapter, workdir: Path,
 
     # -- discriminator 1: does the loader reach the generator at all? ------
     disable = getattr(adapter, "disable_generator", None)
+    if disable is not None:
+        trace.intervention("DDC replaced the function that would make the input by one that raises if it "
+                           "is called (the adapter's disable_generator); a loader that reads the stored "
+                           "input never calls it")
     if callable(disable):
         try:
             with disable() as patched:
@@ -535,6 +543,7 @@ def check_temporal_window(adapter: LoaderAdapter, workdir: Path,
     what it can reach, reproducible but not exhaustive. The result reports
     which of the two it is.
     """
+    trace.begin_check("temporal_window", adapter)
     root = Path(workdir) / "g2"
     n_frames = clip_length
     fx.make_pair(root, gt_kind="index", lq_kind="index", n_frames=n_frames)
@@ -747,6 +756,7 @@ def check_separability(build_a: Callable[..., np.ndarray],
     of within-pair exchangeability. Missing assumptions, insufficient evidence,
     or an unevaluable design produce SKIP, not a demonstrated contradiction.
     """
+    trace.begin_check(f"separability[{label}]")
     if declared not in {None, "distinct", "identical"}:
         raise ValueError("declared must be None, 'distinct' or 'identical'")
     for bounds in (value_range_a, value_range_b):
@@ -938,6 +948,7 @@ def check_target_transforms(adapter: LoaderAdapter, workdir: Path,
     count. A property that does not apply withholds nothing and asserts nothing,
     which is what ``N/A`` means.
     """
+    trace.begin_check("target_transforms", adapter)
     if not has_target:
         return CheckResult(
             "target_transforms", NA,
@@ -1011,6 +1022,7 @@ def check_operator_trace(adapter: LoaderAdapter, workdir: Path,
     A permutation that is computed and then discarded leaves exactly one
     observed order across every draw.
     """
+    trace.begin_check("operator_trace", adapter)
     root = Path(workdir) / "g5"
     fx.make_pair(root, gt_kind="flat", lq_kind="checker", n_frames=clip_length)
     spec = LoaderSpec(gt_root=root / "GT", lq_root=root / "LQ",
@@ -1092,6 +1104,7 @@ def check_geometry(delivered_shape: tuple[int, int] | Callable[[tuple[int, int]]
     shape observed elsewhere, in which case the certificate records that the
     shape was supplied rather than produced by the gate.
     """
+    trace.begin_check("geometry")
     if callable(delivered_shape):
         delivered_shape = tuple(delivered_shape(declared_shape))  # type: ignore[arg-type]
         shape_source = "measured"

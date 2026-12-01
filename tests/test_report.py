@@ -61,7 +61,7 @@ class ReportTests(unittest.TestCase):
                                       "identical_channels": False}}}
         files = write_profile(profile, self.tmp / "profile.json")
         md = (self.tmp / "profile.md").read_text()
-        self.assertEqual([f.name for f in files], ["profile.json", "profile.md"])
+        self.assertEqual([f.name for f in files][:2], ["profile.json", "profile.md"])
         self.assertNotIn("## Verdicts", md)
         self.assertIn("8 distinct windows", md)
         self.assertIn("| 8 × 8 × 3 |", markdown(profile, self.tmp / "profile.json", selftest=False))

@@ -308,6 +308,10 @@ class CallRecorder:
         wrapper._ti_wrapped = True                    # type: ignore[attr-defined]
         wrapper.__wrapped__ = original                # type: ignore[attr-defined]
         setattr(owner, attr, wrapper)
+        from . import trace
+        where = getattr(owner, "__name__", type(owner).__name__)
+        trace.intervention(f"DDC wrapped {where}.{attr} to note each call as '{name}'; "
+                           "the function still runs unchanged")
         return True
 
     def count(self, name: str) -> int:

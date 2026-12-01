@@ -25,7 +25,7 @@ first: they show every step on a small project in about two minutes.
 In the environment where your project runs:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git@v1.15.0"
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.16.0"
 treatment-identity-selftest          # must end with "SELF-TEST PASSED"
 ```
 
@@ -195,7 +195,8 @@ class MyAdapter:
 
 ## 5. Read the results
 
-Open the `.md` next to each JSON. [READING_THE_RESULTS.md](READING_THE_RESULTS.md)
+Open the `.md` next to each JSON, and `.trace.md` to follow what DDC did with
+your loader, step by step. [READING_THE_RESULTS.md](READING_THE_RESULTS.md)
 explains every part, and [VALIDATING_DDC.md](VALIDATING_DDC.md) how to check
 that the checks themselves are right, including on your own loader.
 

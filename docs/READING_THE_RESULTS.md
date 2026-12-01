@@ -14,6 +14,9 @@ of all of them, from one run of the examples, are in
 | `certificate.json` | runs with requirements (`Certificate.write`, the wizard's `--certificate`) | the profile, a status per requirement with its evidence, and the run's context; validated against the JSON schema `treatment-certificate/1.3` |
 | `certificate.md` | written next to it | the report: result, how DDC is validated, verdicts, the trace of each verdict, the profile |
 | `certificate.checks.csv` | written next to it | one row per check: check, status, declared, observed, source, message |
+| `certificate.trace.md` | written next to it | **what DDC did, step by step**: every fixture it wrote, every call to the loader with what it returned (and a thumbnail), the files the loader opened, the operations recorded, what DDC read, every change it made to the execution, every verdict |
+| `certificate.trace.jsonl`, `certificate.trace/` | written next to it | the same steps, one JSON object per line; the thumbnails |
+| `profile.trace.md` | next to a profile | the same, for the run that took the profile |
 | `ddc_answers.json` | the wizard | every answer it used, including proposals it accepted without asking |
 | `ddc_answers.created.txt` | the wizard | files it created (never removed by it) |
 
@@ -25,6 +28,28 @@ To write a report for a JSON written earlier, or by another tool:
 ```bash
 python -m treatment_identity.report certificate.json profile.json
 ```
+
+## Following what DDC did: the trace
+
+The report says what was found; the trace (`<name>.trace.md`) says how, in the
+order it happened. It starts with a table of the steps (each part of the
+profile, each check, the requirements judged, and for the wizard the run of the
+training command and the runs with changed values), with how many fixtures,
+`build` and `sample` calls and verdicts each had. Each step then lists, with
+its time since the start of the run:
+
+| | |
+|---|---|
+| 🧪 | the fixture DDC wrote: its kind, frames, size and folder |
+| 🎲 | the seeds it set, and the random generators no seed controls |
+| ➡️ | `build(...)` with the folders and options DDC passed, and what your loader made |
+| ⬅️ | `sample(loader, i)` with the shape, type and range of the input and the GT your loader returned, a thumbnail of each, the frames the loader says it selected, the files it opened and the operations recorded |
+| 🔎 | what DDC read from it: the frame numbers, the checkerboard score, the measured periods and scale factors, the range and channels |
+| 🔧 | every change DDC made to the execution: a function wrapped to note its calls, a generator replaced, the training command stopped, files served from the fixture |
+| ✅ ❌ ⚠️ | the verdicts, where they were reached |
+
+Every `sample` line is DDC calling the adapter, which calls your project's own
+code unchanged, so the trace is the path from your code to each verdict.
 
 ## The statuses
 

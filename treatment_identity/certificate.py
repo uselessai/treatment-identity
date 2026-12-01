@@ -190,6 +190,8 @@ class Certificate:
 
     # ------------------------------------------------------------------
     def add(self, result: CheckResult) -> "Certificate":
+        from . import trace
+        trace.verdict(result)
         self.gates.append({
             "gate": result.name,
             "status": result.status,

@@ -52,4 +52,7 @@ def seed_all(seed: int) -> dict[str, object]:
             torch.cuda.manual_seed_all(seed)
             seeded.append("torch.cuda")
 
-    return {"seed": seed, "seeded": seeded, "uncontrolled": sorted(UNCONTROLLED)}
+    record = {"seed": seed, "seeded": seeded, "uncontrolled": sorted(UNCONTROLLED)}
+    from . import trace
+    trace.seed(record)
+    return record

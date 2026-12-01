@@ -388,6 +388,15 @@ def capture_dataset(cwd: Path, command: list[str], data: VirtualData | None = No
     captured: list = []
 
     tud.DataLoader.__init__ = stop
+    from . import trace
+    trace.section("Wizard · running the training command",
+                  f"DDC runs `{' '.join(command)}` in {cwd} and stops it when the project creates the "
+                  "DataLoader of its training set, before any training step.")
+    trace.intervention("DDC replaced torch.utils.data.DataLoader.__init__: when the project creates its "
+                       "training DataLoader, the dataset is kept and the run stops")
+    if data:
+        trace.intervention("DDC serves its fixture whenever the project opens an image, video or ZIP under "
+                           + ", ".join(f"{r} ({s})" for r, s in data.roots))
     # Scripts that start one process per GPU through torch.multiprocessing
     # start none on a CPU; rank 0 is run here, in this process, instead.
     import torch.multiprocessing as tmp
@@ -418,6 +427,8 @@ def capture_dataset(cwd: Path, command: list[str], data: VirtualData | None = No
                 else:
                     runpy.run_path(command[0], run_name="__main__")
             except Captured as caught:
+                trace.note(f"the project created its training DataLoader: dataset {type(caught.dataset).__name__}; "
+                           "the run was stopped there")
                 return caught.dataset
             except BaseException as exc:
                 if captured:
@@ -1269,6 +1280,10 @@ def main(argv=None) -> int:
               f"differently: {values}", file=sys.stderr)
     if args.certificate:
         from .certificate import Certificate
+        from . import trace
+        trace.section("Wizard · verdicts",
+                      "The requirements of the configuration and the contract, judged on the profile, and "
+                      "whether the delivery followed each configured value when it was changed.")
         cert = Certificate(adapter.name, "the requirements of the project's configuration"
                            + (f" and of {args.contract}" if args.contract else ""))
         for r in results:
@@ -1315,7 +1330,12 @@ def _changed_run(args, command: list[str], setting: dict, value, expect: dict | 
         run = subprocess.run([sys.executable, "-m", "treatment_identity.wizard", "--cwd",
                               str(args.cwd), "--answers", str(a_file), "--profile", str(p_file),
                               *extra, "--", *cmd], capture_output=True, text=True,
-                             env=ENVIRONMENT)
+                             env={**ENVIRONMENT, "DDC_TRACE": "0", "DDC_REPORT_SELFTEST": "0"})
+        from . import trace
+        trace.note("DDC ran the wizard again, in a separate process, "
+                   + (f"with {key} = {value!r}: " if kind != "none" else "with nothing changed: ")
+                   + ("finished" if run.returncode == 0 else "failed: "
+                      + ((run.stderr.strip().splitlines() or ["?"])[-1][:200])))
         return {"profile": json.loads(p_file.read_text()) if p_file.exists() else None,
                 "verdicts": [{"requirement": g["gate"].split(":", 1)[1], "status": g["status"],
                               "observed": g["evidence"].get("observed")}
@@ -1371,6 +1391,11 @@ def follow_configuration(args, command: list[str], configured: dict, profile: di
     delivery mean that a setting changes nothing.
     """
     from .requirements import ALTERNATIVE, compare_profiles, training_switches
+    from . import trace
+    trace.section("Wizard · does the code follow the configuration?",
+                  "DDC runs the wizard again once with nothing changed, then once per configured value changed "
+                  "(in memory; no file is modified) and once per true/false setting switched, and compares "
+                  "each delivery with the first.")
 
     control = _changed_run(args, command, {"kind": "none", "key": ""}, None, None)
     repeats = bool(control["profile"]) and \

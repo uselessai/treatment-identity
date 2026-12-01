@@ -25,6 +25,8 @@ from pathlib import Path
 import cv2
 import numpy as np
 
+from . import trace
+
 __all__ = [
     "FixtureClip",
     "make_flat_gt",
@@ -67,7 +69,7 @@ class FixtureClip:
         return img
 
 
-def _write_clip(root: Path, name: str, frames: list[np.ndarray]) -> FixtureClip:
+def _write_clip(root: Path, name: str, frames: list[np.ndarray], kind: str = "") -> FixtureClip:
     d = Path(root) / name
     if d.exists():
         shutil.rmtree(d)
@@ -75,6 +77,7 @@ def _write_clip(root: Path, name: str, frames: list[np.ndarray]) -> FixtureClip:
     for i, f in enumerate(frames):
         cv2.imwrite(str(d / f"{i:08d}.png"), f)
     h, w = frames[0].shape[:2]
+    trace.fixture(kind or "clip", d, frames)
     return FixtureClip(root, name, len(frames), (h, w))
 
 
@@ -83,7 +86,7 @@ def make_flat_gt(root: Path, name: str = "clip_000", n_frames: int = 16,
     """A constant grey clip. Any structure in a delivered tensor came from elsewhere."""
     h, w = shape
     frames = [np.full((h, w, 3), value, np.uint8) for _ in range(n_frames)]
-    return _write_clip(root, name, frames)
+    return _write_clip(root, name, frames, "flat grey ground-truth")
 
 
 def make_checkerboard_lq(root: Path, name: str = "clip_000", n_frames: int = 16,
@@ -98,7 +101,7 @@ def make_checkerboard_lq(root: Path, name: str = "clip_000", n_frames: int = 16,
     yy, xx = np.mgrid[0:h, 0:w]
     board = np.where(((yy // cell) + (xx // cell)) % 2 == 0, CHECKER_HI, CHECKER_LO)
     frames = [np.dstack([board.astype(np.uint8)] * 3) for _ in range(n_frames)]
-    return _write_clip(root, name, frames)
+    return _write_clip(root, name, frames, "checkerboard input")
 
 
 def make_content_signature(root: Path, name: str = "clip_000",
@@ -131,7 +134,7 @@ def make_content_signature(root: Path, name: str = "clip_000",
     signature[micro == 0] = 0
     signature[micro == 1] = 255
     frames = [signature.copy() for _ in range(n_frames)]
-    return _write_clip(root, name, frames)
+    return _write_clip(root, name, frames, "channel-signature (pure 0 and 255, one pattern per channel)")
 
 
 def make_index_encoded(root: Path, name: str = "clip_000", n_frames: int = 32,
@@ -155,7 +158,7 @@ def make_index_encoded(root: Path, name: str = "clip_000", n_frames: int = 32,
         tile[0, 1, :] = 255
         frame = np.tile(tile, ((h + 15) // 16, (w + 15) // 16, 1))[:h, :w]
         frames.append(frame)
-    return _write_clip(root, name, frames)
+    return _write_clip(root, name, frames, "frame-index (every pixel of frame i is i)")
 
 
 def decode_index(frame: np.ndarray, tol: float = 2.0) -> int | None:
@@ -264,7 +267,7 @@ def make_scale_grid(root: Path, name: str = "clip_000", n_frames: int = 8,
     frame = np.stack([bars_x, bars_y, (bars_x + bars_y) // 2],
                      axis=-1).astype(np.uint8)
     frames = [frame.copy() for _ in range(n_frames)]
-    clip = _write_clip(root, name, frames)
+    clip = _write_clip(root, name, frames, f"content-scale (bars every {period_x} px across, {period_y} px down)")
     clip.period_x = period_x            # type: ignore[attr-defined]
     clip.period_y = period_y            # type: ignore[attr-defined]
     return clip

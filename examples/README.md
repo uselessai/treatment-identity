@@ -45,6 +45,9 @@ or one step at a time:
 
 ## What to look at
 
+* `sample_output/certificate.trace.md`: **what DDC did, step by step**: every
+  fixture, every call to the loader with what it returned and a thumbnail,
+  what DDC read from it, and where each verdict was reached.
 * `sample_output/certificate.md`: the result first, then **"Can these checks be
   trusted?"** (the self-test of DDC run when the report was written, and how DDC
   was validated), then every verdict, which opens to show the requirement, its
