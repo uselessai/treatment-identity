@@ -155,9 +155,11 @@ def _trust(doc: dict, json_path: Path, written_by: str | None = None) -> str:
     """Which DDC wrote the record and the report, and where the step-by-step record of the run is."""
     from .certificate import ddc_version
     recorded = ((doc.get("environment") or {}).get("packages") or {}).get("treatment-identity")
+    import re
+    plain = lambda v: re.sub(r"\s*\(git [^)]*\)", "", v) if isinstance(v, str) else v   # noqa: E731
     out = ["## This run\n",
-           f"- **DDC that wrote the record:** {recorded or written_by or 'not recorded (records written before version 1.15 do not name it)'}",
-           f"- **DDC that wrote this report:** {ddc_version()}"]
+           f"- **DDC that wrote the record:** {plain(recorded) or written_by or 'not recorded (records written before version 1.15 do not name it)'}",
+           f"- **DDC that wrote this report:** {plain(ddc_version())}"]
     steps = Path(json_path).with_suffix(".trace.md")
     if steps.exists():
         out.append(f"- **Step by step:** [{steps.name}]({steps.name}) records everything DDC did in this run, in "
@@ -238,78 +240,219 @@ def checks_csv(cert: dict) -> str:
 
 
 # ------------------------------------------------------------------ profile
+def _frames_text(ids: list) -> str:
+    """Frame numbers as a reader says them: 12–41, or 41–12 backwards."""
+    if not ids:
+        return "no frame number could be read"
+    n = len(ids)
+    if n == 1:
+        return f"frame {ids[0]}"
+    if ids == list(range(ids[0], ids[0] + n)):
+        return f"frames {ids[0]}–{ids[-1]}"
+    if ids == list(range(ids[0], ids[0] - n, -1)):
+        return f"frames {ids[0]}–{ids[-1]}, backwards"
+    shown = ", ".join(map(str, ids[:8])) + (", …" if n > 8 else "")
+    return f"frames {shown}"
+
+
+def _convention(rng) -> str:
+    """The numeric convention a delivered range belongs to."""
+    if not rng or len(rng) != 2:
+        return ""
+    lo, hi = float(rng[0]), float(rng[1])
+    if lo >= -1e-3 and hi <= 1 + 1e-3:
+        return "the 0–1 convention"
+    if lo >= -1 - 1e-3 and hi <= 1 + 1e-3:
+        return "the −1…1 convention"
+    if lo >= -0.5 and hi <= 255.5:
+        return "the 0–255 convention"
+    return "no usual image convention"
+
+
+def _colour(s: dict) -> str:
+    ch = s.get("channels")
+    if ch == 3:
+        return ("3 channels, all identical: the colour is lost (one grey image copied three times)"
+                if s.get("identical_channels") else "3 channels, each different: colour kept")
+    if ch == 1:
+        return "1 channel: grey"
+    if ch == 2:
+        return "2 channels (as the two colour channels of Lab)"
+    return f"{ch} channels" if ch is not None else "not read"
+
+
+CHANGE_TEXT = {"delivered values": "the delivered images", "rotated probes": "pictures turned (of 5)",
+               "operations": "the operations that ran", "frames": "frames per item", "content": "how the picture is treated",
+               "input": "where the input comes from", "target shape": "size of the ground truth",
+               "input shape": "size of the input", "window": "frames per item, read on the window clip"}
+
+
 def _profile_md(p: dict) -> str:
     out = []
-    rows = []
-    for name, label in (("lq", "input (`lq`)"), ("gt", "ground truth (`gt`)")):
-        s = (p.get("streams") or {}).get(name)
-        if not s:
-            rows.append([label, "not delivered", "", "", "", ""])
-            continue
-        rows.append([label, " × ".join(map(str, s.get("shape", []))), s.get("frames", ""),
-                     _cell(s.get("range")), s.get("channels", ""), s.get("identical_channels", "")])
-    out.append("### Streams: what the model receives\n\n"
-               + _table(["Stream", "One frame (H × W × C)", "Frames per item", "Value range", "Channels",
-                         "Identical channels"], rows))
-
+    streams = p.get("streams") or {}
+    lq, gt = streams.get("lq") or {}, streams.get("gt") or {}
     w = p.get("window") or {}
-    out.append("### Frame window\n\n" + (f"{w.get('note', 'not observed')}.\n" if w else "Not observed.\n"))
-
     i = p.get("input_source") or {}
-    if i:
-        out.append(f"### Input source: read from disk, or made by the loader?\n\n**{i.get('source', '')}**: "
-                   f"{i.get('note', '')}.\n" + (f"\nScore of the stored checkerboard in each draw (1 = it came back): "
-                                                 f"`{i['checkerboard_scores']}`\n" if i.get("checkerboard_scores") is not None else ""))
-
     c = p.get("content") or {}
+    o = p.get("operators") or {}
+
+    # ---- in short
+    rows = []
+    n = w.get("frames") or gt.get("frames") or lq.get("frames")
+    if n:
+        rows.append(["Frames per item", f"**{n}**" + (" (single images)" if n == 1 else "")])
+    if w:
+        if not n or n <= 1:
+            same = "does not apply: the loader delivers single images"
+        elif w.get("distinct_windows") == 1:
+            first = (w.get("windows") or [[]])[0]
+            same = (f"**yes**: all {w.get('draws')} items held the same frames"
+                    + (f" ({_frames_text(first)})" if first else "") + ": the window never moves")
+        else:
+            same = (f"**no**: {w.get('distinct_windows')} different windows in {w.get('draws')} items: "
+                    "the window moves")
+        rows.append(["Same frames every time?", same])
+    if gt or lq:
+        size = "; ".join(f"{lab} {' × '.join(map(str, s['shape'][:2]))}" for lab, s in (("input", lq), ("ground truth", gt))
+                         if s.get("shape"))
+        if lq.get("shape") and gt.get("shape") and lq["shape"][0] and gt["shape"][0] != lq["shape"][0]:
+            size += f" (the ground truth is {gt['shape'][0] / lq['shape'][0]:g} times the input: super-resolution)"
+        rows.append(["Size of one frame", size])
+        vals = "; ".join(f"{lab} from {s['range'][0]:g} to {s['range'][1]:g}" for lab, s in (("input", lq), ("ground truth", gt))
+                         if s.get("range"))
+        conv = _convention((gt or lq).get("range"))
+        rows.append(["Values (from a pure black and a pure white)", vals + (f": {conv}" if conv else "")])
+        rows.append(["Colour", "; ".join(f"{lab}: {_colour(s)}" for lab, s in (("input", lq), ("ground truth", gt)) if s)])
+    if i:
+        src = i.get("source", "")
+        rows.append(["Degraded input", "**read from disk** (stored pairs)" if src.startswith("reads")
+                     else "**made from the ground truth** while training" if src.startswith("manufactures")
+                     else src])
     if c:
-        txt = f"### Content scale: crop, rescale, reshape or turn?\n\n**{c.get('behaviour') or 'not measurable'}**: {c.get('note', '')}.\n"
+        beh = c.get("behaviour")
+        what = {"crop": "**cut out** (crop): the picture keeps its scale",
+                "rescale": "**resized**, keeping its proportions",
+                "reshape": "**stretched** (reshape): resized differently across and down"}.get(beh, beh or "not measurable")
+        rows.append(["The picture", what])
+        turned = [r for r in (c.get("evidence") or {}).get("readings") or [] if r.get("rotation_deg")]
+        total = len((c.get("evidence") or {}).get("readings") or [])
+        if total:
+            rows.append(["Turned", f"{len(turned)} of {total} pictures arrived turned" if turned else "no picture arrived turned"])
+    if o:
+        if o.get("observed"):
+            rows.append(["Operations", f"{len(o.get('operations') or {})} functions recorded; their order: "
+                                       f"**{o.get('order') or ('random' if (o.get('distinct_orders') or 0) > 1 else 'fixed')}**"])
+        else:
+            rows.append(["Operations", o.get("note", "not observed")])
+    sw = [s for s in p.get("switched_settings") or [] if "setting" in s]
+    if sw:
+        changes = sum(s.get("effect") == "changes the delivery" for s in sw)
+        rows.append(["True/false settings switched", f"{len(sw)}; {changes} change what is delivered"])
+    if rows:
+        out.append("### In short\n\n" + _table(["", "What DDC found"], rows))
+
+    # ---- details
+    srows = []
+    for name, label in (("lq", "input (`lq`)"), ("gt", "ground truth (`gt`)")):
+        s = streams.get(name)
+        if not s:
+            srows.append([label, "not delivered", "", "", ""])
+            continue
+        srows.append([label, " × ".join(map(str, s.get("shape", []))), s.get("frames", ""),
+                      f"{s['range'][0]:g} to {s['range'][1]:g}" if s.get("range") else "", _colour(s)])
+    out.append("### What the model receives\n\nDDC stored a 512 × 512 picture with pure black and pure white pixels and "
+               "a different pattern in each colour channel, asked the loader for one item, and read it.\n\n"
+               + _table(["", "One frame (height × width × channels)", "Frames per item", "Values", "Colour"], srows))
+
+    if w:
+        txt = ("### Which frames each item holds\n\nDDC stored a clip of 128 frames in which every pixel of frame "
+               "*i* has the value *i*, asked the loader for items and read the number of every frame it delivered.\n\n"
+               f"{w.get('note', '')}.\n")
+        if w.get("windows"):
+            txt += "\n" + _table(["Item", "Frames delivered"], [[k + 1, _frames_text(ids)] for k, ids in enumerate(w["windows"])])
+        elif n and n > 1:
+            txt += ("\nThis record does not keep the frame numbers item by item (records written before "
+                    "version 1.17.1 do not); the `.trace.md` of a run lists them.\n")
+        out.append(txt)
+
+    if i:
+        scores = i.get("checkerboard_scores")
+        txt = ("### Where the degraded input comes from\n\nDDC stored a checkerboard as the degraded input and a flat "
+               "grey as the ground truth, and asked for items: if the checkerboard comes back, the input is read from "
+               f"disk; if not, the loader made it from the ground truth.\n\n**{i.get('source', '')}**: {i.get('note', '')}.\n")
+        if scores is not None:
+            txt += "\n" + _table(["Item", "Checkerboard came back? (1 = yes, 0 = no)"],
+                                 [[k + 1, v] for k, v in enumerate(scores)])
+        out.append(txt)
+
+    if c:
+        txt = ("### Is the picture cut, resized or stretched?\n\nDDC drew bars of known width in pictures of five "
+               "proportions and measured their width in what came back: unchanged both ways is a crop, changed "
+               "equally a resize, changed unequally a stretch.\n\n"
+               f"**{c.get('behaviour') or 'not measurable'}**: {c.get('note', '')}.\n")
         readings = (c.get("evidence") or {}).get("readings") or []
         sizes = c.get("sizes") or []
         if readings or sizes:
-            rows = []
+            crow = []
             for k in range(max(len(readings), len(sizes))):
-                r = readings[k] if k < len(readings) else {}
-                s = sizes[k] if k < len(sizes) else {}
-                rows.append([_cell(s.get("stored")), _cell(s.get("delivered")), r.get("scale_x", ""),
-                             r.get("scale_y", ""), r.get("anisotropy", ""), r.get("rotation_deg", "")])
-            txt += ("\nOne row per fixture of known proportions. Scale = period of the pattern measured in the "
-                    "delivery ÷ period drawn: 1 and 1 is a crop, equal values a rescale, different values a reshape.\n\n"
-                    + _table(["Stored (H, W)", "Delivered (H, W)", "Scale across", "Scale down",
-                              "Difference between axes", "Turned (°)"], rows))
+                rd = readings[k] if k < len(readings) else {}
+                sz = sizes[k] if k < len(sizes) else {}
+                crow.append([_cell(sz.get("stored")), _cell(sz.get("delivered")), rd.get("scale_x", ""),
+                             rd.get("scale_y", ""), f"{rd['rotation_deg']:g}°" if rd.get("rotation_deg") else "no"])
+            txt += "\n" + _table(["Stored (height, width)", "Delivered (height, width)", "Bar width across (1 = unchanged)",
+                                  "Bar width down (1 = unchanged)", "Turned"], crow)
         if c.get("per_item"):
             txt += f"\nItem by item: {c['per_item'].get('note', '')}.\n"
         out.append(txt)
 
-    o = p.get("operators") or {}
     if o:
-        txt = "### Operations\n\n" + (o.get("note", "") + (f" (recorded: {o['recorded']})" if o.get("recorded") else "") + ".\n")
+        txt = ("### Operations\n\nDDC asked for 12 items and noted, in each one, which functions ran and in what order"
+               + (f" ({o['recorded']})" if o.get("recorded") else "") + f". {o.get('note', '')}.\n")
         if o.get("order"):
             txt += f"\nOrder: **{o['order']}**.\n"
         if o.get("example"):
             txt += f"\nOrder seen: `{' → '.join(o['example'])}`\n"
         if o.get("changing"):
-            txt += f"\nFunctions whose calls changed order between draws: `{_cell(o['changing'], 600)}`\n"
+            txt += f"\nFunctions whose calls changed order between items: `{_cell(o['changing'], 600)}`\n"
         ops = o.get("operations") or {}
         if ops:
-            rows = [[f"`{k}`", v.get("per_frame"), v.get("draws")] for k, v in sorted(ops.items(), key=lambda kv: kv[0].lower())]
-            txt += (f"\n<details><summary>{len(ops)} operations: how many times each ran per delivered frame</summary>\n\n"
-                    + _table(["Function", "Calls per delivered frame", f"Draws in which it ran (of {o.get('draws', '?')})"], rows)
+            orow = [[f"`{k}`", v.get("per_frame"), v.get("draws")] for k, v in sorted(ops.items(), key=lambda kv: kv[0].lower())]
+            txt += (f"\n<details><summary>The {len(ops)} functions: how many times each ran per delivered frame</summary>\n\n"
+                    + _table(["Function", "Times per delivered frame", f"Items in which it ran (of {o.get('draws', '?')})"], orow)
                     + "\n</details>\n")
         out.append(txt)
 
-    sw = [s for s in p.get("switched_settings") or [] if "setting" in s]
     if sw:
+        notes = [s for s in p.get("switched_settings") or [] if "setting" not in s]
+        repeats = next((n_.get("delivery repeats under the fixed seed") for n_ in notes
+                        if "delivery repeats under the fixed seed" in n_), None)
+        txt = ("### True/false settings switched (wizard)\n\nThe wizard switched, one at a time, each true/false "
+               "setting of the loader's part of the configuration, and looked at whether what is delivered "
+               "changes.")
+        if repeats is True:
+            txt += (" Before switching anything it checked that the loader delivers exactly the same thing twice "
+                    "with the same seed, so a change below is caused by the switch.")
+        elif repeats is False:
+            txt += (" The loader does not deliver the same thing twice with the same seed, so a change below may "
+                    "not be caused by the switch.")
         rows = []
         for s in sw:
             ch = s.get("changes") or {}
-            what = "; ".join(f"{k}: {_cell(v.get('before'), 30)} → {_cell(v.get('after'), 30)}"
-                             for k, v in ch.items() if k != "operations" and isinstance(v, dict))
-            rows.append([f"`{s['setting']}`", f"{s.get('from')} → {s.get('to')}", s.get("effect", s.get("error", "")), _cell(what, 200)])
-        notes = [s for s in p.get("switched_settings") or [] if "setting" not in s]
-        out.append("### True/false settings switched (wizard)\n\n"
-                   + ("".join(f"{_cell(n, 300)}\n\n" for n in notes))
-                   + _table(["Setting", "Switched", "Effect", "What changed"], rows))
+            parts = []
+            for k, v in ch.items():
+                if not isinstance(v, dict):
+                    continue
+                label = CHANGE_TEXT.get(k, k)
+                if k in ("delivered values", "operations"):
+                    parts.append(f"{label} change")
+                else:
+                    after = v.get("after")
+                    parts.append(f"{label}: {_cell(v.get('before'), 30)} → "
+                                 f"{_cell(after, 30) if after is not None else 'nothing delivered'}")
+            setting = s["setting"]
+            rows.append([f"`{setting}`", f"{s.get('from')} → {s.get('to')}" if s.get("effect") != "not switched" else "—",
+                         s.get("effect", s.get("error", "")), _cell("; ".join(parts), 200)])
+        out.append(txt + "\n\n" + _table(["Setting", "Switched", "Effect", "What changed"], rows))
     if p.get("variations"):
         out.append("### Variations requested by the contract\n\n```json\n" + json.dumps(p["variations"], indent=2, default=str) + "\n```\n")
     if p.get("probe"):

@@ -356,6 +356,8 @@ def observe_window(adapter, workdir: Path,
         distinct_value = distinct
     return {"frames": n, "draws": len(legible),
             "distinct_windows": distinct_value,
+            # the number of every delivered frame, item by item
+            "windows": [list(w) for w in windows],
             "digest": digest.hexdigest()[:16],
             "note": f"{n} frame(s) per item; {detalle}"}
 
