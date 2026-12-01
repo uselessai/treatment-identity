@@ -45,11 +45,14 @@ identifiers:
     value: "10.5281/zenodo.21633585"
     description: "Concept DOI: resolves to the latest version"
   - type: doi
+    value: "10.5281/zenodo.24723125"
+    description: "Version-specific Zenodo archive for v1.17.0"
+  - type: doi
     value: "10.5281/zenodo.24702372"
-    description: "Version-specific Zenodo archive for v1.16.0"
+    description: "Version-specific Zenodo archive for v1.16.0 (previous release)"
   - type: doi
     value: "10.5281/zenodo.24699711"
-    description: "Version-specific Zenodo archive for v1.15.0 (previous release)"
+    description: "Version-specific Zenodo archive for v1.15.0"
   - type: doi
     value: "10.5281/zenodo.24121848"
     description: "Version-specific Zenodo archive for v1.14.1 (previous release)"
