@@ -1,0 +1,560 @@
+Disable distributed.
+Path already exists. Rename it to /path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4_archived_20261202_145201
+Path already exists. Rename it to /path/to/Real-ESRGAN/tb_logger/train_RealESRNetx4plus_1000k_B12G4_archived_20261202_145201
+{
+  "loader": "RealESRGANDataset",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        3,
+        400,
+        400
+      ],
+      "shape": [
+        400,
+        400,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        3,
+        400,
+        400
+      ],
+      "shape": [
+        400,
+        400,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": true,
+    "recorded": "every call of the project's code",
+    "draws": 12,
+    "frames": 12,
+    "operations": {
+      "basicsr.data.degradations.circular_lowpass_kernel": {
+        "per_frame": 1.167,
+        "draws": 11
+      },
+      "basicsr.data.degradations.random_mixed_kernels": {
+        "per_frame": 1.75,
+        "draws": 12
+      },
+      "basicsr.data.transforms.augment": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "basicsr.imfrombytes": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "basicsr.img2tensor": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "basicsr.utils.file_client.get": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.pad": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.uniform": {
+        "per_frame": 4.167,
+        "draws": 12
+      },
+      "random.choice": {
+        "per_frame": 2.917,
+        "draws": 12
+      },
+      "realesrgan/data/realesrgan_dataset.py:RealESRGANDataset.__getitem__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "realesrgan/data/realesrgan_dataset.py:RealESRGANDataset.__len__": {
+        "per_frame": 1.0,
+        "draws": 12
+      }
+    },
+    "order": "fixed",
+    "callers": 1,
+    "changing": {},
+    "note": "each of 1 functions made its calls in the same order in every draw"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          400,
+          400
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          400,
+          400
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          400,
+          400
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          400,
+          400
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          400,
+          400
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0069,
+          "scale_y": 1.0,
+          "delivered_aspect": 1.7914,
+          "anisotropy": 0.0068
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0069,
+          "scale_y": 1.0,
+          "delivered_aspect": 1.3425,
+          "anisotropy": 0.0068
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0069,
+          "scale_y": 1.0,
+          "delivered_aspect": 1.0069,
+          "anisotropy": 0.0068
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0072,
+          "scale_y": 1.0,
+          "delivered_aspect": 0.7554,
+          "anisotropy": 0.0071
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0069,
+          "scale_y": 1.0,
+          "delivered_aspect": 0.5659,
+          "anisotropy": 0.0068
+        }
+      ],
+      "max_anisotropy": 0.0071,
+      "at_source_aspect": 0.75,
+      "mean_scale": 1.007,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": 1,
+    "draws": 8,
+    "distinct_windows": null,
+    "windows": [
+      [
+        0
+      ],
+      [
+        1
+      ],
+      [
+        2
+      ],
+      [
+        3
+      ],
+      [
+        4
+      ],
+      [
+        5
+      ],
+      [
+        6
+      ],
+      [
+        7
+      ]
+    ],
+    "digest": "7bd1057e83bebf3a",
+    "note": "1 frame(s) per item; single image: there is no window to move"
+  },
+  "input_source": {
+    "source": "manufactures its input",
+    "draws": 8,
+    "read_votes": 0,
+    "checkerboard_scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "the stored checkerboard was delivered in none of 8 draws"
+  },
+  "repeat": {
+    "same": true,
+    "draws": 8,
+    "fingerprints": [
+      "7bd1057e83bebf3a",
+      "7bd1057e83bebf3a"
+    ],
+    "note": "the same 8 items asked for twice, with the same seed, came back identical"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    },
+    {
+      "setting": "options/train_realesrnet_x4plus.yml: datasets.train.use_hflip",
+      "from": true,
+      "to": false,
+      "effect": "changes the delivery",
+      "changes": {
+        "operations": {
+          "before": {
+            "basicsr.data.degradations.circular_lowpass_kernel": {
+              "per_frame": 1.167,
+              "draws": 11
+            },
+            "basicsr.data.degradations.random_mixed_kernels": {
+              "per_frame": 1.75,
+              "draws": 12
+            },
+            "basicsr.data.transforms.augment": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "basicsr.imfrombytes": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "basicsr.img2tensor": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "basicsr.utils.file_client.get": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "numpy.pad": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "numpy.random.mtrand.RandomState.uniform": {
+              "per_frame": 4.167,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 2.917,
+              "draws": 12
+            },
+            "realesrgan/data/realesrgan_dataset.py:RealESRGANDataset.__getitem__": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "realesrgan/data/realesrgan_dataset.py:RealESRGANDataset.__len__": {
+              "per_frame": 1.0,
+              "draws": 12
+            }
+          },
+          "after": {
+            "basicsr.data.degradations.circular_lowpass_kernel": {
+              "per_frame": 1.25,
+              "draws": 11
+            },
+            "basicsr.data.degradations.random_mixed_kernels": {
+              "per_frame": 1.667,
+              "draws": 11
+            },
+            "basicsr.data.transforms.augment": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "basicsr.imfrombytes": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "basicsr.img2tensor": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "basicsr.utils.file_client.get": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "numpy.pad": {
+              "per_frame": 2.0,
+              "draws": 12
+            },
+            "numpy.random.mtrand.RandomState.uniform": {
+              "per_frame": 4.25,
+              "draws": 12
+            },
+            "random.choice": {
+              "per_frame": 2.917,
+              "draws": 12
+            },
+            "realesrgan/data/realesrgan_dataset.py:RealESRGANDataset.__getitem__": {
+              "per_frame": 1.0,
+              "draws": 12
+            },
+            "realesrgan/data/realesrgan_dataset.py:RealESRGANDataset.__len__": {
+              "per_frame": 1.0,
+              "draws": 12
+            }
+          }
+        },
+        "delivered values": {
+          "before": "7bd1057e83bebf3a",
+          "after": "ee8c6579f476ba14"
+        }
+      },
+      "error": null
+    },
+    {
+      "setting": "options/train_realesrnet_x4plus.yml: datasets.train.use_shuffle",
+      "effect": "not switched",
+      "note": "the order in which the DataLoader draws items; DDC asks the dataset for items by index and does not see it"
+    }
+  ]
+}
+
+--- stderr ---
+/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/site-packages/torchvision/transforms/functional_tensor.py:5: UserWarning: The torchvision.transforms.functional_tensor module is deprecated in 0.15 and will be **removed in 0.17**. Please don't rely on it. You probably just need to use APIs in torchvision.transforms.functional or in torchvision.transforms.v2.functional.
+  warnings.warn(
+2026-12-02 14:52:01,883 INFO: 
+                ____                _       _____  ____
+               / __ ) ____ _ _____ (_)_____/ ___/ / __ \
+              / __  |/ __ `// ___// // ___/\__ \ / /_/ /
+             / /_/ // /_/ /(__  )/ // /__ ___/ // _, _/
+            /_____/ \__,_//____//_/ \___//____//_/ |_|
+     ______                   __   __                 __      __
+    / ____/____   ____   ____/ /  / /   __  __ _____ / /__   / /
+   / / __ / __ \ / __ \ / __  /  / /   / / / // ___// //_/  / /
+  / /_/ // /_/ // /_/ // /_/ /  / /___/ /_/ // /__ / /<    /_/
+  \____/ \____/ \____/ \____/  /_____/\____/ \___//_/|_|  (_)
+    
+Version Information: 
+	BasicSR: 1.4.2
+	PyTorch: 2.1.2
+	TorchVision: 0.16.2
+2026-12-02 14:52:01,883 INFO: 
+  name: train_RealESRNetx4plus_1000k_B12G4
+  model_type: RealESRNetModel
+  scale: 4
+  num_gpu: 0
+  manual_seed: 0
+  gt_usm: True
+  resize_prob: [0.2, 0.7, 0.1]
+  resize_range: [0.15, 1.5]
+  gaussian_noise_prob: 0.5
+  noise_range: [1, 30]
+  poisson_scale_range: [0.05, 3]
+  gray_noise_prob: 0.4
+  jpeg_range: [30, 95]
+  second_blur_prob: 0.8
+  resize_prob2: [0.3, 0.4, 0.3]
+  resize_range2: [0.3, 1.2]
+  gaussian_noise_prob2: 0.5
+  noise_range2: [1, 25]
+  poisson_scale_range2: [0.05, 2.5]
+  gray_noise_prob2: 0.4
+  jpeg_range2: [30, 95]
+  gt_size: 256
+  queue_size: 180
+  datasets:[
+    train:[
+      name: DF2K+OST
+      type: RealESRGANDataset
+      dataroot_gt: datasets/DF2K
+      meta_info: datasets/DF2K/meta_info/meta_info_DF2Kmultiscale+OST_sub.txt
+      io_backend:[
+        type: disk
+      ]
+      blur_kernel_size: 21
+      kernel_list: ['iso', 'aniso', 'generalized_iso', 'generalized_aniso', 'plateau_iso', 'plateau_aniso']
+      kernel_prob: [0.45, 0.25, 0.12, 0.03, 0.12, 0.03]
+      sinc_prob: 0.1
+      blur_sigma: [0.2, 3]
+      betag_range: [0.5, 4]
+      betap_range: [1, 2]
+      blur_kernel_size2: 21
+      kernel_list2: ['iso', 'aniso', 'generalized_iso', 'generalized_aniso', 'plateau_iso', 'plateau_aniso']
+      kernel_prob2: [0.45, 0.25, 0.12, 0.03, 0.12, 0.03]
+      sinc_prob2: 0.1
+      blur_sigma2: [0.2, 1.5]
+      betag_range2: [0.5, 4]
+      betap_range2: [1, 2]
+      final_sinc_prob: 0.8
+      gt_size: 256
+      use_hflip: True
+      use_rot: False
+      use_shuffle: True
+      num_worker_per_gpu: 5
+      batch_size_per_gpu: 12
+      dataset_enlarge_ratio: 1
+      prefetch_mode: None
+      phase: train
+      scale: 4
+    ]
+  ]
+  network_g:[
+    type: RRDBNet
+    num_in_ch: 3
+    num_out_ch: 3
+    num_feat: 64
+    num_block: 23
+    num_grow_ch: 32
+  ]
+  path:[
+    pretrain_network_g: experiments/pretrained_models/ESRGAN_SRx4_DF2KOST_official-ff704c30.pth
+    param_key_g: params_ema
+    strict_load_g: True
+    resume_state: None
+    experiments_root: /path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4
+    models: /path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4/models
+    training_states: /path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4/training_states
+    log: /path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4
+    visualization: /path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4/visualization
+  ]
+  train:[
+    ema_decay: 0.999
+    optim_g:[
+      type: Adam
+      lr: 0.0002
+      weight_decay: 0
+      betas: [0.9, 0.99]
+    ]
+    scheduler:[
+      type: MultiStepLR
+      milestones: [1000000]
+      gamma: 0.5
+    ]
+    total_iter: 1000000
+    warmup_iter: -1
+    pixel_opt:[
+      type: L1Loss
+      loss_weight: 1.0
+      reduction: mean
+    ]
+  ]
+  logger:[
+    print_freq: 100
+    save_checkpoint_freq: 5000.0
+    use_tb_logger: True
+    wandb:[
+      project: None
+      resume_id: None
+    ]
+  ]
+  dist_params:[
+    backend: nccl
+    port: 29500
+  ]
+  dist: False
+  rank: 0
+  world_size: 1
+  auto_resume: False
+  is_train: True
+  root_path: /path/to/Real-ESRGAN
+
+2026-12-02 14:52:01,909 INFO: Dataset [RealESRGANDataset] - DF2K+OST is built.
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/loaders/realesrgan/results/rerun_1.17.1/wizard/answers.created.txt):
+  /path/to/Real-ESRGAN/.ddc_wizard_meta_info_DF2Kmultiscale+OST_sub (stand-in files added)
+  /path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4_archived_20261202_145201
+  /path/to/Real-ESRGAN/tb_logger/train_RealESRNetx4plus_1000k_B12G4_archived_20261202_145201
+options/train_realesrnet_x4plus.yml: scale changed to 2: the delivery does not follow (observed 1.0)
+options/train_realesrnet_x4plus.yml: gt_size changed to 128: the delivery does not follow (observed [{'stored': 'stream fixture', 'delivered': [400, 400]}, {'stored': [480, 854], 'delivered': [400, 400]}, {'stored': [480, 640], 'delivered': [400, 400]}, {'stored': [480, 480], 'delivered': [400, 400]}, {'stored': [640, 480], 'delivered': [400, 400]}, {'stored': [854, 480], 'delivered': [400, 400]}])
+options/train_realesrnet_x4plus.yml: datasets.train.use_rot changed to True: the delivery follows
+3 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/Real-ESRGAN/.ddc_wizard_meta_info_DF2Kmultiscale+OST_sub, /path/to/Real-ESRGAN/datasets/DF2K/meta_info/meta_info_DF2Kmultiscale+OST_sub.txt)
+options/train_realesrnet_x4plus.yml: datasets.train.use_hflip switched to False: changes the delivery
+FAIL  scale: declared 4 (options/train_realesrnet_x4plus.yml: scale); target [400, 400], input [400, 400]
+FAIL  patch: declared 256 (options/train_realesrnet_x4plus.yml: gt_size); stored stream fixture delivered [400, 400]; stored [480, 854] delivered [400, 400]; stored [480, 640] delivered [400, 400]; stored [480, 480] delivered [400, 400]; stored [640, 480] delivered [400, 400]; stored [854, 480] delivered [400, 400]
+PASS  rotation: declared 'none' (options/train_realesrnet_x4plus.yml: datasets.train.use_rot); 0 of 5 probes rotated
+FAIL  options/train_realesrnet_x4plus.yml: scale changed to 2: the delivery does not follow (observed 1.0)
+FAIL  options/train_realesrnet_x4plus.yml: gt_size changed to 128: the delivery does not follow (observed [{'stored': 'stream fixture', 'delivered': [400, 400]}, {'stored': [480, 854], 'delivered': [400, 400]}, {'stored': [480, 640], 'delivered': [400, 400]}, {'stored': [480, 480], 'delivered': [400, 400]}, {'stored': [640, 480], 'delivered': [400, 400]}, {'stored': [854, 480], 'delivered': [400, 400]}])
+PASS  options/train_realesrnet_x4plus.yml: datasets.train.use_rot changed to True: the delivery follows

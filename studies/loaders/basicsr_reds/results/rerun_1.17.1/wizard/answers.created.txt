@@ -1,0 +1,6 @@
+/path/to/zBasicSR/datasets/REDS/train_sharp (stand-in files added)
+/path/to/zBasicSR/datasets/REDS/train_sharp_bicubic/X4 (stand-in files added)
+/path/to/zBasicSR/datasets/REDS4/GT (stand-in files added)
+/path/to/zBasicSR/datasets/REDS4/sharp_bicubic (stand-in files added)
+/path/to/zBasicSR/experiments/BasicVSR_REDS_archived_20261202_135358
+/path/to/zBasicSR/tb_logger/BasicVSR_REDS_archived_20261202_135358

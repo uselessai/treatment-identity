@@ -1,0 +1,8 @@
+/path/to/HAT/datasets/DF2K/DF2K_HR_sub (stand-in files added)
+/path/to/HAT/datasets/DF2K/DF2K_bicx2_sub (stand-in files added)
+/path/to/HAT/datasets/Set14/GTmod2 (stand-in files added)
+/path/to/HAT/datasets/Set14/LRbicx2 (stand-in files added)
+/path/to/HAT/datasets/Set5/GTmod2 (stand-in files added)
+/path/to/HAT/datasets/Set5/LRbicx2 (stand-in files added)
+/path/to/HAT/experiments/train_HAT_SRx2_from_scratch_archived_20261202_144436
+/path/to/HAT/tb_logger/train_HAT_SRx2_from_scratch_archived_20261202_144436

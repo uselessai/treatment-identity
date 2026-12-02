@@ -1,0 +1,12 @@
+{
+  "data_roots": {
+    "/path/to/zKAIR/trainsets/trainH": "gt"
+  },
+  "layout:/path/to/zKAIR/trainsets/trainH": {
+    "images": 16,
+    "ext": ".png"
+  },
+  "min_frame_size": 320,
+  "target_key": "H",
+  "input_key": "L"
+}

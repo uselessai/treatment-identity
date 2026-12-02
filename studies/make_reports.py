@@ -163,18 +163,23 @@ def loader_page(key: str, data: Path, csvs: dict, runs: dict) -> Path:
     for rerun in sorted(res.glob("rerun_*")):
         version = rerun.name.split("_", 1)[1]
         rrows = []
-        for stem, what in (("profile", "what the loader delivers (profile)"),
-                           ("certificate", "the verdicts against the contract of the study")):
-            if (rerun / f"{stem}.json").exists():
-                rrows.append([what, f"[{stem}.md]({rel(rerun / (stem + '.md'), d)})",
-                              f"[{stem}.trace.md]({rel(rerun / (stem + '.trace.md'), d)})"
-                              if (rerun / f"{stem}.trace.md").exists() else "—",
-                              f"[{stem}.json]({rel(rerun / (stem + '.json'), d)})"])
+        for folder, way in ((rerun, "adapter"), (rerun / "wizard", "wizard")):
+            for stem, what in (("profile", "what the loader delivers (profile)"),
+                               ("certificate", "the verdicts" + (" against the contract of the study" if way == "adapter"
+                                                                 else ": configuration, contract, values changed"))):
+                if (folder / f"{stem}.json").exists():
+                    rrows.append([f"{way}: {what}", f"[{stem}.md]({rel(folder / (stem + '.md'), d)})",
+                                  f"[{stem}.trace.md]({rel(folder / (stem + '.trace.md'), d)})"
+                                  if (folder / f"{stem}.trace.md").exists() else "—",
+                                  f"[{stem}.json]({rel(folder / (stem + '.json'), d)})"])
+            if way == "wizard" and (folder / "console.txt").exists() and not (folder / "profile.json").exists():
+                rrows.append(["wizard: the run stopped", "—", "—", f"[console.txt]({rel(folder / 'console.txt', d)})"])
         if rrows:
-            md.append(f"\n**Run again with DDC {version}, step by step.** The commands of section 2 (adapter) were run "
-                      f"again with DDC {version}, which writes what it did, step by step, next to every report "
-                      f"(`.trace.md`; thumbnails left out). The results of the study above were written by release "
-                      f"1.14.0, before step-by-step records existed.\n")
+            md.append(f"\n**Run again with DDC {version}, step by step.** The commands of section 2 were run again "
+                      f"with DDC {version}, which writes what it did, step by step, next to every report "
+                      f"(`.trace.md`; thumbnails left out); the wizard ran in a copy of the project, with the answers "
+                      f"of the study (`studies/wizard/rerun_in_copies.py`; the copy's paths are written `/path/to/`). The results of the study above were written by release 1.14.0, before "
+                      f"step-by-step records existed.\n")
             md.append(_table(["", "Report", "Step by step", "Record"], rrows))
     adapter_profile = (res / "profile.adapter.json").exists()
     prof = read_json(res / "profile.adapter.json") or read_json(res / "profile.wizard.json")

@@ -1,0 +1,7 @@
+{
+  "data_roots": "detected",
+  "layout:/path/to/zDiffuEraser/repo/data/train": "detected",
+  "min_frame_size": 512,
+  "target_key": "pixel_values",
+  "input_key": "conditioning_pixel_values"
+}

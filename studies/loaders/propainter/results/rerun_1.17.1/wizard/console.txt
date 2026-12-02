@@ -1,0 +1,864 @@
+xTransformTo.get_matrix": {
+        "per_frame": 0.562,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BboxTransformTo.set_children": {
+        "per_frame": 1.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BboxTransformTo.transform": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BboxTransformTo.transform_affine": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedAffine2D.__eq__": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedAffine2D.__init__": {
+        "per_frame": 2.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedAffine2D.get_affine": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedAffine2D.get_matrix": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedAffine2D.set_children": {
+        "per_frame": 0.562,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedAffine2D.transform": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedAffine2D.transform_affine": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedGenericTransform.__add__": {
+        "per_frame": 0.75,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedGenericTransform.__init__": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedGenericTransform._invalidate_internal": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:BlendedGenericTransform.set_children": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.<lambda>": {
+        "per_frame": 0.375,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.__add__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.__eq__": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.__init__": {
+        "per_frame": 6.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.__sub__": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform._invalidate_internal": {
+        "per_frame": 3.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform._iter_break_from_left_to_right": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.contains_branch_seperately": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.get_affine": {
+        "per_frame": 0.562,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.set_children": {
+        "per_frame": 3.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.transform": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.transform_affine": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.transform_non_affine": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:CompositeGenericTransform.transform_path_non_affine": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:IdentityTransform.__add__": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:IdentityTransform.__eq__": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:IdentityTransform.__init__": {
+        "per_frame": 6.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:IdentityTransform.get_matrix": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:IdentityTransform.is_separable": {
+        "per_frame": 0.625,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:IdentityTransform.transform": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:ScaledTranslation.__init__": {
+        "per_frame": 2.438,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:ScaledTranslation.get_affine": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:ScaledTranslation.get_matrix": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:ScaledTranslation.set_children": {
+        "per_frame": 0.812,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper.<lambda>": {
+        "per_frame": 0.75,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper.__add__": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper.__eq__": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper.__init__": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper._invalidate_internal": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper._iter_break_from_left_to_right": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper.invalidate": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper.set": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformWrapper.set_children": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.__array__": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.__init__": {
+        "per_frame": 2.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox._invalidate_internal": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.bounds": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.get_points": {
+        "per_frame": 0.562,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.max": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.set_children": {
+        "per_frame": 1.125,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.size": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:TransformedBbox.ymax": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:blended_transform_factory": {
+        "per_frame": 0.688,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:composite_transform_factory": {
+        "per_frame": 3.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:from_bounds": {
+        "per_frame": 0.312,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:from_extents": {
+        "per_frame": 1.375,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:nonsingular": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:null": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "matplotlib/transforms.py:unit": {
+        "per_frame": 1.062,
+        "draws": 12
+      },
+      "matplotlib/units.py:Registry.get_converter": {
+        "per_frame": 0.5,
+        "draws": 12
+      },
+      "matplotlib/units.py:_is_natively_supported": {
+        "per_frame": 0.875,
+        "draws": 12
+      },
+      "matplotlib/widgets.py:LockDraw.__init__": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "namedtuple__XYPair.<lambda>": {
+        "per_frame": 3.375,
+        "draws": 12
+      },
+      "numpy.any": {
+        "per_frame": 0.438,
+        "draws": 12
+      },
+      "numpy.append": {
+        "per_frame": 0.875,
+        "draws": 12
+      },
+      "numpy.arange": {
+        "per_frame": 1.812,
+        "draws": 12
+      },
+      "numpy.array": {
+        "per_frame": 1.312,
+        "draws": 12
+      },
+      "numpy.asanyarray": {
+        "per_frame": 0.312,
+        "draws": 12
+      },
+      "numpy.asarray": {
+        "per_frame": 8.188,
+        "draws": 12
+      },
+      "numpy.broadcast_arrays": {
+        "per_frame": 0.375,
+        "draws": 12
+      },
+      "numpy.clip": {
+        "per_frame": 13.052,
+        "draws": 7
+      },
+      "numpy.column_stack": {
+        "per_frame": 0.5,
+        "draws": 12
+      },
+      "numpy.core.getlimits.tiny": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "numpy.core.multiarray.concatenate": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.core.multiarray.dot": {
+        "per_frame": 0.562,
+        "draws": 12
+      },
+      "numpy.core.multiarray.unravel_index": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.core.multiarray.where": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.cumsum": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "numpy.diff": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "numpy.expand_dims": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.frombuffer": {
+        "per_frame": 1.062,
+        "draws": 12
+      },
+      "numpy.full": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.full_like": {
+        "per_frame": 0.875,
+        "draws": 12
+      },
+      "numpy.isreal": {
+        "per_frame": 0.438,
+        "draws": 12
+      },
+      "numpy.iterable": {
+        "per_frame": 8.875,
+        "draws": 12
+      },
+      "numpy.lib.function_base.__call__": {
+        "per_frame": 0.875,
+        "draws": 12
+      },
+      "numpy.linspace": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.ma.core.filled": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "numpy.max": {
+        "per_frame": 0.5,
+        "draws": 12
+      },
+      "numpy.min": {
+        "per_frame": 0.438,
+        "draws": 12
+      },
+      "numpy.ndarray.all": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "numpy.ndarray.any": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.ndarray.astype": {
+        "per_frame": 7.026,
+        "draws": 12
+      },
+      "numpy.ndarray.copy": {
+        "per_frame": 8.188,
+        "draws": 12
+      },
+      "numpy.ndarray.max": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "numpy.ndarray.min": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "numpy.ndarray.ravel": {
+        "per_frame": 0.75,
+        "draws": 12
+      },
+      "numpy.ndarray.reshape": {
+        "per_frame": 0.625,
+        "draws": 12
+      },
+      "numpy.ndarray.take": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.ndarray.tobytes": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.ndarray.tolist": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.normal": {
+        "per_frame": 13.406,
+        "draws": 7
+      },
+      "numpy.random.mtrand.RandomState.random": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.uniform": {
+        "per_frame": 0.479,
+        "draws": 12
+      },
+      "numpy.real": {
+        "per_frame": 0.438,
+        "draws": 12
+      },
+      "numpy.reshape": {
+        "per_frame": 1.375,
+        "draws": 12
+      },
+      "numpy.roots": {
+        "per_frame": 0.875,
+        "draws": 12
+      },
+      "numpy.stack": {
+        "per_frame": 0.188,
+        "draws": 12
+      },
+      "numpy.ufunc.outer": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.vstack": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "numpy.zeros": {
+        "per_frame": 6.589,
+        "draws": 12
+      },
+      "posixpath.join": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "random.Random.random": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "random.randint": {
+        "per_frame": 0.438,
+        "draws": 12
+      },
+      "random.sample": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "random.uniform": {
+        "per_frame": 0.062,
+        "draws": 12
+      },
+      "re.Pattern.match": {
+        "per_frame": 7.938,
+        "draws": 12
+      },
+      "re.match": {
+        "per_frame": 0.75,
+        "draws": 12
+      },
+      "torch.Tensor.contiguous": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "torch.Tensor.div": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "torch.Tensor.float": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "torch.Tensor.permute": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "torch.from_numpy": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "torchvision.transforms.transforms.__call__": {
+        "per_frame": 0.125,
+        "draws": 12
+      },
+      "typing.cast": {
+        "per_frame": 0.25,
+        "draws": 12
+      },
+      "utils/file_client.py:FileClient.get": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "utils/file_client.py:HardDiskBackend.get": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "utils/img_util.py:imfrombytes": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "weakref.get": {
+        "per_frame": 3.625,
+        "draws": 12
+      }
+    },
+    "order": "random",
+    "callers": 309,
+    "changing": {
+      "matplotlib/transforms.py:CompositeGenericTransform.get_affine": {
+        "pairs": 2,
+        "example": [
+          "matplotlib/transforms.py:Affine2D.get_matrix",
+          "matplotlib/transforms.py:BboxTransformTo.get_affine"
+        ],
+        "calls": [
+          "matplotlib/transforms.py:CompositeGenericTransform.<lambda>",
+          "matplotlib/transforms.py:CompositeGenericTransform.get_affine",
+          "matplotlib/transforms.py:Affine2D.get_matrix",
+          "matplotlib/transforms.py:BlendedAffine2D.get_affine",
+          "matplotlib/transforms.py:BlendedAffine2D.get_matrix",
+          "numpy.core.multiarray.dot",
+          "matplotlib/transforms.py:Affine2D.__init__"
+        ]
+      }
+    },
+    "note": "the calls made by 1 of 309 functions ran in different orders: matplotlib/transforms.py:CompositeGenericTransform.get_affine"
+  },
+  "content": {
+    "behaviour": "reshape",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          240,
+          432
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          240,
+          432
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          240,
+          432
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          240,
+          432
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          240,
+          432
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the loader reshapes the picture: its two axes are scaled differently, by 68.4% at source aspect 0.562, and the delivered proportions are the same whatever the source is, so they come from the loader and not from the data",
+    "evidence": {
+      "behaviour": "reshape",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 0.507,
+          "scale_y": 0.5,
+          "delivered_aspect": 1.8039,
+          "anisotropy": 0.0137
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 0.678,
+          "scale_y": 0.5,
+          "delivered_aspect": 1.8081,
+          "anisotropy": 0.2626
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 0.9,
+          "scale_y": 0.5,
+          "delivered_aspect": 1.8,
+          "anisotropy": 0.4444
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 0.9,
+          "scale_y": 0.375,
+          "delivered_aspect": 1.8,
+          "anisotropy": 0.5833
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 0.9,
+          "scale_y": 0.2845,
+          "delivered_aspect": 1.7781,
+          "anisotropy": 0.6839
+        }
+      ],
+      "max_anisotropy": 0.6839,
+      "at_source_aspect": 0.5621,
+      "mean_scale": 0.777,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5,
+      "delivered_aspect_spread": 0.0166,
+      "fixed_output_aspect": true
+    },
+    "per_item": {
+      "behaviour": "reshape",
+      "counts": {
+        "rescale": 8,
+        "reshape": 32
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read arrives with the same proportions, so the loader imposes them: reshape (8 items whose source already had those proportions were only rescaled)"
+    }
+  },
+  "window": {
+    "frames": 16,
+    "draws": 8,
+    "distinct_windows": 8,
+    "windows": [
+      [
+        86,
+        85,
+        84,
+        83,
+        82,
+        81,
+        80,
+        79,
+        78,
+        77,
+        35,
+        55,
+        101,
+        4,
+        11,
+        31
+      ],
+      [
+        27,
+        26,
+        25,
+        24,
+        23,
+        22,
+        21,
+        20,
+        19,
+        18,
+        35,
+        94,
+        100,
+        121,
+        2,
+        25
+      ],
+      [
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        0,
+        3,
+        23,
+        102,
+        38,
+        42
+      ],
+      [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        20,
+        23,
+        91,
+        124,
+        12,
+        21
+      ],
+      [
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        52,
+        73,
+        113,
+        22,
+        32,
+        36
+      ],
+      [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        17,
+        22,
+        33,
+        38,
+        66,
+        121
+      ],
+      [
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        80,
+        117,
+        125,
+        8,
+        30,
+        32
+      ],
+      [
+        94,
+        93,
+        92,
+        91,
+        90,
+        89,
+        88,
+        87,
+        86,
+        85,
+        4,
+        29,
+        48,
+        56,
+        62,
+        69
+      ]
+    ],
+    "digest": "37211cbf21a34f0f",
+    "note": "16 frame(s) per item; 8 distinct windows over 8 draws"
+  },
+  "input_source": {
+    "source": "manufactures its input",
+    "draws": 8,
+    "read_votes": 0,
+    "checkerboard_scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "the stored checkerboard was delivered in none of 8 draws"
+  },
+  "repeat": {
+    "same": true,
+    "draws": 8,
+    "fingerprints": [
+      "37211cbf21a34f0f",
+      "37211cbf21a34f0f"
+    ],
+    "note": "the same 8 items asked for twice, with the same seed, came back identical"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    }
+  ]
+}
+
+--- stderr ---
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/loaders/propainter/results/rerun_1.17.1/wizard/answers.created.txt):
+  /path/to/zProPainter/configs/.ddc_wizard_train_propainter.json
+  /path/to/zProPainter/datasets/youtube-vos/JPEGImages (stand-in files added)
+0 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/zProPainter/datasets/youtube-vos/JPEGImages)

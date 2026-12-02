@@ -1,0 +1,5 @@
+check,status,declared,observed,source,message
+requirement:short_side,PASS,512,"[{""stored"": ""stream fixture"", ""delivered"": [512, 512]}, {""stored"": [480, 854], ""delivered"": [512, 910]}, {""stored"": [480, 640], ""delivered"": [512, 682]}, {""stored"": [480, 480], ""delivered"": [512, 512]}, {""stored"": [640, 480], ""delivered"": [682, 512]}, {""stored"": [854, 480], ""delivered"": [910, 512]}]",command line: resolution,short_side: declared 512 (command line: resolution); all 6 stored sizes delivered with shorter side 512
+requirement:frames,PASS,10,10,command line: nframes,frames: declared 10 (command line: nframes); 10 frame(s) per item
+follows:short_side,PASS,,"[{""stored"": ""stream fixture"", ""delivered"": [256, 256]}, {""stored"": [480, 854], ""delivered"": [256, 455]}, {""stored"": [480, 640], ""delivered"": [256, 341]}, {""stored"": [480, 480], ""delivered"": [256, 256]}, {""stored"": [640, 480], ""delivered"": [341, 256]}, {""stored"": [854, 480], ""delivered"": [455, 256]}]",,command line: resolution changed to 256: the delivery follows
+follows:frames,PASS,,5,,command line: nframes changed to 5: the delivery follows

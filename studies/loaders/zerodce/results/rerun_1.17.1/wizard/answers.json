@@ -1,0 +1,13 @@
+{
+  "data_roots": {
+    "/path/to/zZero-DCE/Zero-DCE_code/data/train_data": "lq"
+  },
+  "layout:/path/to/zZero-DCE/Zero-DCE_code/data/train_data": {
+    "images": 16,
+    "ext": ".jpg"
+  },
+  "lq_scale": 1,
+  "min_frame_size": 0,
+  "target_key": null,
+  "input_key": 0
+}

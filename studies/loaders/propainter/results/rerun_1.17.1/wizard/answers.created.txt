@@ -1,0 +1,2 @@
+/path/to/zProPainter/configs/.ddc_wizard_train_propainter.json
+/path/to/zProPainter/datasets/youtube-vos/JPEGImages (stand-in files added)

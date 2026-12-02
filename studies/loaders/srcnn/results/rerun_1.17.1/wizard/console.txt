@@ -1,0 +1,26 @@
+
+--- stderr ---
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/loaders/srcnn/results/rerun_1.17.1/wizard/answers.created.txt):
+  /path/to/SRCNN-pytorch/data/91-image_x3.h5 (stand-in files added)
+Traceback (most recent call last):
+  File "/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/laura/02ImproveData/github/treatment-identity/treatment_identity/wizard.py", line 1525, in <module>
+    raise SystemExit(_main())
+  File "/home/laura/02ImproveData/github/treatment-identity/treatment_identity/wizard.py", line 1285, in main
+    adapter = connect(cwd, command, answers)
+  File "/home/laura/02ImproveData/github/treatment-identity/treatment_identity/wizard.py", line 1154, in connect
+    adapter.keys(dataset[0])
+  File "/path/to/SRCNN-pytorch/datasets.py", line 12, in __getitem__
+    with h5py.File(self.h5_file, 'r') as f:
+  File "/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/site-packages/h5py/_hl/files.py", line 564, in __init__
+    fid = make_fid(name, mode, userblock_size, fapl, fcpl, swmr=swmr)
+  File "/home/laura/miniconda3/envs/ddc_ext/lib/python3.10/site-packages/h5py/_hl/files.py", line 238, in make_fid
+    fid = h5f.open(name, flags, fapl=fapl)
+  File "h5py/_objects.pyx", line 56, in h5py._objects.with_phil.wrapper
+  File "h5py/_objects.pyx", line 57, in h5py._objects.with_phil.wrapper
+  File "h5py/h5f.pyx", line 102, in h5py.h5f.open
+IsADirectoryError: [Errno 21] Unable to synchronously open file (file read failed: time = Wed Dec  2 14:46:52 2026
+, filename = 'data/91-image_x3.h5', file descriptor = 9, errno = 21, error message = 'Is a directory', buf = 0x7ffccd23e368, total read size = 8, bytes this sub-read = 8, offset = 0)

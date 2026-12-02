@@ -1,0 +1,53 @@
+{
+  "loader": "MyConcatDataset",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "note": "not readable: AdapterError: the dataset read no data file to deliver this item: it loaded its data when it was built, so the fixtures do not reach it"
+  },
+  "operators": {
+    "note": "not readable: AdapterError: the dataset read no data file to deliver this item: it loaded its data when it was built, so the fixtures do not reach it"
+  },
+  "content": {
+    "note": "not readable: AdapterError: the dataset read no data file to deliver this item: it loaded its data when it was built, so the fixtures do not reach it"
+  },
+  "window": {
+    "note": "not readable: AdapterError: the dataset read no data file to deliver this item: it loaded its data when it was built, so the fixtures do not reach it"
+  },
+  "input_source": {
+    "note": "not readable: AdapterError: the dataset read no data file to deliver this item: it loaded its data when it was built, so the fixtures do not reach it"
+  },
+  "repeat": {
+    "note": "not readable: AdapterError: the dataset read no data file to deliver this item: it loaded its data when it was built, so the fixtures do not reach it"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    }
+  ]
+}
+
+--- stderr ---
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/loaders/edsr/results/rerun_1.17.1/wizard/answers.created.txt):
+  /path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_HR (stand-in files added)
+  /path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic (stand-in files added)
+command line: scale changed to 4: the run failed: FileNotFoundError: No such file: '/path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic/X4/00000003x4.png'
+command line: patch_size changed to 48: the delivery does not follow (observed None)
+0 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic, /path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_HR)
+N/A   scale: declared 2 (command line: scale); no stored input and target pair is delivered
+SKIP  patch: declared 96 (command line: patch_size); no delivered size was read
+SKIP  command line: scale changed to 4: the run failed: FileNotFoundError: No such file: '/path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic/X4/00000003x4.png'
+FAIL  command line: patch_size changed to 48: the delivery does not follow (observed None)

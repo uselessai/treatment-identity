@@ -1,0 +1,3 @@
+/path/to/zMPRNet/Denoising/Datasets/SIDD/train/input (stand-in files added)
+/path/to/zMPRNet/Denoising/Datasets/SIDD/train/target (stand-in files added)
+/path/to/zMPRNet/Denoising/Datasets/SIDD/val (stand-in files added)

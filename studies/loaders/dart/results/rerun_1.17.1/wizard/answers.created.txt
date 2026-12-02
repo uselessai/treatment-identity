@@ -1,0 +1,4 @@
+/path/to/zDART/repo/data/REDS/train_sharp (stand-in files added)
+/path/to/zDART/repo/data/synthetic_eval/degraded (stand-in files added)
+/path/to/zDART/repo/data/synthetic_eval/gt (stand-in files added)
+/path/to/zDART/repo/outputs/2026-12-02

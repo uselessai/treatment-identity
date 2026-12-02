@@ -1,0 +1,3 @@
+/path/to/Real-ESRGAN/.ddc_wizard_meta_info_DF2Kmultiscale+OST_sub (stand-in files added)
+/path/to/Real-ESRGAN/experiments/train_RealESRNetx4plus_1000k_B12G4_archived_20261202_145201
+/path/to/Real-ESRGAN/tb_logger/train_RealESRNetx4plus_1000k_B12G4_archived_20261202_145201

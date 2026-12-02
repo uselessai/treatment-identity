@@ -1,0 +1,6 @@
+/path/to/zGFPGAN/datasets/faces/validation/input (stand-in files added)
+/path/to/zGFPGAN/datasets/faces/validation/reference (stand-in files added)
+/path/to/zGFPGAN/datasets/ffhq/ffhq_512 (stand-in files added)
+/path/to/zGFPGAN/experiments/train_GFPGANv1_512_archived_20261202_135804
+/path/to/zGFPGAN/options/.ddc_wizard_train_gfpgan_v1.yml
+/path/to/zGFPGAN/tb_logger/train_GFPGANv1_512_archived_20261202_135804

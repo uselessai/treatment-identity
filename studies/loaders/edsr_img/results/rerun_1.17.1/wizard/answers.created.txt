@@ -1,0 +1,2 @@
+/path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_HR (stand-in files added)
+/path/to/EDSR-PyTorch/dataset/DIV2K/DIV2K_train_LR_bicubic (stand-in files added)

@@ -107,6 +107,13 @@ IsADirectoryError: [Errno 21] Unable to synchronously open file (file read faile
 | [created.wizard.txt](results/created.wizard.txt) | what the wizard created in the project (nothing was deleted) |  |
 
 
+**Run again with DDC 1.17.1, step by step.** The commands of section 2 were run again with DDC 1.17.1, which writes what it did, step by step, next to every report (`.trace.md`; thumbnails left out); the wizard ran in a copy of the project, with the answers of the study (`studies/wizard/rerun_in_copies.py`; the copy's paths are written `/path/to/`). The results of the study above were written by release 1.14.0, before step-by-step records existed.
+
+|  | Report | Step by step | Record |
+|---|---|---|---|
+| wizard: the run stopped | — | — | [console.txt](results/rerun_1.17.1/wizard/console.txt) |
+
+
 ## 4. Its rows in the tables of the studies
 
 

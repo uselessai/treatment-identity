@@ -1,0 +1,2 @@
+/path/to/MIMO-UNet/dataset/GOPRO/train/blur (stand-in files added)
+/path/to/MIMO-UNet/dataset/GOPRO/train/sharp (stand-in files added)

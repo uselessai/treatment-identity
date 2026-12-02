@@ -1,0 +1,599 @@
+export CUDA_VISIBLE_DEVICES=0
+number of GPUs is: 1
+LogHandlers setup!
+Random seed: 7683
+16
+Dataset [DatasetBlindSR - train_dataset] is created.
+{
+  "loader": "DatasetBlindSR",
+  "probe": {
+    "seed": 0,
+    "requested_frames": 5,
+    "window_draws": 8,
+    "operator_draws": 12,
+    "input_source_draws": 8,
+    "stream_fixture": "100 frames, 512x512 signature",
+    "content_sources": [
+      "480x854",
+      "480x640",
+      "480x480",
+      "640x480",
+      "854x480"
+    ]
+  },
+  "streams": {
+    "lq": {
+      "full_shape": [
+        3,
+        72,
+        72
+      ],
+      "shape": [
+        72,
+        72,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.137,
+        0.871
+      ],
+      "channels": 3,
+      "identical_channels": false
+    },
+    "gt": {
+      "full_shape": [
+        3,
+        288,
+        288
+      ],
+      "shape": [
+        288,
+        288,
+        3
+      ],
+      "frames": 1,
+      "range": [
+        0.0,
+        1.0
+      ],
+      "channels": 3,
+      "identical_channels": false
+    }
+  },
+  "operators": {
+    "observed": true,
+    "recorded": "every call of the project's code",
+    "draws": 12,
+    "frames": 12,
+    "operations": {
+      "data/dataset_blindsr.py:DatasetBlindSR.__getitem__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "data/dataset_blindsr.py:DatasetBlindSR.__len__": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.allclose": {
+        "per_frame": 0.167,
+        "draws": 2
+      },
+      "numpy.arange": {
+        "per_frame": 2.667,
+        "draws": 10
+      },
+      "numpy.array": {
+        "per_frame": 4.667,
+        "draws": 10
+      },
+      "numpy.ascontiguousarray": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "numpy.clip": {
+        "per_frame": 3.583,
+        "draws": 12
+      },
+      "numpy.core.multiarray.dot": {
+        "per_frame": 4.167,
+        "draws": 11
+      },
+      "numpy.diag": {
+        "per_frame": 0.167,
+        "draws": 2
+      },
+      "numpy.expand_dims": {
+        "per_frame": 2.25,
+        "draws": 12
+      },
+      "numpy.flipud": {
+        "per_frame": 0.333,
+        "draws": 4
+      },
+      "numpy.linalg.linalg.inv": {
+        "per_frame": 1.167,
+        "draws": 10
+      },
+      "numpy.linalg.linalg.svd": {
+        "per_frame": 0.167,
+        "draws": 2
+      },
+      "numpy.meshgrid": {
+        "per_frame": 1.083,
+        "draws": 10
+      },
+      "numpy.ndarray.astype": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.ndarray.clip": {
+        "per_frame": 1.917,
+        "draws": 12
+      },
+      "numpy.ndarray.copy": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "numpy.ndarray.max": {
+        "per_frame": 1.083,
+        "draws": 10
+      },
+      "numpy.ndarray.round": {
+        "per_frame": 1.917,
+        "draws": 12
+      },
+      "numpy.ndarray.sum": {
+        "per_frame": 1.333,
+        "draws": 10
+      },
+      "numpy.prod": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.multivariate_normal": {
+        "per_frame": 0.167,
+        "draws": 2
+      },
+      "numpy.random.mtrand.RandomState.normal": {
+        "per_frame": 0.833,
+        "draws": 10
+      },
+      "numpy.random.mtrand.RandomState.rand": {
+        "per_frame": 1.417,
+        "draws": 12
+      },
+      "numpy.random.mtrand.RandomState.randint": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.rot90": {
+        "per_frame": 0.667,
+        "draws": 8
+      },
+      "numpy.sum": {
+        "per_frame": 1.167,
+        "draws": 10
+      },
+      "numpy.tile": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "numpy.transpose": {
+        "per_frame": 0.167,
+        "draws": 2
+      },
+      "numpy.zeros": {
+        "per_frame": 1.167,
+        "draws": 10
+      },
+      "posixpath.basename": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "posixpath.splitext": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "random.Random.random": {
+        "per_frame": 10.333,
+        "draws": 12
+      },
+      "random.choice": {
+        "per_frame": 1.833,
+        "draws": 12
+      },
+      "random.randint": {
+        "per_frame": 9.917,
+        "draws": 12
+      },
+      "random.sample": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "random.uniform": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "torch.Tensor.float": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.Tensor.permute": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "torch.from_numpy": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "utils/utils_blindsr.py:add_Gaussian_noise": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "utils/utils_blindsr.py:add_JPEG_noise": {
+        "per_frame": 1.917,
+        "draws": 12
+      },
+      "utils/utils_blindsr.py:add_blur": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "utils/utils_blindsr.py:anisotropic_Gaussian": {
+        "per_frame": 1.167,
+        "draws": 10
+      },
+      "utils/utils_blindsr.py:degradation_bsrgan": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "utils/utils_blindsr.py:fspecial": {
+        "per_frame": 1.083,
+        "draws": 10
+      },
+      "utils/utils_blindsr.py:fspecial_gaussian": {
+        "per_frame": 1.083,
+        "draws": 10
+      },
+      "utils/utils_blindsr.py:gm_blur_kernel": {
+        "per_frame": 1.167,
+        "draws": 10
+      },
+      "utils/utils_blindsr.py:random_crop": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "utils/utils_blindsr.py:shift_pixel": {
+        "per_frame": 0.25,
+        "draws": 3
+      },
+      "utils/utils_image.py:augment_img": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "utils/utils_image.py:imread_uint": {
+        "per_frame": 1.0,
+        "draws": 12
+      },
+      "utils/utils_image.py:single2tensor3": {
+        "per_frame": 2.0,
+        "draws": 12
+      },
+      "utils/utils_image.py:single2uint": {
+        "per_frame": 1.917,
+        "draws": 12
+      },
+      "utils/utils_image.py:uint2single": {
+        "per_frame": 2.917,
+        "draws": 12
+      }
+    },
+    "order": "random",
+    "callers": 11,
+    "changing": {
+      "utils/utils_blindsr.py:degradation_bsrgan": {
+        "pairs": 5,
+        "example": [
+          "numpy.expand_dims",
+          "utils/utils_blindsr.py:add_Gaussian_noise"
+        ],
+        "calls": [
+          "random.sample",
+          "utils/utils_blindsr.py:add_Gaussian_noise",
+          "random.uniform",
+          "utils/utils_blindsr.py:fspecial",
+          "utils/utils_blindsr.py:shift_pixel",
+          "numpy.ndarray.sum",
+          "numpy.expand_dims",
+          "random.choice",
+          "utils/utils_blindsr.py:random_crop"
+        ]
+      }
+    },
+    "note": "the calls made by 1 of 11 functions ran in different orders: utils/utils_blindsr.py:degradation_bsrgan"
+  },
+  "content": {
+    "behaviour": "crop",
+    "sizes": [
+      {
+        "stored": [
+          480,
+          854
+        ],
+        "delivered": [
+          288,
+          288
+        ]
+      },
+      {
+        "stored": [
+          480,
+          640
+        ],
+        "delivered": [
+          288,
+          288
+        ]
+      },
+      {
+        "stored": [
+          480,
+          480
+        ],
+        "delivered": [
+          288,
+          288
+        ]
+      },
+      {
+        "stored": [
+          640,
+          480
+        ],
+        "delivered": [
+          288,
+          288
+        ]
+      },
+      {
+        "stored": [
+          854,
+          480
+        ],
+        "delivered": [
+          288,
+          288
+        ]
+      }
+    ],
+    "measurement": "observed",
+    "note": "the content arrives at its original scale: the loader crops it or passes it through whole; 3 of 5 probes arrive rotated (by 90, 90, 90 degrees)",
+    "evidence": {
+      "behaviour": "crop",
+      "readings": [
+        {
+          "source_aspect": 1.7792,
+          "scale_x": 1.0,
+          "scale_y": 0.9939,
+          "delivered_aspect": 1.7901,
+          "anisotropy": 0.0061
+        },
+        {
+          "source_aspect": 1.3333,
+          "scale_x": 1.0,
+          "scale_y": 0.9985,
+          "delivered_aspect": 1.3353,
+          "anisotropy": 0.0015,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 1.0,
+          "scale_x": 1.0,
+          "scale_y": 0.9939,
+          "delivered_aspect": 1.0061,
+          "anisotropy": 0.0061
+        },
+        {
+          "source_aspect": 0.75,
+          "scale_x": 1.0,
+          "scale_y": 0.9985,
+          "delivered_aspect": 0.7511,
+          "anisotropy": 0.0015,
+          "rotation_deg": 90.0
+        },
+        {
+          "source_aspect": 0.5621,
+          "scale_x": 1.0,
+          "scale_y": 0.9985,
+          "delivered_aspect": 0.5629,
+          "anisotropy": 0.0015,
+          "rotation_deg": 90.0
+        }
+      ],
+      "max_anisotropy": 0.0061,
+      "at_source_aspect": 1.7792,
+      "mean_scale": 1.0,
+      "declared": null,
+      "tolerance": 0.06,
+      "probes": 5,
+      "rotated_probes": 3,
+      "rotation_deg": [
+        90.0,
+        90.0,
+        90.0
+      ]
+    },
+    "per_item": {
+      "behaviour": "crop",
+      "counts": {
+        "crop": 40
+      },
+      "items_read": 40,
+      "items_unreadable": 0,
+      "note": "every one of the 40 items read was delivered the same way: crop"
+    }
+  },
+  "window": {
+    "frames": null,
+    "note": "the delivered frames carry no recoverable index"
+  },
+  "input_source": {
+    "source": "manufactures its input",
+    "draws": 8,
+    "read_votes": 0,
+    "checkerboard_scores": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "note": "the stored checkerboard was delivered in none of 8 draws"
+  },
+  "repeat": {
+    "same": true,
+    "draws": 8,
+    "fingerprints": [
+      "b7135f00e67f56de",
+      "b7135f00e67f56de"
+    ],
+    "note": "the same 8 items asked for twice, with the same seed, came back identical"
+  },
+  "switched_settings": [
+    {
+      "delivery repeats under the fixed seed": true
+    },
+    {
+      "setting": "options/train_bsrgan_x4_psnr.json: datasets.train.use_sharp",
+      "from": false,
+      "to": true,
+      "effect": "changes nothing in the delivery",
+      "changes": {},
+      "error": null
+    },
+    {
+      "setting": "options/train_bsrgan_x4_psnr.json: datasets.train.dataloader_shuffle",
+      "effect": "not switched",
+      "note": "the order in which the DataLoader draws items; DDC asks the dataset for items by index and does not see it"
+    }
+  ]
+}
+
+--- stderr ---
+26-12-02 14:47:57.391 :   task: bsrgan_x4_psnr
+  model: plain
+  gpu_ids: [0]
+  dist: False
+  scale: 4
+  n_channels: 3
+  path:[
+    root: superresolution
+    pretrained_netG: None
+    pretrained_netE: None
+    task: superresolution/bsrgan_x4_psnr
+    log: superresolution/bsrgan_x4_psnr
+    options: superresolution/bsrgan_x4_psnr/options
+    models: superresolution/bsrgan_x4_psnr/models
+    images: superresolution/bsrgan_x4_psnr/images
+    pretrained_optimizerG: None
+  ]
+  datasets:[
+    train:[
+      name: train_dataset
+      dataset_type: blindsr
+      dataroot_H: trainsets/trainH
+      dataroot_L: None
+      degradation_type: bsrgan
+      H_size: 320
+      shuffle_prob: 0.1
+      lq_patchsize: 72
+      use_sharp: False
+      dataloader_shuffle: True
+      dataloader_num_workers: 8
+      dataloader_batch_size: 4
+      phase: train
+      scale: 4
+      n_channels: 3
+    ]
+    test:[
+      name: test_dataset
+      dataset_type: blindsr
+      degradation_type: bsrgan
+      H_size: 320
+      shuffle_prob: 0.1
+      lq_patchsize: 72
+      use_sharp: False
+      dataroot_H: testsets/set5
+      dataroot_L: None
+      phase: test
+      scale: 4
+      n_channels: 3
+    ]
+  ]
+  netG:[
+    net_type: rrdbnet
+    in_nc: 3
+    out_nc: 3
+    nf: 64
+    nb: 23
+    gc: 32
+    ng: 2
+    reduction: 16
+    act_mode: L
+    bias: True
+    init_type: orthogonal
+    init_bn_type: uniform
+    init_gain: 0.2
+    scale: 4
+  ]
+  train:[
+    G_lossfn_type: l1
+    G_lossfn_weight: 1.0
+    E_decay: 0.999
+    G_optimizer_type: adam
+    G_optimizer_lr: 0.0001
+    G_optimizer_clipgrad: None
+    G_optimizer_reuse: True
+    G_scheduler_type: MultiStepLR
+    G_scheduler_milestones: [200000, 400000, 600000, 800000, 1000000, 2000000]
+    G_scheduler_gamma: 0.5
+    G_regularizer_orthstep: None
+    G_regularizer_clipstep: None
+    G_param_strict: True
+    E_param_strict: True
+    checkpoint_test: 500000000
+    checkpoint_save: 5000
+    checkpoint_print: 200
+    F_feature_layer: 34
+    F_weights: 1.0
+    F_lossfn_type: l1
+    F_use_input_norm: True
+    F_use_range_norm: False
+    G_optimizer_betas: [0.9, 0.999]
+    G_scheduler_restart_weights: 1
+    G_optimizer_wd: 0
+  ]
+  opt_path: options/train_bsrgan_x4_psnr.json
+  is_train: True
+  merge_bn: False
+  merge_bn_startpoint: -1
+  find_unused_parameters: False
+  use_static_graph: False
+  num_gpu: 1
+  rank: 0
+  world_size: 1
+
+26-12-02 14:47:59.227 : Number of train images: 16, iters: 4
+created by this run (not removed; listed in /home/DATA/laura/02ImproveData/github/treatment-identity/studies/loaders/kair_blindsr/results/rerun_1.17.1/wizard/answers.created.txt):
+  /path/to/zKAIR/trainsets/trainH (stand-in files added)
+options/train_bsrgan_x4_psnr.json: scale changed to 2: the delivery follows
+options/train_bsrgan_x4_psnr.json: datasets.train.H_size changed to 240: the run failed: ValueError: img size (240X240) is too small!
+2 true/false setting(s) in the loader's part of the configuration (data folders: /path/to/zKAIR/trainsets/trainH)
+options/train_bsrgan_x4_psnr.json: datasets.train.use_sharp switched to True: changes nothing in the delivery
+PASS  scale: declared 4 (options/train_bsrgan_x4_psnr.json: scale); target [288, 288], input [72, 72]
+FAIL  patch: declared 320 (/home/laura/02ImproveData/github/treatment-identity/studies/loaders/kair_blindsr/contract.yml); stored stream fixture delivered [288, 288]; stored [480, 854] delivered [288, 288]; stored [480, 640] delivered [288, 288]; stored [480, 480] delivered [288, 288]; stored [640, 480] delivered [288, 288]; stored [854, 480] delivered [288, 288]
+PASS  options/train_bsrgan_x4_psnr.json: scale changed to 2: the delivery follows
+SKIP  options/train_bsrgan_x4_psnr.json: datasets.train.H_size changed to 240: the run failed: ValueError: img size (240X240) is too small!

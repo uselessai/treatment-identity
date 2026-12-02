@@ -1,0 +1,7 @@
+/path/to/zKAIR/options/vrt/.ddc_wizard_001_train_vrt_videosr_bi_reds_6frames.json
+/path/to/zKAIR/testsets/REDS4/GT (stand-in files added)
+/path/to/zKAIR/testsets/REDS4/sharp_bicubic (stand-in files added)
+/path/to/zKAIR/trainsets/REDS/train_sharp_bicubic_with_val (stand-in files added)
+/path/to/zKAIR/trainsets/REDS/train_sharp_bicubic_with_val.lmdb (stand-in files added)
+/path/to/zKAIR/trainsets/REDS/train_sharp_with_val (stand-in files added)
+/path/to/zKAIR/trainsets/REDS/train_sharp_with_val.lmdb (stand-in files added)

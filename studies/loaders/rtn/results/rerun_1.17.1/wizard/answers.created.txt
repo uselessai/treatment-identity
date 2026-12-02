@@ -1,0 +1,3 @@
+/path/to/Bringing-Old-Films-Back-to-Life/OUTPUT/RNN_Swin_4_archived_20261202_141830
+/path/to/Bringing-Old-Films-Back-to-Life/datasets/REDS/train_sharp (stand-in files added)
+/path/to/Bringing-Old-Films-Back-to-Life/datasets/old_film_val (stand-in files added)

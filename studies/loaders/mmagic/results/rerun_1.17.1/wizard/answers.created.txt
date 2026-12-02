@@ -1,0 +1,2 @@
+/path/to/zmmagic/data/REDS/train_sharp (stand-in files added)
+/path/to/zmmagic/data/REDS/train_sharp_bicubic/X4 (stand-in files added)

@@ -1,0 +1,5 @@
+/path/to/NAFNet/datasets/REDS/train/train_blur_jpeg (stand-in files added)
+/path/to/NAFNet/datasets/REDS/train/train_sharp (stand-in files added)
+/path/to/NAFNet/experiments/NAFNet-REDS-width64_archived_20261202_144201
+/path/to/NAFNet/options/train/REDS/.ddc_wizard_NAFNet-width64.yml
+/path/to/NAFNet/tb_logger/NAFNet-REDS-width64_archived_20261202_144201

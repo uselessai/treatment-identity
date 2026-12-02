@@ -1,0 +1,3 @@
+/path/to/CodeFormer/datasets/ffhq/ffhq_512 (stand-in files added)
+/path/to/CodeFormer/experiments/20261202_144300_VQGAN-512-ds32-nearest-stage1
+/path/to/CodeFormer/tb_logger/20261202_144300_VQGAN-512-ds32-nearest-stage1
