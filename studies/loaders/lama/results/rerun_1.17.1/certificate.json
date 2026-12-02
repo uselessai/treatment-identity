@@ -1,0 +1,368 @@
+{
+  "pipeline": "lama.InpaintingTrainDataset",
+  "expected_treatment": "the requirements of studies/loaders/lama/contract.yml",
+  "schema": "treatment-certificate/1.3",
+  "created_utc": "2026-12-02T13:47:33.328257+00:00",
+  "repository": null,
+  "commit": null,
+  "working_tree_dirty": null,
+  "branch_reached": null,
+  "delivery_modality": null,
+  "gt_source": null,
+  "lq_source": null,
+  "gt_stream_sha256": null,
+  "lq_stream_sha256": null,
+  "channels": null,
+  "value_range": null,
+  "geometry": null,
+  "unique_frames_reachable": null,
+  "clip_length": null,
+  "observed_operator_order": null,
+  "target_transform_count": null,
+  "training_seed": null,
+  "render_seed": null,
+  "data_order_seed": null,
+  "uncontrolled_rng": [],
+  "environment": {
+    "python": "3.10.14",
+    "platform": "Linux-7.0.0-38-generic-x86_64-desconocido-with-glibc2.43",
+    "packages": {
+      "numpy": "1.26.4",
+      "torch": "2.1.2",
+      "torchvision": "0.16.2",
+      "opencv-python": "4.10.0.84",
+      "albumentations": "2.0.8",
+      "scipy": "1.14.1",
+      "Pillow": "9.5.0",
+      "scikit-image": "0.24.0",
+      "treatment-identity": "1.17.1 (git 82419769cafc)"
+    }
+  },
+  "gates": [
+    {
+      "gate": "requirement:patch",
+      "status": "FAIL",
+      "message": "patch: declared 256 (studies/loaders/lama/contract.yml); stored stream fixture delivered [512, 512]; stored [480, 854] delivered [480, 854]; stored [480, 640] delivered [480, 640]; stored [480, 480] delivered [480, 480]; stored [640, 480] delivered [640, 480]; stored [854, 480] delivered [854, 480]",
+      "evidence": {
+        "declared": 256,
+        "observed": [
+          {
+            "stored": "stream fixture",
+            "delivered": [
+              512,
+              512
+            ]
+          },
+          {
+            "stored": [
+              480,
+              854
+            ],
+            "delivered": [
+              480,
+              854
+            ]
+          },
+          {
+            "stored": [
+              480,
+              640
+            ],
+            "delivered": [
+              480,
+              640
+            ]
+          },
+          {
+            "stored": [
+              480,
+              480
+            ],
+            "delivered": [
+              480,
+              480
+            ]
+          },
+          {
+            "stored": [
+              640,
+              480
+            ],
+            "delivered": [
+              640,
+              480
+            ]
+          },
+          {
+            "stored": [
+              854,
+              480
+            ],
+            "delivered": [
+              854,
+              480
+            ]
+          }
+        ],
+        "source": "studies/loaders/lama/contract.yml"
+      }
+    }
+  ],
+  "notes": [
+    "command: python -m treatment_identity check --adapter studies/adapters/adapters_lama.py:LamaAdapter --adapter-args '{\"root\": \"/home/laura/02ImproveData/zLaMa\"}' --contract studies/loaders/lama/contract.yml --out studies/loaders/lama/results/rerun_1.17.1",
+    "run from: /home/DATA/laura/02ImproveData/github/treatment-identity"
+  ],
+  "profile": {
+    "loader": "lama.InpaintingTrainDataset",
+    "probe": {
+      "seed": 0,
+      "requested_frames": 5,
+      "window_draws": 8,
+      "operator_draws": 12,
+      "input_source_draws": 8,
+      "stream_fixture": "100 frames, 512x512 signature",
+      "content_sources": [
+        "480x854",
+        "480x640",
+        "480x480",
+        "640x480",
+        "854x480"
+      ]
+    },
+    "streams": {
+      "lq": {
+        "full_shape": [
+          512,
+          512,
+          3
+        ],
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "frames": 1,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "channels": 3,
+        "identical_channels": false
+      },
+      "gt": {
+        "full_shape": [
+          512,
+          512,
+          3
+        ],
+        "shape": [
+          512,
+          512,
+          3
+        ],
+        "frames": 1,
+        "range": [
+          0.0,
+          1.0
+        ],
+        "channels": 3,
+        "identical_channels": false
+      }
+    },
+    "operators": {
+      "observed": true,
+      "draws": 12,
+      "distinct_orders": 2,
+      "frames": 12,
+      "operations": {
+        "irregular": {
+          "per_frame": 0.333,
+          "draws": 4
+        },
+        "rectangle": {
+          "per_frame": 0.667,
+          "draws": 8
+        }
+      },
+      "example": [
+        "rectangle"
+      ],
+      "note": "2 distinct orders over 12 draws"
+    },
+    "content": {
+      "behaviour": "crop",
+      "sizes": [
+        {
+          "stored": [
+            480,
+            854
+          ],
+          "delivered": [
+            480,
+            854
+          ]
+        },
+        {
+          "stored": [
+            480,
+            640
+          ],
+          "delivered": [
+            480,
+            640
+          ]
+        },
+        {
+          "stored": [
+            480,
+            480
+          ],
+          "delivered": [
+            480,
+            480
+          ]
+        },
+        {
+          "stored": [
+            640,
+            480
+          ],
+          "delivered": [
+            640,
+            480
+          ]
+        },
+        {
+          "stored": [
+            854,
+            480
+          ],
+          "delivered": [
+            854,
+            480
+          ]
+        }
+      ],
+      "measurement": "observed",
+      "note": "the content arrives at its original scale: the loader crops it or passes it through whole",
+      "evidence": {
+        "behaviour": "crop",
+        "readings": [
+          {
+            "source_aspect": 1.7792,
+            "scale_x": 1.0016,
+            "scale_y": 1.0,
+            "delivered_aspect": 1.7821,
+            "anisotropy": 0.0016
+          },
+          {
+            "source_aspect": 1.3333,
+            "scale_x": 1.0044,
+            "scale_y": 1.0,
+            "delivered_aspect": 1.3392,
+            "anisotropy": 0.0044
+          },
+          {
+            "source_aspect": 1.0,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "delivered_aspect": 1.0,
+            "anisotropy": 0.0
+          },
+          {
+            "source_aspect": 0.75,
+            "scale_x": 1.0,
+            "scale_y": 1.0,
+            "delivered_aspect": 0.75,
+            "anisotropy": 0.0
+          },
+          {
+            "source_aspect": 0.5621,
+            "scale_x": 1.0,
+            "scale_y": 1.0026,
+            "delivered_aspect": 0.5606,
+            "anisotropy": 0.0026
+          }
+        ],
+        "max_anisotropy": 0.0044,
+        "at_source_aspect": 1.3333,
+        "mean_scale": 1.0012,
+        "declared": null,
+        "tolerance": 0.06,
+        "probes": 5
+      },
+      "per_item": {
+        "behaviour": "crop",
+        "counts": {
+          "crop": 40
+        },
+        "items_read": 40,
+        "items_unreadable": 0,
+        "note": "every one of the 40 items read was delivered the same way: crop"
+      }
+    },
+    "window": {
+      "frames": 1,
+      "draws": 8,
+      "distinct_windows": null,
+      "windows": [
+        [
+          127
+        ],
+        [
+          126
+        ],
+        [
+          125
+        ],
+        [
+          124
+        ],
+        [
+          123
+        ],
+        [
+          122
+        ],
+        [
+          121
+        ],
+        [
+          120
+        ]
+      ],
+      "digest": "602fa49f35abdbd8",
+      "note": "1 frame(s) per item; single image: there is no window to move"
+    },
+    "input_source": {
+      "source": "manufactures its input",
+      "draws": 8,
+      "read_votes": 0,
+      "checkerboard_scores": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "the stored checkerboard was delivered in none of 8 draws"
+    },
+    "repeat": {
+      "same": true,
+      "draws": 8,
+      "fingerprints": [
+        "602fa49f35abdbd8",
+        "602fa49f35abdbd8"
+      ],
+      "note": "the same 8 items asked for twice, with the same seed, came back identical"
+    }
+  },
+  "status": "FAIL",
+  "failed_gates": [
+    "requirement:patch"
+  ],
+  "undeclared_gates": []
+}

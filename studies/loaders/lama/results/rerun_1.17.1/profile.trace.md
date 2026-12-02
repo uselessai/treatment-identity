@@ -1,0 +1,331 @@
+# What DDC did, step by step: lama.InpaintingTrainDataset
+
+Run with `python -m treatment_identity profile --adapter studies/adapters/adapters_lama.py:LamaAdapter --adapter-args '{"root": "/home/laura/02ImproveData/zLaMa"}' --out studies/loaders/lama/results/rerun_1.17.1`, from `/home/DATA/laura/02ImproveData/github/treatment-identity`.
+
+**Files:** [profile.md (the report)](profile.md) · [profile.json (the record)](profile.json) · [profile.trace.jsonl (these steps, one JSON object per line)](profile.trace.jsonl)
+
+DDC 1.17.1 (git 82419769cafc). 6 steps in 7.6 s: DDC wrote 22 fixture(s), called your loader's `build` 12 time(s) and `sample` 91 time(s). Every call below is DDC calling the adapter, which calls your project's own code unchanged. Thumbnails show the first frame of what each item delivered, with its values mapped to 0–255; channel order is not interpreted.
+
+| Icon | Meaning |
+|---|---|
+| 🧪 | a fixture DDC wrote to disk |
+| 🎲 | the seeds DDC set |
+| ➡️ | DDC called `build`: your loader was made on the fixture |
+| ⬅️ | DDC called `sample`: what your loader returned |
+| 🔎 | what DDC read from what was returned |
+| 🔧 | a change DDC made to the execution |
+| 📝 | a note |
+| ✅ ❌ ⚠️ ➖ ⏭️ | a verdict |
+| 🛑 | an error raised by the loader |
+
+## Steps
+
+| # | Step | Fixtures | `build` | `sample` | Verdicts |
+|---|---|---|---|---|---|
+| 1 | [Profile · streams: what the model receives](#step-1) | 2 | 1 | 1 |  |
+| 2 | [Profile · operations](#step-2) | 2 | 1 | 12 |  |
+| 3 | [Profile · content scale](#step-3) | 12 | 6 | 46 |  |
+| 4 | [Profile · frame window](#step-4) | 2 | 1 | 8 |  |
+| 5 | [Profile · input source](#step-5) | 2 | 1 | 8 |  |
+| 6 | [Profile · same items twice](#step-6) | 2 | 2 | 16 |  |
+
+<a id="step-1"></a>
+## 1. Profile · streams: what the model receives
+
+DDC writes a 512 × 512 fixture with pure 0 and 255 pixels and a different pattern in each channel, asks for one item and reads the shape, value range and channels of the input and the GT.
+
+- `6.68 s` 🎲 DDC seeded python.random, numpy.random, torch with 0
+- `7.05 s` 🧪 DDC wrote the channel-signature (pure 0 and 255, one pattern per channel) fixture: 100 frame(s) of 512×512 px — `/tmp/tmp7k91di51/s/GT/clip_000`
+- `7.41 s` 🧪 DDC wrote the channel-signature (pure 0 and 255, one pattern per channel) fixture: 100 frame(s) of 512×512 px — `/tmp/tmp7k91di51/s/LQ/clip_000`
+- `7.42 s` ➡️ DDC called build(gt_root=…/s/GT, lq_root=…/s/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.00 s)
+- `7.43 s` ⬅️ DDC called sample(loader, 0) → input (512, 512, 3) float32 in [0, 1]; GT (512, 512, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×1
+- `7.43 s` 🔎 input: one frame [512, 512, 3], 1 frame(s), values from 0.0 to 1.0, 3 channel(s)
+- `7.43 s` 🔎 GT: one frame [512, 512, 3], 1 frame(s), values from 0.0 to 1.0, 3 channel(s)
+
+<a id="step-2"></a>
+## 2. Profile · operations
+
+DDC asks for 12 items while the functions named by the adapter (or, through the wizard, every call of the project's code) are noted, and compares the orders.
+
+- `7.43 s` 🎲 DDC seeded python.random, numpy.random, torch with 0
+- `7.44 s` 🧪 DDC wrote the flat grey ground-truth fixture: 100 frame(s) of 128×128 px — `/tmp/tmp7k91di51/o/GT/clip_000`
+- `7.45 s` 🧪 DDC wrote the checkerboard input fixture: 100 frame(s) of 128×128 px — `/tmp/tmp7k91di51/o/LQ/clip_000`
+- `7.45 s` ➡️ DDC called build(gt_root=…/o/GT, lq_root=…/o/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.00 s)
+- `7.45 s` ⬅️ DDC called sample(loader, 0) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.45 s` 🔎 draw 1: operations in this order: rectangle
+- `7.45 s` ⬅️ DDC called sample(loader, 1) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.45 s` 🔎 draw 2: operations in this order: rectangle
+- `7.45 s` ⬅️ DDC called sample(loader, 2) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.45 s` 🔎 draw 3: operations in this order: rectangle
+- `7.45 s` ⬅️ DDC called sample(loader, 3) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.45 s` 🔎 draw 4: operations in this order: rectangle
+- `7.45 s` ⬅️ DDC called sample(loader, 4) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `irregular` ×1
+- `7.45 s` 🔎 draw 5: operations in this order: irregular
+- `7.46 s` ⬅️ DDC called sample(loader, 5) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `irregular` ×1
+- `7.46 s` 🔎 draw 6: operations in this order: irregular
+- `7.46 s` ⬅️ DDC called sample(loader, 6) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.46 s` 🔎 draw 7: operations in this order: rectangle
+- `7.46 s` ⬅️ DDC called sample(loader, 7) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.46 s` 🔎 draw 8: operations in this order: rectangle
+- `7.46 s` ⬅️ DDC called sample(loader, 8) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `irregular` ×1
+- `7.46 s` 🔎 draw 9: operations in this order: irregular
+- `7.46 s` ⬅️ DDC called sample(loader, 9) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.46 s` 🔎 draw 10: operations in this order: rectangle
+- `7.46 s` ⬅️ DDC called sample(loader, 10) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×1
+- `7.46 s` 🔎 draw 11: operations in this order: rectangle
+- `7.46 s` ⬅️ DDC called sample(loader, 11) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `irregular` ×1
+- `7.46 s` 🔎 draw 12: operations in this order: irregular
+- `7.46 s` 📝 profile, operators: 2 distinct orders over 12 draws
+
+<a id="step-3"></a>
+## 3. Profile · content scale
+
+DDC writes bars of known period at five proportions and four bar sizes, asks for items, measures the period of each axis in what comes back and divides it by the period drawn.
+
+- `7.46 s` 🎲 DDC seeded python.random, numpy.random, torch with 0
+- `7.89 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 854×480 px — `/tmp/tmp7k91di51/c/w169_6/GT/clip_000`
+- `8.31 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 854×480 px — `/tmp/tmp7k91di51/c/w169_6/LQ/clip_000`
+- `8.32 s` ➡️ DDC called build(gt_root=…/w169_6/GT, lq_root=…/w169_6/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.00 s)
+- `8.33 s` ⬅️ DDC called sample(loader, 0) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×1, `rectangle` ×1
+- `8.33 s` 🔎 source 480×854, bars every 6/10 px: delivered 480×854, periods measured 6.0/10.0 px → scale across ×1.00, down ×1.00
+- `8.34 s` ⬅️ DDC called sample(loader, 0) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×2, `rectangle` ×1
+- `8.35 s` ⬅️ DDC called sample(loader, 1) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×3, `rectangle` ×1
+- `8.36 s` ⬅️ DDC called sample(loader, 2) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×3, `rectangle` ×2
+- `8.36 s` ⬅️ DDC called sample(loader, 3) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×4, `rectangle` ×2
+- `8.37 s` ⬅️ DDC called sample(loader, 4) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×4, `rectangle` ×3
+- `8.38 s` ⬅️ DDC called sample(loader, 5) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×4, `rectangle` ×4
+- `8.39 s` ⬅️ DDC called sample(loader, 6) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×5, `rectangle` ×4
+- `8.39 s` ⬅️ DDC called sample(loader, 7) → input (480, 854, 3) float32 in [0, 1]; GT (480, 854, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×5, `rectangle` ×5
+- `8.77 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 640×480 px — `/tmp/tmp7k91di51/c/w43_6/GT/clip_000`
+- `9.30 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 640×480 px — `/tmp/tmp7k91di51/c/w43_6/LQ/clip_000`
+- `9.31 s` ➡️ DDC called build(gt_root=…/w43_6/GT, lq_root=…/w43_6/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.01 s)
+- `9.31 s` ⬅️ DDC called sample(loader, 0) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×6, `rectangle` ×5
+- `9.67 s` 🧪 DDC wrote the content-scale (bars every 12 px across, 20 px down) fixture: 100 frame(s) of 640×480 px — `/tmp/tmp7k91di51/c/w43_12/GT/clip_000`
+- `10.05 s` 🧪 DDC wrote the content-scale (bars every 12 px across, 20 px down) fixture: 100 frame(s) of 640×480 px — `/tmp/tmp7k91di51/c/w43_12/LQ/clip_000`
+- `10.06 s` ➡️ DDC called build(gt_root=…/w43_12/GT, lq_root=…/w43_12/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.01 s)
+- `10.07 s` ⬅️ DDC called sample(loader, 0) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×6, `rectangle` ×6
+- `10.07 s` 🔎 source 480×640, bars every 12/20 px: delivered 480×640, periods measured 12.1/20.0 px → scale across ×1.00, down ×1.00
+- `10.08 s` ⬅️ DDC called sample(loader, 0) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×7, `irregular` ×6
+- `10.09 s` ⬅️ DDC called sample(loader, 1) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×7, `rectangle` ×7
+- `10.09 s` ⬅️ DDC called sample(loader, 2) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×8, `rectangle` ×7
+- `10.10 s` ⬅️ DDC called sample(loader, 3) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×9, `rectangle` ×7
+- `10.11 s` ⬅️ DDC called sample(loader, 4) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×9, `rectangle` ×8
+- `10.12 s` ⬅️ DDC called sample(loader, 5) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×9, `rectangle` ×9
+- `10.12 s` ⬅️ DDC called sample(loader, 6) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×10, `rectangle` ×9
+- `10.13 s` ⬅️ DDC called sample(loader, 7) → input (480, 640, 3) float32 in [0, 1]; GT (480, 640, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×10, `rectangle` ×10
+- `10.51 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 480×480 px — `/tmp/tmp7k91di51/c/w11_6/GT/clip_000`
+- `10.89 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 480×480 px — `/tmp/tmp7k91di51/c/w11_6/LQ/clip_000`
+- `10.89 s` ➡️ DDC called build(gt_root=…/w11_6/GT, lq_root=…/w11_6/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.01 s)
+- `10.90 s` ⬅️ DDC called sample(loader, 0) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×11, `rectangle` ×10
+- `10.90 s` 🔎 source 480×480, bars every 6/10 px: delivered 480×480, periods measured 6.0/10.0 px → scale across ×1.00, down ×1.00
+- `10.91 s` ⬅️ DDC called sample(loader, 0) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×11, `rectangle` ×11
+- `10.91 s` ⬅️ DDC called sample(loader, 1) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×12, `rectangle` ×11
+- `10.92 s` ⬅️ DDC called sample(loader, 2) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×12, `rectangle` ×12
+- `10.93 s` ⬅️ DDC called sample(loader, 3) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×13, `rectangle` ×12
+- `10.93 s` ⬅️ DDC called sample(loader, 4) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×13, `rectangle` ×13
+- `10.94 s` ⬅️ DDC called sample(loader, 5) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×14, `rectangle` ×13
+- `10.94 s` ⬅️ DDC called sample(loader, 6) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×14, `rectangle` ×14
+- `10.95 s` ⬅️ DDC called sample(loader, 7) → input (480, 480, 3) float32 in [0, 1]; GT (480, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×15, `rectangle` ×14
+- `11.40 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 480×640 px — `/tmp/tmp7k91di51/c/w34_6/GT/clip_000`
+- `11.75 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 480×640 px — `/tmp/tmp7k91di51/c/w34_6/LQ/clip_000`
+- `11.76 s` ➡️ DDC called build(gt_root=…/w34_6/GT, lq_root=…/w34_6/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.00 s)
+- `11.76 s` ⬅️ DDC called sample(loader, 0) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×15, `rectangle` ×15
+- `11.77 s` 🔎 source 640×480, bars every 6/10 px: delivered 640×480, periods measured 6.0/10.0 px → scale across ×1.00, down ×1.00
+- `11.77 s` ⬅️ DDC called sample(loader, 0) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×16, `irregular` ×15
+- `11.78 s` ⬅️ DDC called sample(loader, 1) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×16, `rectangle` ×16
+- `11.79 s` ⬅️ DDC called sample(loader, 2) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×17, `irregular` ×16
+- `11.79 s` ⬅️ DDC called sample(loader, 3) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×17, `rectangle` ×17
+- `11.80 s` ⬅️ DDC called sample(loader, 4) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×18, `irregular` ×17
+- `11.80 s` ⬅️ DDC called sample(loader, 5) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×18, `rectangle` ×18
+- `11.81 s` ⬅️ DDC called sample(loader, 6) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×19, `rectangle` ×18
+- `11.82 s` ⬅️ DDC called sample(loader, 7) → input (640, 480, 3) float32 in [0, 1]; GT (640, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×19, `rectangle` ×19
+- `12.26 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 480×854 px — `/tmp/tmp7k91di51/c/w916_6/GT/clip_000`
+- `12.71 s` 🧪 DDC wrote the content-scale (bars every 6 px across, 10 px down) fixture: 100 frame(s) of 480×854 px — `/tmp/tmp7k91di51/c/w916_6/LQ/clip_000`
+- `12.72 s` ➡️ DDC called build(gt_root=…/w916_6/GT, lq_root=…/w916_6/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 100 item(s) (0.00 s)
+- `12.73 s` ⬅️ DDC called sample(loader, 0) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×20, `irregular` ×19
+- `12.73 s` 🔎 source 854×480, bars every 6/10 px: delivered 854×480, periods measured 6.0/10.0 px → scale across ×1.00, down ×1.00
+- `12.74 s` ⬅️ DDC called sample(loader, 0) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×20, `rectangle` ×20
+- `12.75 s` ⬅️ DDC called sample(loader, 1) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×21, `irregular` ×20
+- `12.76 s` ⬅️ DDC called sample(loader, 2) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×21, `rectangle` ×21
+- `12.77 s` ⬅️ DDC called sample(loader, 3) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×22, `rectangle` ×21
+- `12.77 s` ⬅️ DDC called sample(loader, 4) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `irregular` ×22, `rectangle` ×22
+- `12.78 s` ⬅️ DDC called sample(loader, 5) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×23, `irregular` ×22
+- `12.79 s` ⬅️ DDC called sample(loader, 6) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×24, `irregular` ×22
+- `12.80 s` ⬅️ DDC called sample(loader, 7) → input (854, 480, 3) float32 in [0, 1]; GT (854, 480, 3) float32 in [0, 1] (0.01 s)
+  - operations recorded: `rectangle` ×24, `irregular` ×23
+- `14.16 s` 📝 profile, content: the content arrives at its original scale: the loader crops it or passes it through whole
+
+<a id="step-4"></a>
+## 4. Profile · frame window
+
+DDC writes a clip of 128 frames where every pixel of frame i is i, asks for 8 items of 5 frames and reads back the number of every delivered frame.
+
+- `14.16 s` 🎲 DDC seeded python.random, numpy.random, torch with 0
+- `14.16 s` 🧪 DDC wrote the frame-index (every pixel of frame i is i) fixture: 128 frame(s) of 64×64 px — `/tmp/tmp7k91di51/w/GT/clip_000`
+- `14.16 s` 🧪 DDC wrote the frame-index (every pixel of frame i is i) fixture: 128 frame(s) of 64×64 px — `/tmp/tmp7k91di51/w/LQ/clip_000`
+- `14.17 s` ➡️ DDC called build(gt_root=…/w/GT, lq_root=…/w/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 128 item(s) (0.00 s)
+- `14.17 s` ⬅️ DDC called sample(loader, 0) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×25, `irregular` ×23
+- `14.17 s` 🔎 draw 1: DDC read the frame numbers [127] in the delivered frames
+- `14.17 s` ⬅️ DDC called sample(loader, 1) → input (64, 64, 3) float32 in [0, 0.4941]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×25, `irregular` ×24
+- `14.17 s` 🔎 draw 2: DDC read the frame numbers [126] in the delivered frames
+- `14.17 s` ⬅️ DDC called sample(loader, 2) → input (64, 64, 3) float32 in [0, 0]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `irregular` ×25, `rectangle` ×25
+- `14.17 s` 🔎 draw 3: DDC read the frame numbers [125] in the delivered frames
+- `14.17 s` ⬅️ DDC called sample(loader, 3) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×26, `irregular` ×25
+- `14.17 s` 🔎 draw 4: DDC read the frame numbers [124] in the delivered frames
+- `14.17 s` ⬅️ DDC called sample(loader, 4) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×27, `irregular` ×25
+- `14.17 s` 🔎 draw 5: DDC read the frame numbers [123] in the delivered frames
+- `14.17 s` ⬅️ DDC called sample(loader, 5) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×28, `irregular` ×25
+- `14.17 s` 🔎 draw 6: DDC read the frame numbers [122] in the delivered frames
+- `14.17 s` ⬅️ DDC called sample(loader, 6) → input (64, 64, 3) float32 in [0, 0]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×28, `irregular` ×26
+- `14.17 s` 🔎 draw 7: DDC read the frame numbers [121] in the delivered frames
+- `14.17 s` ⬅️ DDC called sample(loader, 7) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×29, `irregular` ×26
+- `14.17 s` 🔎 draw 8: DDC read the frame numbers [120] in the delivered frames
+- `14.17 s` 📝 profile, window: 1 frame(s) per item; single image: there is no window to move
+
+<a id="step-5"></a>
+## 5. Profile · input source
+
+DDC stores a checkerboard as the degraded input and a flat grey as the GT, asks for 8 items and checks whether the checkerboard comes back (read) or not (made from the GT).
+
+- `14.17 s` 🎲 DDC seeded python.random, numpy.random, torch with 0
+- `14.18 s` 🧪 DDC wrote the flat grey ground-truth fixture: 128 frame(s) of 128×128 px — `/tmp/tmp7k91di51/i/GT/clip_000`
+- `14.19 s` 🧪 DDC wrote the checkerboard input fixture: 128 frame(s) of 128×128 px — `/tmp/tmp7k91di51/i/LQ/clip_000`
+- `14.20 s` ➡️ DDC called build(gt_root=…/i/GT, lq_root=…/i/LQ, num_frames=5, seed=0, use_precomputed_lq=True, train=True) → InpaintingTrainDataset with 128 item(s) (0.01 s)
+- `14.20 s` ⬅️ DDC called sample(loader, 0) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×30, `irregular` ×26
+- `14.20 s` 🔎 draw 1: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` ⬅️ DDC called sample(loader, 1) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×31, `irregular` ×26
+- `14.20 s` 🔎 draw 2: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` ⬅️ DDC called sample(loader, 2) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×32, `irregular` ×26
+- `14.20 s` 🔎 draw 3: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` ⬅️ DDC called sample(loader, 3) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×33, `irregular` ×26
+- `14.20 s` 🔎 draw 4: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` ⬅️ DDC called sample(loader, 4) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×33, `irregular` ×27
+- `14.20 s` 🔎 draw 5: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` ⬅️ DDC called sample(loader, 5) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×33, `irregular` ×28
+- `14.20 s` 🔎 draw 6: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` ⬅️ DDC called sample(loader, 6) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×34, `irregular` ×28
+- `14.20 s` 🔎 draw 7: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` ⬅️ DDC called sample(loader, 7) → input (128, 128, 3) float32 in [0, 0.502]; GT (128, 128, 3) float32 in [0.502, 0.502] (0.00 s)
+  - operations recorded: `rectangle` ×35, `irregular` ×28
+- `14.20 s` 🔎 draw 8: share of pure black + pure white pixels in the input = 0.00 (not the checkerboard)
+- `14.20 s` 📝 profile, input_source: the stored checkerboard was delivered in none of 8 draws
+
+<a id="step-6"></a>
+## 6. Profile · same items twice
+
+DDC asks for the same 8 items twice, setting the same seed before each, and compares the fingerprints of the two deliveries.
+
+- `14.21 s` 🧪 DDC wrote the frame-index (every pixel of frame i is i) fixture: 128 frame(s) of 64×64 px — `/tmp/tmp7k91di51/r/GT/clip_000`
+- `14.21 s` 🧪 DDC wrote the frame-index (every pixel of frame i is i) fixture: 128 frame(s) of 64×64 px — `/tmp/tmp7k91di51/r/LQ/clip_000`
+- `14.21 s` 🎲 DDC seeded python.random, numpy.random, torch with 0
+- `14.21 s` ➡️ DDC called build(gt_root=…/r/GT, lq_root=…/r/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 128 item(s) (0.00 s)
+- `14.21 s` ⬅️ DDC called sample(loader, 0) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×36, `irregular` ×28
+- `14.21 s` ⬅️ DDC called sample(loader, 1) → input (64, 64, 3) float32 in [0, 0.4941]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×36, `irregular` ×29
+- `14.21 s` ⬅️ DDC called sample(loader, 2) → input (64, 64, 3) float32 in [0, 0]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×36, `irregular` ×30
+- `14.21 s` ⬅️ DDC called sample(loader, 3) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×37, `irregular` ×30
+- `14.21 s` ⬅️ DDC called sample(loader, 4) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×38, `irregular` ×30
+- `14.21 s` ⬅️ DDC called sample(loader, 5) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×39, `irregular` ×30
+- `14.21 s` ⬅️ DDC called sample(loader, 6) → input (64, 64, 3) float32 in [0, 0]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×39, `irregular` ×31
+- `14.21 s` ⬅️ DDC called sample(loader, 7) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×40, `irregular` ×31
+- `14.21 s` 🔎 run 1: fingerprint of the 8 items delivered: 602fa49f35abdbd8
+- `14.21 s` 🎲 DDC seeded python.random, numpy.random, torch with 0
+- `14.21 s` ➡️ DDC called build(gt_root=…/r/GT, lq_root=…/r/LQ, num_frames=5, seed=0, use_precomputed_lq=False, train=True) → InpaintingTrainDataset with 128 item(s) (0.00 s)
+- `14.21 s` ⬅️ DDC called sample(loader, 0) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×41, `irregular` ×31
+- `14.22 s` ⬅️ DDC called sample(loader, 1) → input (64, 64, 3) float32 in [0, 0.4941]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×41, `irregular` ×32
+- `14.22 s` ⬅️ DDC called sample(loader, 2) → input (64, 64, 3) float32 in [0, 0]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×41, `irregular` ×33
+- `14.22 s` ⬅️ DDC called sample(loader, 3) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×42, `irregular` ×33
+- `14.22 s` ⬅️ DDC called sample(loader, 4) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×43, `irregular` ×33
+- `14.22 s` ⬅️ DDC called sample(loader, 5) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×44, `irregular` ×33
+- `14.22 s` ⬅️ DDC called sample(loader, 6) → input (64, 64, 3) float32 in [0, 0]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×44, `irregular` ×34
+- `14.22 s` ⬅️ DDC called sample(loader, 7) → input (64, 64, 3) float32 in [0, 1]; GT (64, 64, 3) float32 in [0, 1] (0.00 s)
+  - operations recorded: `rectangle` ×45, `irregular` ×34
+- `14.22 s` 🔎 run 2: fingerprint of the 8 items delivered: 602fa49f35abdbd8
+- `14.22 s` 📝 profile, repeat: the same 8 items asked for twice, with the same seed, came back identical

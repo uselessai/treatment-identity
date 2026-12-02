@@ -1,0 +1,3 @@
+check,status,declared,observed,source,message
+requirement:window,FAIL,moves,fixed,studies/loaders/mgfrofr/contract.yml,window: declared 'moves' (studies/loaders/mgfrofr/contract.yml); 5 frame(s) per item; the same window in all 8 draws
+requirement:operator_order,FAIL,random,fixed,studies/loaders/mgfrofr/contract.yml,operator_order: declared 'random' (studies/loaders/mgfrofr/contract.yml); every draw realised the same order

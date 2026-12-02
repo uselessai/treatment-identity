@@ -160,6 +160,22 @@ def loader_page(key: str, data: Path, csvs: dict, runs: dict) -> Path:
             reps = [f"[{w.name}]({rel(w, d)})" for w in written]
         rows.append([f"[{name}](results/{name})", what, " · ".join(reps)])
     md.append(_table(["Result", "What it holds", "Readable report"], rows) if rows else "No result.\n")
+    for rerun in sorted(res.glob("rerun_*")):
+        version = rerun.name.split("_", 1)[1]
+        rrows = []
+        for stem, what in (("profile", "what the loader delivers (profile)"),
+                           ("certificate", "the verdicts against the contract of the study")):
+            if (rerun / f"{stem}.json").exists():
+                rrows.append([what, f"[{stem}.md]({rel(rerun / (stem + '.md'), d)})",
+                              f"[{stem}.trace.md]({rel(rerun / (stem + '.trace.md'), d)})"
+                              if (rerun / f"{stem}.trace.md").exists() else "—",
+                              f"[{stem}.json]({rel(rerun / (stem + '.json'), d)})"])
+        if rrows:
+            md.append(f"\n**Run again with DDC {version}, step by step.** The commands of section 2 (adapter) were run "
+                      f"again with DDC {version}, which writes what it did, step by step, next to every report "
+                      f"(`.trace.md`; thumbnails left out). The results of the study above were written by release "
+                      f"1.14.0, before step-by-step records existed.\n")
+            md.append(_table(["", "Report", "Step by step", "Record"], rrows))
     adapter_profile = (res / "profile.adapter.json").exists()
     prof = read_json(res / "profile.adapter.json") or read_json(res / "profile.wizard.json")
     if prof:

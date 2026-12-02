@@ -18,7 +18,7 @@ What does not agree:
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `82419769cafc`; a git commit identifies one exact version of DDC's code in its repository)
 
 ### Can it be repeated?
 

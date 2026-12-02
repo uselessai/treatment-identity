@@ -17,13 +17,13 @@ What does not agree:
 ## This run
 
 - **DDC that wrote the record:** 1.14.0 (the release the studies were run with; records of this release do not name it themselves)
-- **DDC that wrote this report:** 1.17.1 (exact code: git commit `a100c087e6c6`; a git commit identifies one exact version of DDC's code in its repository)
+- **DDC that wrote this report:** 1.17.1 (exact code: git commit `82419769cafc`; a git commit identifies one exact version of DDC's code in its repository)
 
 ### Can it be repeated?
 
 DDC makes its own pictures the same way every time and, before each measurement, fixes the random generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random generator: the same seed gives the same sequence of random choices), here 0. On the same code, a run gives the same result.
 
-**Random generators DDC could not fix:** albumentations (library-internal RNG, outside random/numpy/torch seeds). What depends on them may change from one run to another; run again to confirm a verdict that depends on chance.
+**Named by the script that ran the check:** albumentations (library-internal RNG, outside random/numpy/torch seeds).
 
 A *fingerprint* is a short code computed from every value delivered: the same code means exactly the same data, a different code means that something changed. Another run that gives the same fingerprints delivered the same data.
 
