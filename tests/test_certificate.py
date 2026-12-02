@@ -71,8 +71,9 @@ class SeedingTests(unittest.TestCase):
         self.assertEqual(record["seed"], 1234)
         self.assertIn("python.random", record["seeded"])
         self.assertIn("numpy.random", record["seeded"])
-        # Naming the generator we cannot govern is part of the contract.
-        self.assertIn("albumentations", record["uncontrolled"])
+        # No fixed list of libraries: whether a loader draws outside these
+        # generators is measured (profile, "repeat"), not assumed.
+        self.assertNotIn("uncontrolled", record)
 
     def test_the_same_seed_gives_the_same_draws(self) -> None:
         import random

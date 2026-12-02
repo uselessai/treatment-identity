@@ -14,8 +14,10 @@ import numpy as np
 
 __all__ = ["seed_all", "UNCONTROLLED"]
 
-#: Generators known to ignore the seeds below, and why. A gate that depends on
-#: one of these cannot promise reproducibility, and says so in its evidence.
+#: Libraries known to keep a random generator of their own, which the seeds
+#: below do not reach. They are not reported for every run: the profile asks the
+#: loader for the same items twice and, only when the two deliveries differ,
+#: names those of these libraries that the loader called or loaded.
 UNCONTROLLED = {
     "albumentations": (
         "maintains its own generator, not derived from the Python, NumPy or "
@@ -52,7 +54,7 @@ def seed_all(seed: int) -> dict[str, object]:
             torch.cuda.manual_seed_all(seed)
             seeded.append("torch.cuda")
 
-    record = {"seed": seed, "seeded": seeded, "uncontrolled": sorted(UNCONTROLLED)}
+    record = {"seed": seed, "seeded": seeded}
     from . import trace
     trace.seed(record)
     return record

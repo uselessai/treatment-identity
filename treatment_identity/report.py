@@ -194,12 +194,30 @@ def _trust(doc: dict, json_path: Path, written_by: str | None = None) -> str:
            "generators of Python, NumPy and PyTorch with the same *seed* (the number that starts a random "
            "generator: the same seed gives the same sequence of random choices)"
            + (f", here {seed}" if seed is not None else "") + ". On the same code, a run gives the same result."]
+    same = prof.get("repeat") or {}
+    if same.get("same") is True:
+        rep.append(f"\n**Same items twice:** DDC asked for the same {same.get('draws')} items twice, setting the "
+                   "same seed before each, and got exactly the same data (fingerprints "
+                   f"`{same['fingerprints'][0]}` and `{same['fingerprints'][1]}`).")
+    elif same.get("same") is False:
+        called, loaded = same.get("libraries_called") or [], same.get("libraries_loaded") or []
+        rep.append(f"\n**Same items twice:** DDC asked for the same {same.get('draws')} items twice, setting the "
+                   "same seed before each, and got different data (fingerprints "
+                   f"`{same['fingerprints'][0]}` and `{same['fingerprints'][1]}`): something in the loader draws "
+                   "at random outside the generators DDC fixes."
+                   + (f" The loader called {', '.join(called)}, a library that keeps a random generator of its "
+                      "own: the probable cause." if called else
+                      f" The loader loaded {', '.join(loaded)}, a library that keeps a random generator of its own; "
+                      "its calls were not recorded, so this is a probable cause, not an observed one." if loaded else
+                      " No library known to keep its own generator was called or loaded; the cause is in the "
+                      "loader's code.")
+                   + " What depends on chance may change from one run to another; run again to confirm such a "
+                     "verdict.")
     unc = doc.get("uncontrolled_rng") or []
     if unc:
-        rep.append(f"\n**Random generators DDC could not fix:** {', '.join(unc)}. What depends on them may change "
-                   "from one run to another; run again to confirm a verdict that depends on chance.")
-    repeats = next((n.get("delivery repeats under the fixed seed") for n in prof.get("switched_settings") or []
-                    if isinstance(n, dict) and "delivery repeats under the fixed seed" in n), None)
+        rep.append(f"\n**Named by the script that ran the check:** {', '.join(unc)}.")
+    repeats = None if same else next((n.get("delivery repeats under the fixed seed") for n in prof.get("switched_settings") or []
+                                      if isinstance(n, dict) and "delivery repeats under the fixed seed" in n), None)
     if repeats is True:
         rep.append("\n**Same items twice:** DDC asked for the same items twice with the same seed and got exactly "
                    "the same data.")
@@ -401,6 +419,12 @@ def _profile_md(p: dict) -> str:
                                        f"**{o.get('order') or ('random' if (o.get('distinct_orders') or 0) > 1 else 'fixed')}**"])
         else:
             rows.append(["Operations", o.get("note", "not observed")])
+    rp = p.get("repeat") or {}
+    if rp.get("same") is not None:
+        cause = rp.get("libraries_called") or rp.get("libraries_loaded") or []
+        rows.append(["Same items twice, same seed", "**identical**: the run can be repeated" if rp["same"] else
+                     "**different**" + (f" (probable cause: {', '.join(cause)})" if cause else "")
+                     + ": what depends on chance may change between runs"])
     sw = [s for s in p.get("switched_settings") or [] if "setting" in s]
     if sw:
         changes = sum(s.get("effect") == "changes the delivery" for s in sw)

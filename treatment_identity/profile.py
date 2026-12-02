@@ -362,6 +362,50 @@ def observe_window(adapter, workdir: Path,
             "note": f"{n} frame(s) per item; {detalle}"}
 
 
+def _fingerprint(adapter, loader, draws: int) -> str:
+    import hashlib
+    digest = hashlib.sha256()
+    for i in range(draws):
+        sample = adapter.sample(loader, i)
+        for part in (sample.lq, sample.gt):
+            if part is not None:
+                digest.update(np.ascontiguousarray(np.asarray(part, dtype=np.float32)).tobytes())
+    return digest.hexdigest()[:16]
+
+
+def observe_repeat(adapter, workdir: Path, draws: int = WINDOW_DRAWS, seed: int = PROBE_SEED) -> dict:
+    """Whether the loader delivers exactly the same items twice under the same seed.
+
+    The loader is built twice on the frame-window fixture, the same seed set
+    before each, and asked for the same items; the fingerprints of the two
+    deliveries are compared. When they differ, the libraries known to keep a
+    random generator of their own that the loader called (calls recorded) or
+    loaded are named as the probable cause.
+    """
+    import sys
+    from .seeding import UNCONTROLLED
+    make_index_encoded(workdir / "GT", n_frames=128)
+    make_index_encoded(workdir / "LQ", n_frames=128)
+    spec = LoaderSpec(gt_root=workdir / "GT", lq_root=workdir / "LQ",
+                      num_frames=PROBE_FRAMES, seed=seed)
+    prints = []
+    for run in (1, 2):
+        seed_all(seed)
+        loader = adapter.build(spec)
+        prints.append(_fingerprint(adapter, loader, draws))
+        trace.reading(f"run {run}: fingerprint of the {draws} items delivered: {prints[-1]}")
+    same = prints[0] == prints[1]
+    out = {"same": same, "draws": draws, "fingerprints": prints}
+    if same:
+        out["note"] = f"the same {draws} items asked for twice, with the same seed, came back identical"
+        return out
+    loaded = [lib for lib in sorted(UNCONTROLLED) if lib in sys.modules]
+    out["libraries_loaded"] = loaded
+    out["note"] = (f"the same {draws} items asked for twice, with the same seed, came back different: "
+                   "something in the loader draws at random outside the generators DDC fixes")
+    return out
+
+
 def observe_input_source(adapter, workdir: Path) -> dict:
     """Whether the input is read from storage or manufactured from the target.
 
@@ -432,6 +476,9 @@ STEP = {
     "window": ("Profile · frame window",
                "DDC writes a clip of 128 frames where every pixel of frame i is i, asks for 8 items of 5 "
                "frames and reads back the number of every delivered frame."),
+    "repeat": ("Profile · same items twice",
+               "DDC asks for the same 8 items twice, setting the same seed before each, and compares the "
+               "fingerprints of the two deliveries."),
     "input_source": ("Profile · input source",
                      "DDC stores a checkerboard as the degraded input and a flat grey as the GT, asks for 8 "
                      "items and checks whether the checkerboard comes back (read) or not (made from the GT)."),
@@ -461,7 +508,8 @@ def describe_loader(adapter) -> dict:
                               ("operators", observe_operators, "o"),
                               ("content", observe_content, "c"),
                               ("window", observe_window, "w"),
-                              ("input_source", observe_input_source, "i")):
+                              ("input_source", observe_input_source, "i"),
+                              ("repeat", observe_repeat, "r")):
             trace.section(*STEP[name])
             try:
                 out[name] = fn(adapter, base / sub)
@@ -472,4 +520,15 @@ def describe_loader(adapter) -> dict:
             part = out[name]
             if isinstance(part, dict) and part.get("note"):
                 trace.note(f"profile, {name}: {part['note']}")
+    rep = out.get("repeat") or {}
+    if rep.get("same") is False:
+        from .seeding import UNCONTROLLED
+        called = sorted({op.split(".")[0] for op in ((out.get("operators") or {}).get("operations") or {})
+                         if op.split(".")[0] in UNCONTROLLED})
+        rep["libraries_called"] = called
+        cause = called or rep.get("libraries_loaded") or []
+        if cause:
+            rep["note"] += (f"; probable cause: {', '.join(cause)}, which keeps a random generator of its own, "
+                            + ("called by the loader" if called else "loaded by the loader (its calls were not recorded)"))
+            trace.note(f"profile, repeat: {rep['note']}")
     return out

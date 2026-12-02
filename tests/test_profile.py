@@ -155,3 +155,31 @@ class RecorderWrapTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _Unseeded(_Crops):
+    """The same loader, drawing its window from a generator DDC does not seed."""
+
+    name = "stand-in.unseeded"
+
+    def build(self, spec):
+        super().build(spec)
+        import random
+        self._rng = np.random.default_rng(random.SystemRandom().randrange(2 ** 32))
+        return self
+
+
+class RepeatTests(unittest.TestCase):
+    def test_a_seeded_loader_delivers_the_same_items_twice(self):
+        rep = describe_loader(_Crops())["repeat"]
+        self.assertTrue(rep["same"])
+        self.assertEqual(rep["fingerprints"][0], rep["fingerprints"][1])
+
+    def test_a_loader_with_its_own_generator_is_reported(self):
+        rep = describe_loader(_Unseeded())["repeat"]
+        self.assertFalse(rep["same"])
+        self.assertIn("outside the generators DDC fixes", rep["note"])
+
+    def test_no_fixed_list_of_libraries_in_the_seed_record(self):
+        from treatment_identity.seeding import seed_all
+        self.assertNotIn("uncontrolled", seed_all(0))
