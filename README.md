@@ -162,6 +162,19 @@ The profile alone, with no requirement, is
 with its report. The adapters of the
 article's sixteen loaders, in `studies/adapters/`, are worked examples.
 
+## Using DDC with an AI coding assistant
+
+An assistant that can read files and run commands (Claude Code, Codex CLI,
+Cursor's agent, Gemini CLI...) can connect DDC to your project and produce the
+report. Clone this repository, open the assistant where it can see both your
+project and the clone, and paste the prompt in
+[docs/USING_WITH_AI.md](docs/USING_WITH_AI.md) with your project's path,
+environment, training command and declared requirements.
+The assistant follows [AGENTS.md](AGENTS.md): it does not modify your project,
+takes the requirements from what you declare and not from what DDC observes,
+and reports failures instead of making them pass. Read the adapter and the
+contract it writes before trusting the verdicts.
+
 ## Ways to use DDC
 
 | | What you write | What you get | Machine time per run |
