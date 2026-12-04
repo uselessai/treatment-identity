@@ -15,6 +15,20 @@
 | see the wizard on every project of the article: the call, what had to be answered, what it printed and wrote | [`studies/wizard/README.md`](studies/wizard/README.md) |
 | see each architecture of the article: its contract, its results and reports, its commands | [`studies/loaders/`](studies/loaders/README.md), and the tables of the studies in [`studies/data_1.14.0/`](studies/data_1.14.0/README.md) |
 
+> **Release 1.17.1 (2026-12-04).** Reports for readers who do not know the
+> code: every profile and certificate report speaks of its own run only, in
+> plain words, with a summary, the frames of every item, and each technical
+> detail (versions, seeds, fingerprints, record fields) explained where it
+> appears. The profile asks the loader for the same 8 items twice with the same
+> seed and compares their fingerprints (`repeat`), so whether a loader repeats
+> itself is measured, not assumed. DDC can be run by an AI coding assistant:
+> [`AGENTS.md`](AGENTS.md) holds its rules and
+> [`docs/USING_WITH_AI.md`](docs/USING_WITH_AI.md) the prompt. Every
+> architecture of the article was run again with 1.17.1, through its adapter
+> and through the wizard (in copies of the projects), in
+> `studies/loaders/<loader>/results/rerun_1.17.1/`; the results of the
+> article's studies are unchanged.
+>
 > **Release 1.17.0 (2026-12-01).** A command line: `python -m treatment_identity
 > <command>` (or `treatment-identity <command>` once installed) with `profile`,
 > `check`, `wizard`, `report`, `selftest` and `requirements`, each with `--help`
@@ -113,7 +127,7 @@ runs on a CPU and trains nothing. Install it in the environment where the
 project you want to check already runs, since DDC builds that project's loader:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.0"
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.1"
 treatment-identity-selftest        # should end with "SELF-TEST PASSED"
 ```
 

@@ -6,6 +6,10 @@ title: "treatment-identity: verify that the treatment an experiment declares is 
 abstract: >-
   Eight CPU treatment-delivery gates probe the loader output declared by an
   experiment, and a separate geometry gate checks evaluation integrity.
+  Release 1.17.1 writes every report for readers who do not know the code,
+  measures whether the loader delivers the same items twice with the same
+  seed, and adds instructions and a prompt for running DDC with an AI coding
+  assistant; every architecture of the studies was run again with it.
   Release 1.17.0 adds a command line (profile, check, wizard, report,
   selftest, requirements) with help and examples, one output folder per run,
   a guide to every requirement a contract can declare, one folder per
@@ -36,8 +40,8 @@ abstract: >-
   exposed; it carried the 2026-09-08 review corrections.
 type: software
 license: MIT
-version: 1.17.0
-date-released: "2026-12-01"
+version: 1.17.1
+date-released: "2026-12-04"
 repository-code: "https://github.com/uselessai/treatment-identity"
 doi: "10.5281/zenodo.21633585"
 identifiers:
