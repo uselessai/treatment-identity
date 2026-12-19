@@ -3,7 +3,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
-CONDA_BIN="${CONDA_BIN:-/home/laura/miniconda3/bin/conda}"
+CONDA_BIN="${CONDA_BIN:-${CONDA_EXE:-conda}}"
 
 if [[ $# -lt 1 || $# -gt 2 || "$1" != /* ]]; then
   echo "usage: $0 /absolute/path/to/new/environment [/absolute/path/to/results]" >&2

@@ -41,8 +41,9 @@ from pathlib import Path
 
 import cv2
 import numpy as np
+from _paths import project  # noqa: E402
 
-KAIR_ROOT = Path("/home/laura/02ImproveData/zKAIR")       # executed code: fc1732f4a451
+KAIR_ROOT = project("zKAIR")       # executed code: fc1732f4a451
 
 from treatment_identity.adapter import LoaderSpec, Sample  # noqa: E402
 

@@ -77,6 +77,13 @@ python studies/make_reports.py --data studies/data_1.14.0
 
 ## Commands
 
+The inspected projects are separate clones, all in one folder. The adapters
+and campaigns look for them in `DDC_PROJECTS`, or, without it, in the folder
+that holds the folder this repository was cloned into
+(`studies/adapters/_paths.py`). The wizard's trials and reruns read the paths
+of the machine that runs them from `studies/wizard/paths.local.env`, which is
+not in git: copy `studies/wizard/paths.example.env` beside it and fill it in.
+
 ```bash
 export CUDA_VISIBLE_DEVICES= OMP_NUM_THREADS=1
 taskset -c 4 python studies/campaign_M_seeded_defects.py --seeds 20 --out studies/data_1.14.0

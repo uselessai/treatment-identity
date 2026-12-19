@@ -11,9 +11,10 @@
 # Answers a person gives come from studies/loaders/<key>/person.wizard.json; nothing else is prepared but the
 # environment.
 cd "$(dirname "$0")/../.."
-H=/home/DATA/laura/02ImproveData/ddc_wizard_heldout
-C=/home/laura/miniconda3/envs
-ENVS=/home/DATA/laura/02ImproveData/ddc_wizard_envs
+# H, C and ENVS: paths of the machine, in studies/wizard/paths.local.env
+# (not in git; copy paths.example.env beside it and fill it in)
+. studies/wizard/paths.local.env
+: "${H:?}" "${C:?}" "${ENVS:?}"
 P=$C/ddc_ext/bin/python
 # No terminal for the wizard: its questions go to <key>.questions.json and the
 # answers a person gives to studies/loaders/<key>/person.wizard.json, as in an unattended run. (Under

@@ -13,6 +13,8 @@ Provenance of every contract value is given beside it: ``yml:N`` is a line of
 ``paper`` is Section 4.1 of arXiv:2101.04061.
 """
 
+from _paths import project
+
 KEY = "gfpgan"
 
 
@@ -20,7 +22,7 @@ def entry(h):
     return dict(
         module="adapters_gfpgan",
         cls="GfpganAdapter",
-        root=h.Path("/home/laura/02ImproveData/zGFPGAN"),
+        root=project("zGFPGAN"),
         note="GFPGAN FFHQDegradationDataset; blind face restoration whose loader "
              "builds its input online from the target through the paper's "
              "degradation model, on the installed basicsr rather than a "

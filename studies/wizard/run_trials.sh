@@ -9,9 +9,10 @@
 # Commands run without a GPU; where a script requests one, the usual option
 # for a CPU run is given.
 cd "$(dirname "$0")/../.."
-Z=/home/laura/02ImproveData
-C=/home/laura/miniconda3/envs
-ENVS=/home/DATA/laura/02ImproveData/ddc_wizard_envs
+# Z, C, ENVS and O: paths of the machine, in studies/wizard/paths.local.env
+# (not in git; copy paths.example.env beside it and fill it in)
+. studies/wizard/paths.local.env
+: "${Z:?}" "${C:?}" "${ENVS:?}" "${O:?}"
 P=$C/ddc_ext/bin/python
 # No terminal for the wizard: its questions go to <key>.questions.json and the
 # answers a person gives to studies/loaders/<key>/person.wizard.json, as in an unattended run. (Under
@@ -48,7 +49,6 @@ PY_FOR=$C/diffueraser/bin/python EXTRA_PATH=$ENVS/env39 t diffueraser $Z/zDiffuE
 # clones themselves stay clean); the noise bank of their degradation is linked
 # into each copy, and contracts/<key>.yml adds the requirement no
 # configuration states.
-O=/home/DATA/laura/02ImproveData/ddc_wizard_projects
 # DART, in a copy of its clone and of AbsoluteDegradation (data linked), with
 # the clone's own environment
 PY_FOR=$O/zDART/repo/.venv/bin/python EXTRA_PATH=$ENVS/env312 t dart $O/zDART/repo -- \

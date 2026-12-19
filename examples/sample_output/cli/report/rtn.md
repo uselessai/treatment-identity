@@ -884,7 +884,7 @@ Order seen: `sharpen → blur → downsample → noise → jpeg → color_jitter
 |---|---|---|
 | Requirements judged | RTN native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy | where the requirements come from |
 | Written on | 2026-11-03T14:23:49.796037+00:00 | date and time of the run, in universal time (UTC) |
-| Project | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/Bringing-Old-Films-Back-to-Life | the folder or repository of the project checked |
+| Project | /path/to/pristine/Bringing-Old-Films-Back-to-Life | the folder or repository of the project checked |
 | Project version | 54df59417c9c428c59d38327cc8eb424af6b4b0c | git commit of the project: the exact version of its code |
 | Project changed locally | false | true if the project's code had changes not saved in git |
 | Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |

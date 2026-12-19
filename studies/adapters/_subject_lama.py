@@ -3,6 +3,8 @@ training configuration ``configs/training/lama-fourier-celeba.yaml``, whose
 data is ``configs/training/data/abl-04-256-mh-dist-celeba.yaml``. Line
 references below are to the subject at commit 786f5936b27f."""
 
+from _paths import project
+
 KEY = "lama"
 
 
@@ -10,7 +12,7 @@ def entry(h):
     return dict(
         module="adapters_lama",
         cls="LamaAdapter",
-        root=h.Path("/home/laura/02ImproveData/zLaMa"),
+        root=project("zLaMa"),
         note="LaMa InpaintingTrainDataset (CelebA-HQ data config); an "
              "inpainting loader whose treatment is a mask it generates per "
              "item from a weighted mixture of mask kinds, not a degradation",

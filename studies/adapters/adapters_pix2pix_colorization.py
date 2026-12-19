@@ -39,9 +39,10 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import numpy as np
+from _paths import project  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-PIX2PIX_ROOT = Path("/home/laura/02ImproveData/zpix2pix")
+PIX2PIX_ROOT = project("zpix2pix")
 
 for base in (HERE, *HERE.parents):
     for cand in (base, base / "treatment_identity"):

@@ -3,7 +3,7 @@
   "expected_treatment": "RTN native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy",
   "schema": "treatment-certificate/1.3",
   "created_utc": "2026-11-03T14:23:49.796037+00:00",
-  "repository": "/tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/Bringing-Old-Films-Back-to-Life",
+  "repository": "/path/to/pristine/Bringing-Old-Films-Back-to-Life",
   "commit": "54df59417c9c428c59d38327cc8eb424af6b4b0c",
   "working_tree_dirty": false,
   "branch_reached": "online_generator",

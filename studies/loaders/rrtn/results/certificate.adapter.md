@@ -896,7 +896,7 @@ Order seen: `sharpen → blur → downsample → noise → jpeg → color_jitter
 |---|---|---|
 | Requirements judged | RRTN native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy | where the requirements come from |
 | Written on | 2026-11-03T14:24:16.129326+00:00 | date and time of the run, in universal time (UTC) |
-| Project | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/RRTN-old-film-restoration | the folder or repository of the project checked |
+| Project | /path/to/pristine/RRTN-old-film-restoration | the folder or repository of the project checked |
 | Project version | 832495f24555bc2470cf09f60e9c0b10f33bdaa3 | git commit of the project: the exact version of its code |
 | Project changed locally | false | true if the project's code had changes not saved in git |
 | Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |

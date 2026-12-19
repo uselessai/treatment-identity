@@ -10,13 +10,32 @@ The projects themselves are not touched."""
 import json, os, re, shlex, shutil, subprocess, sys, time
 from pathlib import Path
 
-REPO = Path("/home/laura/02ImproveData/github/treatment-identity")
+REPO = Path(__file__).resolve().parents[2]
+
+
+def local_paths() -> dict:
+    """Paths of this machine, from studies/wizard/paths.local.env (not in git)."""
+    f = REPO / "studies/wizard/paths.local.env"
+    if not f.exists():
+        sys.exit(f"missing {f}: copy paths.example.env beside it and fill it in")
+    found = {}
+    for line in f.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            if v.strip():
+                found[k.strip()] = v.strip().strip('"')
+    missing = [k for k in ("Z", "O", "H", "C", "ENVS") if k not in found]
+    if missing:
+        sys.exit(f"{f} does not give {', '.join(missing)}")
+    return found
+
+
+LOCAL = local_paths()
 S = Path(sys.argv[1]); MIRROR = S / "mirror"; MIRROR.mkdir(exist_ok=True)
 ONLY = set(sys.argv[2:])
 VER = "1.17.1"
-VARS = {"Z": "/home/laura/02ImproveData", "O": "/home/DATA/laura/02ImproveData/ddc_wizard_projects",
-        "H": "/home/DATA/laura/02ImproveData/ddc_wizard_heldout", "C": "/home/laura/miniconda3/envs",
-        "ENVS": "/home/DATA/laura/02ImproveData/ddc_wizard_envs"}
+VARS = {k: LOCAL[k] for k in ("Z", "O", "H", "C", "ENVS")}
 VARS["P"] = VARS["C"] + "/ddc_ext/bin/python"
 expand = lambda t: re.sub(r"\$(\w+)", lambda m: VARS.get(m.group(1), m.group(0)), t)  # noqa: E731
 
@@ -41,7 +60,7 @@ def root_of(d):
 
 TEXT = (".txt", ".json", ".csv", ".yml", ".yaml")
 #: folders outside a project that its command reads (Uformer: --train_dir ../datasets/...)
-OUTSIDE = {"uformer": ["/home/DATA/laura/02ImproveData/datasets"]}
+OUTSIDE = {"uformer": [LOCAL["DATASETS"]]} if "DATASETS" in LOCAL else {}
 
 
 def mirror(root):
@@ -83,8 +102,9 @@ for key, d, pre, env_vars, cmd in runs:
     root = root_of(d); real = os.path.realpath(root)
     t0 = time.time()
     dst = mirror(root)
-    pairs = {real: str(dst), root: str(dst),
-             root.replace("/home/laura/02ImproveData/", "/home/DATA/laura/02ImproveData/"): str(dst)}
+    pairs = {real: str(dst), root: str(dst)}
+    if "Z_ALIAS" in LOCAL:          # the same project written under the folder's other name
+        pairs[root.replace(VARS["Z"] + "/", LOCAL["Z_ALIAS"] + "/")] = str(dst)
     for extra in OUTSIDE.get(key, []):
         pairs[extra] = str(mirror(extra))
     order = sorted(pairs, key=len, reverse=True)

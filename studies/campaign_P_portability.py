@@ -23,7 +23,7 @@ Response variables per subject:
                              --repeats timings (min and max also recorded)
     gates_applicable         gates that ran, versus those the subject cannot support
 
-Outputs (under ``revistas/claude/data/``):
+Outputs (in ``--out DIR``; by default ``data/`` beside this script, or one level up):
     P_portability_matrix.csv     subject x gate
     P_effort.csv                 one row per subject
     P_summary.json
@@ -126,6 +126,7 @@ from treatment_identity import (ContentContract, StreamContract,    # noqa: E402
 import numpy as np                                                 # noqa: E402
 from treatment_identity.checks import CheckResult, SKIP        # noqa: E402
 from treatment_identity.adapter import CallRecorder, LoaderSpec                # noqa: E402
+from _paths import project  # noqa: E402
 
 
 def _rgb_contract(value_range: tuple[float, float], *,
@@ -155,7 +156,7 @@ SUBJECTS = {
         declared_shape=(256, 256),
         module="adapters_kair_video",
         cls="KairVideoTrainAdapter",
-        root=Path("/home/laura/02ImproveData/zKAIR"),
+        root=project("zKAIR"),
         note="KAIR VideoRecurrentTrainDataset; recurrent video training loader, "
              "unrelated project, own meta-info convention",
         # Stated explicitly: the historical campaign evaluated this subject
@@ -168,7 +169,7 @@ SUBJECTS = {
         declared_shape=(320, 320),
         module="adapters_kair_blindsr",
         cls="KairBlindSRAdapter",
-        root=Path("/home/laura/02ImproveData/zKAIR"),
+        root=project("zKAIR"),
         note="KAIR DatasetBlindSR; the BSRGAN degradation pipeline, which "
              "composes a randomised operator sequence -- the subject that "
              "exercises operator_trace",
@@ -192,7 +193,7 @@ SUBJECTS = {
         declared_shape=(128, 128),
         module="adapters_uformer",
         cls="UformerAdapter",
-        root=Path("/home/laura/02ImproveData/zUformer"),
+        root=project("zUformer"),
         note="Uformer DataLoaderTrain; paired pre-rendered restoration loader "
              "from an unrelated group, with no BasicSR dependency",
         declared_policy="fixed",
@@ -205,7 +206,7 @@ SUBJECTS = {
         declared_shape=(128, 128),
         module="adapters_mprnet",
         cls="MprnetAdapter",
-        root=Path("/home/laura/02ImproveData/zMPRNet"),
+        root=project("zMPRNet"),
         note="MPRNet DataLoaderTrain (denoising); a second, independent "
              "codebase that arrived at the same paired input convention",
         declared_policy="fixed",
@@ -218,7 +219,7 @@ SUBJECTS = {
         declared_shape=(256, 256),
         module="adapters_zerodce",
         cls="ZeroDceAdapter",
-        root=Path("/home/laura/02ImproveData/zZero-DCE"),
+        root=project("zZero-DCE"),
         note="Zero-DCE lowlight_loader; zero-reference, so it has NO target at "
              "all -- the subject the contract vocabulary may not fit",
         declared_policy="fixed",
@@ -234,7 +235,7 @@ SUBJECTS = {
     "mmagic": dict(
         module="adapters_mmagic",
         cls="MmagicFramesAdapter",
-        root=Path("/home/laura/02ImproveData/zmmagic"),
+        root=project("zmmagic"),
         note="MMagic BasicFramesDataset; OpenMMLab, a different ecosystem with "
              "its own registry and pipeline. Added to exercise temporal_window "
              "outside the audited family on more than one subject",
@@ -248,7 +249,7 @@ SUBJECTS = {
         declared_shape=(256, 256),
         module="adapters_pix2pix_colorization",
         cls="Pix2pixColorizationAdapter",
-        root=Path("/home/laura/02ImproveData/zpix2pix"),
+        root=project("zpix2pix"),
         note="pix2pix ColorizationDataset; the second external subject that "
              "MANUFACTURES its input online from the target rather than "
              "reading a pre-rendered pair, and the only one outside the "
@@ -267,7 +268,7 @@ SUBJECTS = {
         declared_shape=(384, 384),
         module="adapters_restormer",
         cls="RestormerAdapter",
-        root=Path("/home/laura/02ImproveData/zRestormer"),
+        root=project("zRestormer"),
         note="Restormer Dataset_PairedImage; a vendored BasicSR whose package "
              "__init__ the repository does not track, so a clean clone imports "
              "a different installed basicsr instead",
@@ -280,7 +281,7 @@ SUBJECTS = {
         declared_shape=(256, 256),
         module="adapters_ddcolor_lab",
         cls="DDColorLabAdapter",
-        root=Path("/home/laura/02ImproveData/zDDColor"),
+        root=project("zDDColor"),
         note="DDColor LabDataset; a colourisation loader that manufactures its "
              "input from the target and exposes CutMix and FMix as treatment "
              "switches it ships turned off",
@@ -307,7 +308,7 @@ SUBJECTS = {
         declared_shape=(256, 256),
         module="adapters_basicsr_reds",
         cls="BasicSRRedsAdapter",
-        root=Path("/home/laura/02ImproveData/zBasicSR"),
+        root=project("zBasicSR"),
         note="BasicSR REDSDataset; the most widely reused video training loader "
              "in restoration. Included for reach, and as a concordance check "
              "against subject 1, which descends from it",

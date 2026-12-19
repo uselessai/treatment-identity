@@ -10,6 +10,8 @@ Every expected value below names where it was read. Line numbers refer to the
 pinned commit e870e79321c3.
 """
 
+from _paths import project
+
 KEY = "propainter"
 
 
@@ -17,7 +19,7 @@ def entry(h):
     return dict(
         module="adapters_propainter",
         cls="ProPainterAdapter",
-        root=h.Path("/home/laura/02ImproveData/zProPainter"),
+        root=project("zProPainter"),
         note="ProPainter TrainDataset; video inpainting with an online moving "
              "mask, a local-plus-reference window and a full-frame resize",
         # (H, W) = (h, w) of configs/train_propainter.json:8-9; README.md:224

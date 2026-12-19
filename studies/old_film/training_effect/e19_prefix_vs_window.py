@@ -47,13 +47,15 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-ROOT = Path("/home/laura/02ImproveData")
+#: The workspace the campaign ran in (the RTN clone, the frozen bank, the
+#: manuscript's folders), and the Python of RTN's environment.
+ROOT = Path(os.environ.get("E19_ROOT", "/path/to/workspace"))
 RTN = ROOT / "zBringing-Old-Films-Back-to-Life"
 PAPER = ROOT / "paper"
 PROTOCOL = PAPER / "treatment_identity"
 LOGS = PAPER / "logs"
 CERTS = PAPER / "data" / "e19_certificates"
-PY = "/home/laura/miniconda3/envs/rrtn/bin/python"
+PY = os.environ.get("E19_PYTHON", sys.executable)
 
 # Both arms consume this frozen bank, byte for byte.
 DATA_GT = ROOT / "cross_train_data_20260520_142038" / "rtn" / "GT" / "train"

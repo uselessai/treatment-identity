@@ -3,6 +3,8 @@ Transformer), under its training configuration ``configs/train.yaml``, with
 AbsoluteDegradation v1.0.0 for the online degradation. DART runs in its own
 environment, so this subject is profiled with that environment's Python."""
 
+from _paths import project
+
 KEY = "dart"
 
 
@@ -13,7 +15,7 @@ def entry(h):
         # default set of Study 3.
         own_environment=True,
         cls="DartAdapter",
-        root=h.Path("/home/laura/02ImproveData/zDART/repo"),
+        root=project("zDART", "repo"),
         note="DART VideoFrameSequenceDataset; old-film restoration whose loader "
              "degrades clean clips on the fly with AbsoluteDegradation and also "
              "delivers a mask of the defects",

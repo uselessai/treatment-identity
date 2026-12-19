@@ -34,6 +34,7 @@ sys.path.insert(0, str(HERE / "adapters"))
 from treatment_identity.checks import check_separability   # noqa: E402
 from treatment_identity.fixtures import make_pair          # noqa: E402
 from treatment_identity.seeding import seed_all            # noqa: E402
+from _paths import project  # noqa: E402
 
 # --------------------------------------------------------------------------
 # Subjects. ``arms`` are two option overrides the subject itself distinguishes;
@@ -42,7 +43,7 @@ from treatment_identity.seeding import seed_all            # noqa: E402
 SUBJECTS = {
     "kair_blindsr_degradation": dict(
         module="adapters_kair_blindsr", cls="KairBlindSRAdapter",
-        root=Path("/home/laura/02ImproveData/zKAIR"),
+        root=project("zKAIR"),
         arm_a=("bsrgan", {"degradation_type": "bsrgan"}),
         arm_b=("bsrgan_plus", {"degradation_type": "bsrgan_plus"}),
         declared_by="zKAIR/data/dataset_blindsr.py:69-79 dispatches the two "
@@ -52,7 +53,7 @@ SUBJECTS = {
     ),
     "kair_blindsr_sharp": dict(
         module="adapters_kair_blindsr", cls="KairBlindSRAdapter",
-        root=Path("/home/laura/02ImproveData/zKAIR"),
+        root=project("zKAIR"),
         arm_a=("use_sharp=False", {"degradation_type": "bsrgan_plus",
                                    "use_sharp": False}),
         arm_b=("use_sharp=True", {"degradation_type": "bsrgan_plus",

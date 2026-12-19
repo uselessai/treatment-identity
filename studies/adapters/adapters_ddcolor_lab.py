@@ -34,8 +34,9 @@ for base in (HERE, *HERE.parents):
             break
 
 from treatment_identity.adapter import LoaderSpec, Sample  # noqa: E402
+from _paths import project  # noqa: E402
 
-DDCOLOR_ROOT = Path("/home/laura/02ImproveData/zDDColor")
+DDCOLOR_ROOT = project("zDDColor")
 
 
 class DDColorLabAdapter:

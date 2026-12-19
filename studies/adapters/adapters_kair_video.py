@@ -26,8 +26,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from _paths import project  # noqa: E402
 
-KAIR_ROOT = Path("/home/laura/02ImproveData/zKAIR")
+KAIR_ROOT = project("zKAIR")
 
 from treatment_identity.adapter import LoaderSpec, Sample  # noqa: E402
 

@@ -18,3 +18,6 @@ certificates/
 # the wizard trials write straight into studies/loaders/<loader>/ (studies/wizard/trial.py)
 studies/loaders/*/answers.wizard.created.txt
 studies/wizard/wizard_summary.csv
+
+# paths of the machine that runs the wizard trials (studies/wizard/paths.example.env)
+studies/wizard/paths.local.env

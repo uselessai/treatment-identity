@@ -12,6 +12,8 @@ Every expected value below states where it was read. Nothing here was set
 after seeing a gate's output.
 """
 
+from _paths import project
+
 KEY = "diffueraser"
 
 
@@ -19,7 +21,7 @@ def entry(h):
     return dict(
         module="adapters_diffueraser",
         cls="DiffuEraserAdapter",
-        root=h.Path("/home/laura/02ImproveData/zDiffuEraser/repo"),
+        root=project("zDiffuEraser", "repo"),
         note="DiffuEraser TrainDataset; diffusion video inpainting whose mask "
              "generator is ProPainter's, copied verbatim, inside a loader of "
              "its own that decodes videos and builds the masked input itself",

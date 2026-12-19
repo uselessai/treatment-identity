@@ -25,8 +25,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from _paths import project  # noqa: E402
 
-BASICSR_ROOT = Path("/home/laura/02ImproveData/zBasicSR")
+BASICSR_ROOT = project("zBasicSR")
 
 from treatment_identity.adapter import LoaderSpec, Sample  # noqa: E402
 

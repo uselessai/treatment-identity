@@ -1,4 +1,4 @@
-== /home/laura/miniconda3/envs/ddc_ext/bin/python studies/old_film/repeat_draws.py --repos /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine --bank /home/DATA/laura/02ImproveData/zMambaOFR/noise_data --draws 100 --seeds 5
+== /home/laura/miniconda3/envs/ddc_ext/bin/python studies/old_film/repeat_draws.py --repos /path/to/pristine --bank /home/DATA/laura/02ImproveData/zMambaOFR/noise_data --draws 100 --seeds 5
 2026-11-03 14:25:23,623 INFO: Temporal augmentation interval list: [1]; Random reverse is False.
 2026-11-03 14:25:36,457 INFO: Temporal augmentation interval list: [1]; Random reverse is False.
 2026-11-03 14:25:47,969 INFO: Temporal augmentation interval list: [1]; Random reverse is False.

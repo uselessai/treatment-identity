@@ -14,6 +14,8 @@ refer to KAIR ``options/vrt/001_train_vrt_videosr_bi_reds_6frames.json``
 unless another file is named.
 """
 
+from _paths import project
+
 KEY = "vrt"
 
 
@@ -21,7 +23,7 @@ def entry(h):
     return dict(
         module="adapters_vrt",
         cls="VrtTrainAdapter",
-        root=h.Path("/home/laura/02ImproveData/zVRT"),
+        root=project("zVRT"),
         note="VRT video SR x4 on REDS (6 frames); VRT ships no training loader "
              "and trains through KAIR fc1732f4a451 VideoRecurrentTrainDataset "
              "under KAIR options/vrt/001 -- the kair_video class under the "

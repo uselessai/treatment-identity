@@ -3,7 +3,7 @@
   "expected_treatment": "MambaOFR native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy",
   "schema": "treatment-certificate/1.3",
   "created_utc": "2026-11-03T14:24:37.958085+00:00",
-  "repository": "/tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/MambaOFR",
+  "repository": "/path/to/pristine/MambaOFR",
   "commit": "0a53f6dc9379cc3adee9b01cb13d8b678637d808",
   "working_tree_dirty": false,
   "branch_reached": "online_generator",

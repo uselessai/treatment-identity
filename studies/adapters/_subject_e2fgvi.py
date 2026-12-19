@@ -12,6 +12,8 @@ publication states, with its source; where only the code says it, that is said.
 Inpainting", arXiv:2204.02663, Appendix A ("Training details") unless noted.
 """
 
+from _paths import project
+
 KEY = "e2fgvi"
 
 
@@ -19,7 +21,7 @@ def entry(h):
     return dict(
         module="adapters_e2fgvi",
         cls="E2fgviAdapter",
-        root=h.Path("/home/laura/02ImproveData/zE2FGVI"),
+        root=project("zE2FGVI"),
         note="E2FGVI TrainDataset; video inpainting whose window is 5 "
              "consecutive local frames plus 3 randomly sampled reference "
              "frames, with an online clip mask as its treatment",

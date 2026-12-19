@@ -51,9 +51,10 @@ import types
 from pathlib import Path
 
 import numpy as np
+from _paths import project  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-DIFFUERASER_ROOT = Path("/home/laura/02ImproveData/zDiffuEraser/repo")
+DIFFUERASER_ROOT = project("zDiffuEraser", "repo")
 # The scripts name weights/stable-diffusion-v1-5 relative to the repository;
 # in this checkout the weights folder sits beside it. Only the tokenizer files
 # are read.

@@ -39,9 +39,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from _paths import project  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-LAMA_ROOT = Path("/home/laura/02ImproveData/zLaMa")
+LAMA_ROOT = project("zLaMa")
 DATA_CONFIG = "configs/training/data/abl-04-256-mh-dist-celeba.yaml"
 
 for base in (HERE, *HERE.parents):

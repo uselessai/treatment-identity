@@ -12,7 +12,7 @@ script turns it into a measurement:
   * content mutations that alter channel meaning or numerical convention;
   * and the full off-target response matrix that bounds gate specificity.
 
-Outputs (under ``revistas/claude/data/``):
+Outputs (in ``--out DIR``; by default ``data/`` beside this script, or one level up):
     M_seeded_defects_matrix.csv   defect x gate, one row per pair
     M_gate_cost.csv               per-gate wall clock over all runs
     M_false_alarms.csv            conforming loader over N fixture seeds

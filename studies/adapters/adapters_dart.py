@@ -24,10 +24,11 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from _paths import project  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-DART_ROOT = Path("/home/laura/02ImproveData/zDART/repo")
-DEGRADATION_ROOT = Path("/home/laura/02ImproveData/zDART/AbsoluteDegradation")
+DART_ROOT = project("zDART", "repo")
+DEGRADATION_ROOT = project("zDART", "AbsoluteDegradation")
 for base in (HERE, *HERE.parents):
     if (base / "treatment_identity" / "__init__.py").exists():
         sys.path.insert(0, str(base))

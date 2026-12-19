@@ -239,7 +239,27 @@ HOW = {"given up front": "written by the person before the run",
        "needs a person": "not answered: the run stopped here",
        "without asking": "not asked: the wizard was sure and used what it detected",
        "found": "not asked: found by the wizard and written to the answers file"}
-STUDY_ROOT = "/home/DATA/laura/02ImproveData/"
+
+
+def _study_paths() -> tuple[str, str]:
+    """The study machine's project folder and conda envs folder, as recorded runs wrote them.
+
+    They come from studies/wizard/paths.local.env (not in git; see
+    paths.example.env). Without it no path is shortened.
+    """
+    f = Path(__file__).resolve().parent / "wizard" / "paths.local.env"
+    found = {}
+    if f.exists():
+        for line in f.read_text().splitlines():
+            if "=" in line and not line.lstrip().startswith("#"):
+                k, v = line.split("=", 1)
+                found[k.strip()] = v.strip().strip('"')
+    root = found.get("Z_ALIAS") or found.get("Z") or "\0no study root"
+    envs = found.get("C") or "\0no conda envs"
+    return root.rstrip("/") + "/", envs.rstrip("/") + "/"
+
+
+STUDY_ROOT, STUDY_ENVS = _study_paths()
 
 
 def short_path(text: str) -> str:
@@ -252,7 +272,7 @@ def short_path(text: str) -> str:
     # files of this repository, where they are now
     text = re.sub(r"studies/wizard/([\w.-]+)\.created\.txt", r"studies/loaders/\1/results/created.wizard.txt", text)
     text = re.sub(r"studies/wizard/contracts/([\w.-]+)\.yml", r"studies/loaders/\1/contract.yml", text)
-    return text.replace("/home/laura/miniconda3/envs/", "<conda envs>/")
+    return text.replace(STUDY_ENVS, "<conda envs>/")
 
 
 def _answer_cell(key: str, answers: dict, how: str) -> str:

@@ -885,7 +885,7 @@ Order seen: `sharpen → blur → downsample → noise → jpeg → color_jitter
 |---|---|---|
 | Requirements judged | MambaOFR native degradation regime; no pre-computed branch declared; windowed temporal sampling; target transformation unspecified in the frozen corpus; fixed-probe operator-variation audit policy | where the requirements come from |
 | Written on | 2026-11-03T14:24:37.958085+00:00 | date and time of the run, in universal time (UTC) |
-| Project | /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine/MambaOFR | the folder or repository of the project checked |
+| Project | /path/to/pristine/MambaOFR | the folder or repository of the project checked |
 | Project version | 0a53f6dc9379cc3adee9b01cb13d8b678637d808 | git commit of the project: the exact version of its code |
 | Project changed locally | false | true if the project's code had changes not saved in git |
 | Record format | treatment-certificate/1.3 | the name of the format of the JSON record, so that programs can read it |

@@ -27,9 +27,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from _paths import project  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-MMAGIC_ROOT = Path("/home/laura/02ImproveData/zmmagic")
+MMAGIC_ROOT = project("zmmagic")
 
 for base in (HERE, *HERE.parents):
     for cand in (base, base / "treatment_identity"):

@@ -17,9 +17,10 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from _paths import project  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-UFORMER_ROOT = Path("/home/laura/02ImproveData/zUformer")
+UFORMER_ROOT = project("zUformer")
 
 for base in (HERE, *HERE.parents):
     for cand in (base, base / "treatment_identity"):

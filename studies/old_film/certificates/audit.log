@@ -1,4 +1,4 @@
-== /home/laura/miniconda3/envs/ddc_ext/bin/python studies/old_film/audit_vp_lineage.py --repos /tmp/claude-1001/-home-laura/45c51082-565b-4b59-a489-041303b1129b/scratchpad/pristine --bank /home/DATA/laura/02ImproveData/zMambaOFR/noise_data --out studies/old_film/certificates/released
+== /home/laura/miniconda3/envs/ddc_ext/bin/python studies/old_film/audit_vp_lineage.py --repos /path/to/pristine --bank /home/DATA/laura/02ImproveData/zMambaOFR/noise_data --out studies/old_film/certificates/released
 2026-11-03 14:23:51,219 INFO: Temporal augmentation interval list: [1]; Random reverse is False.
 2026-11-03 14:23:51,419 INFO: Temporal augmentation interval list: [1]; Random reverse is False.
 2026-11-03 14:23:51,501 INFO: Temporal augmentation interval list: [1]; Random reverse is False.
