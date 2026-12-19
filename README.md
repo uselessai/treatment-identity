@@ -15,6 +15,14 @@
 | see the wizard on every project of the article: the call, what had to be answered, what it printed and wrote | [`studies/wizard/README.md`](studies/wizard/README.md) |
 | see each architecture of the article: its contract, its results and reports, its commands | [`studies/loaders/`](studies/loaders/README.md), and the tables of the studies in [`studies/data_1.14.0/`](studies/data_1.14.0/README.md) |
 
+> **Release 1.17.2 (2026-12-19).** The code of DDC is unchanged. The public
+> tree no longer holds paths of the study machine: the adapters find the
+> inspected projects through `DDC_PROJECTS`, and the wizard's trials read the
+> machine's paths from an untracked file (`studies/wizard/paths.example.env`).
+> The publications of the documentary audit are no longer redistributed;
+> `studies/old_film/documents/corpus/SOURCES.md` identifies each one by DOI and
+> keeps the hash of the inspected copy.
+>
 > **Release 1.17.1 (2026-12-04).** Reports for readers who do not know the
 > code: every profile and certificate report speaks of its own run only, in
 > plain words, with a summary, the frames of every item, and each technical
@@ -127,7 +135,7 @@ runs on a CPU and trains nothing. Install it in the environment where the
 project you want to check already runs, since DDC builds that project's loader:
 
 ```bash
-pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.1"
+pip install "git+https://github.com/uselessai/treatment-identity.git@v1.17.2"
 treatment-identity-selftest        # should end with "SELF-TEST PASSED"
 ```
 

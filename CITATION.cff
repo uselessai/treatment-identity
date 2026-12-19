@@ -6,6 +6,9 @@ title: "treatment-identity: verify that the treatment an experiment declares is 
 abstract: >-
   Eight CPU treatment-delivery gates probe the loader output declared by an
   experiment, and a separate geometry gate checks evaluation integrity.
+  Release 1.17.2 leaves the code unchanged and removes from the public tree
+  the paths of the study machine and the redistributed publications of the
+  documentary audit, which are identified by DOI and hash instead.
   Release 1.17.1 writes every report for readers who do not know the code,
   measures whether the loader delivers the same items twice with the same
   seed, and adds instructions and a prompt for running DDC with an AI coding
@@ -40,8 +43,8 @@ abstract: >-
   exposed; it carried the 2026-09-08 review corrections.
 type: software
 license: MIT
-version: 1.17.1
-date-released: "2026-12-04"
+version: 1.17.2
+date-released: "2026-12-19"
 repository-code: "https://github.com/uselessai/treatment-identity"
 doi: "10.5281/zenodo.21633585"
 identifiers:
