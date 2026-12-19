@@ -462,7 +462,8 @@ obtained. Certificates keep failed and undeclared gates separate.
 
 Use [CITATION.cff](CITATION.cff). The concept DOI
 [10.5281/zenodo.21633585](https://doi.org/10.5281/zenodo.21633585) resolves to
-the latest archived release; release 1.17.1 is archived at
+the latest archived release; release 1.17.2 is archived at
+[10.5281/zenodo.25421208](https://doi.org/10.5281/zenodo.25421208), release 1.17.1 at
 [10.5281/zenodo.24844625](https://doi.org/10.5281/zenodo.24844625), release 1.17.0
 at [10.5281/zenodo.24723125](https://doi.org/10.5281/zenodo.24723125), release 1.16.0
 at [10.5281/zenodo.24702372](https://doi.org/10.5281/zenodo.24702372), release 1.15.0
